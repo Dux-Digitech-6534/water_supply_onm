@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "meter",
+  "start_reading",
+  "end_reading",
+  "source",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "meter",
+   "fieldtype": "Link",
+   "label": "Meter",
+   "options": "WOM Flow Meter",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "start_reading",
+   "fieldtype": "Float",
+   "label": "Start reading",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "end_reading",
+   "fieldtype": "Float",
+   "label": "End reading",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Working\nNot working\nMaintenance",
+   "default": "Working",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-23 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Reading Sheet Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

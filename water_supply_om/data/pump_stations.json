@@ -1,0 +1,6 @@
+[
+ {"station_name": "Intake pump house", "site": "Intake", "max_running_kw": 60, "sort_order": 1, "active": 1,
+  "pumps": [{"pump_label": "P1", "kw": 30, "active": 1}, {"pump_label": "P2", "kw": 30, "active": 1}, {"pump_label": "P3", "kw": 15, "active": 1}, {"pump_label": "P4", "kw": 15, "active": 1}]},
+ {"station_name": "WTP pump house", "site": "WTP", "max_running_kw": 275, "sort_order": 2, "active": 1,
+  "pumps": [{"pump_label": "P1", "kw": 125, "active": 1}, {"pump_label": "P2", "kw": 125, "active": 1}, {"pump_label": "P3", "kw": 75, "active": 1}, {"pump_label": "P4", "kw": 75, "active": 1}]}
+]

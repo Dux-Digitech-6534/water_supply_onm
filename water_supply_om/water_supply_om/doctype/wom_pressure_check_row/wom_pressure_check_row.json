@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "scheme",
+  "sample_id",
+  "sample_from",
+  "consumer_name",
+  "mobile",
+  "point",
+  "pressure_m",
+  "chlorine_ppm",
+  "photo",
+  "latitude",
+  "longitude"
+ ],
+ "fields": [
+  {
+   "fieldname": "scheme",
+   "fieldtype": "Data",
+   "label": "Name of scheme"
+  },
+  {
+   "fieldname": "sample_id",
+   "fieldtype": "Data",
+   "label": "Sample Id"
+  },
+  {
+   "fieldname": "sample_from",
+   "fieldtype": "Data",
+   "label": "Sample collected from"
+  },
+  {
+   "fieldname": "consumer_name",
+   "fieldtype": "Data",
+   "label": "House / consumer",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "label": "Beneficiary mobile no."
+  },
+  {
+   "fieldname": "point",
+   "fieldtype": "Select",
+   "label": "Point",
+   "options": "Tail end\nMiddle\nNear OHT",
+   "default": "Tail end",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pressure_m",
+   "fieldtype": "Float",
+   "label": "Pressure (m)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "chlorine_ppm",
+   "fieldtype": "Float",
+   "label": "Residual chlorine (ppm)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Gauge photo"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "6",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "6",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Pressure Check Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

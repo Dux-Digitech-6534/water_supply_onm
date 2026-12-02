@@ -1,0 +1,173 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-23 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entry_date",
+  "entry_time",
+  "stop_time",
+  "station",
+  "running_pumps",
+  "running_kw",
+  "cb_pr1",
+  "kwh",
+  "kvah",
+  "pf",
+  "flow_meter",
+  "sb_pr2",
+  "remarks",
+  "recorded_by",
+  "client_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "entry_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "entry_time",
+   "fieldtype": "Time",
+   "label": "Start time",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stop_time",
+   "fieldtype": "Time",
+   "label": "Stop time",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "station",
+   "fieldtype": "Link",
+   "label": "Pump station",
+   "options": "WOM Pump Station",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "running_pumps",
+   "fieldtype": "Data",
+   "label": "Pumps running",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "running_kw",
+   "fieldtype": "Float",
+   "label": "Running kW"
+  },
+  {
+   "fieldname": "cb_pr1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kwh",
+   "fieldtype": "Float",
+   "label": "KWH"
+  },
+  {
+   "fieldname": "kvah",
+   "fieldtype": "Float",
+   "label": "KVAH"
+  },
+  {
+   "fieldname": "pf",
+   "fieldtype": "Float",
+   "label": "PF",
+   "precision": "3"
+  },
+  {
+   "fieldname": "flow_meter",
+   "fieldtype": "Float",
+   "label": "Flow meter"
+  },
+  {
+   "fieldname": "sb_pr2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Data",
+   "label": "Recorded by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "client_ref",
+   "fieldtype": "Data",
+   "label": "Client ref",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1,
+   "description": "Set by the mobile app: the same entry sent twice (offline sync) is saved once"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-02 10:58:31.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Pump Running",
+ "owner": "Administrator",
+ "states": [],
+ "autoname": "PR-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "sort_field": "entry_date",
+ "sort_order": "DESC",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "WOM Plant Operator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

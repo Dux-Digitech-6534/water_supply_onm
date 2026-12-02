@@ -1,0 +1,16 @@
+[
+ {
+  "slot_name": "TOD 1",
+  "from_time": "07:30:00",
+  "to_time": "09:30:00",
+  "sort_order": 1,
+  "active": 1
+ },
+ {
+  "slot_name": "TOD 2",
+  "from_time": "17:30:00",
+  "to_time": "19:30:00",
+  "sort_order": 2,
+  "active": 1
+ }
+]

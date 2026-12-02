@@ -1,0 +1,3746 @@
+{
+ "settings": {
+  "project_name": "Prithvipur-II Multi Village Scheme",
+  "piu": "PIU Niwadi",
+  "block": "Prithvipur",
+  "agreement_no": "36/2018-19, dated 03/10/2018",
+  "contract_value": 849700000,
+  "revised_value": 930139107.91,
+  "om_share_percent": 1.5,
+  "monthly_om_amount": 1162673.88,
+  "total_census_population": 128007,
+  "om_mode": "Partial",
+  "lpcd_min": 70,
+  "ufw_base": 95,
+  "ufw_allow": 5,
+  "gst_percent": 18,
+  "complaint_sla_days": 2,
+  "treatment_loss_allow": 5,
+  "treatment_loss_alarm": 7,
+  "pressure_limit": 7,
+  "compensation_rate": 500,
+  "approved_kwh_day": 6581,
+  "approved_kwh_day_fixed": 0,
+  "demand_mld": 14.1,
+  "power_unit_rate": 5.96,
+  "raw_ph_min": 6.5,
+  "raw_ph_max": 8.5,
+  "clear_ph_min": 6.5,
+  "clear_ph_max": 8.5,
+  "turbidity_warn": 1,
+  "turbidity_max": 5,
+  "chlorine_min": 0.2,
+  "chlorine_max": 2,
+  "tap_chlorine_min": 0.2,
+  "tap_chlorine_max": 1,
+  "lpcd_high": 120,
+  "lpcd_low": 80,
+  "min_coverage_percent": 80,
+  "ai_model": "claude-opus-5-5"
+ },
+ "power_meters": [
+  {
+   "meter_name": "Main HT meter (Intake + WTP + IPS)",
+   "sort_order": 1
+  },
+  {
+   "meter_name": "Intake pump house",
+   "sort_order": 2
+  },
+  {
+   "meter_name": "Water treatment plant",
+   "sort_order": 3
+  },
+  {
+   "meter_name": "Intermediate pumping station",
+   "sort_order": 4
+  }
+ ],
+ "zones": [
+  {
+   "zone_no": 1,
+   "zone_name": "Rampura Khas"
+  },
+  {
+   "zone_no": 2,
+   "zone_name": "Jyora Mora"
+  },
+  {
+   "zone_no": 3,
+   "zone_name": "Maniyan"
+  },
+  {
+   "zone_no": 4,
+   "zone_name": "Sakera Bhandaran"
+  },
+  {
+   "zone_no": 5,
+   "zone_name": "Gova Purvi"
+  },
+  {
+   "zone_no": 6,
+   "zone_name": "Chomo Bhata"
+  },
+  {
+   "zone_no": 7,
+   "zone_name": "Birora Khet"
+  },
+  {
+   "zone_no": 8,
+   "zone_name": "Birora Pahad Bhata"
+  },
+  {
+   "zone_no": 9,
+   "zone_name": "Bitar"
+  },
+  {
+   "zone_no": 10,
+   "zone_name": "Madiya Khas"
+  },
+  {
+   "zone_no": 11,
+   "zone_name": "Bhopalpura"
+  },
+  {
+   "zone_no": 12,
+   "zone_name": "Ladwari Khas"
+  },
+  {
+   "zone_no": 13,
+   "zone_name": "Kakawani Khas"
+  },
+  {
+   "zone_no": 14,
+   "zone_name": "Majra Suri"
+  },
+  {
+   "zone_no": 15,
+   "zone_name": "Tatarpura"
+  },
+  {
+   "zone_no": 16,
+   "zone_name": "Dirguwan"
+  },
+  {
+   "zone_no": 17,
+   "zone_name": "Todi"
+  },
+  {
+   "zone_no": 18,
+   "zone_name": "Boresar Bhata"
+  },
+  {
+   "zone_no": 19,
+   "zone_name": "Jera Bhata"
+  },
+  {
+   "zone_no": 20,
+   "zone_name": "Maraura"
+  },
+  {
+   "zone_no": 21,
+   "zone_name": "Simra Bhata"
+  }
+ ],
+ "villages": [
+  {
+   "sr_no": 1,
+   "village_name": "Keshriganj",
+   "gram_panchayat": "Chirpura",
+   "block": "Prithvipur",
+   "hsc_count": 105,
+   "census_population": 846,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 2,
+   "village_name": "Rampura Khas",
+   "gram_panchayat": "Rampura Khas",
+   "block": "Prithvipur",
+   "hsc_count": 111,
+   "census_population": 668,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 3,
+   "village_name": "Chirpura",
+   "gram_panchayat": "Chirpura",
+   "block": "Prithvipur",
+   "hsc_count": 210,
+   "census_population": 1095,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 4,
+   "village_name": "Jyora Mora",
+   "gram_panchayat": "Jyoramora",
+   "block": "Prithvipur",
+   "hsc_count": 1067,
+   "census_population": 6091,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 5,
+   "village_name": "Maniyan",
+   "gram_panchayat": "Maniya",
+   "block": "Prithvipur",
+   "hsc_count": 368,
+   "census_population": 2176,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 6,
+   "village_name": "Kunwarpura",
+   "gram_panchayat": "Maniya",
+   "block": "Prithvipur",
+   "hsc_count": 49,
+   "census_population": 1658,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 7,
+   "village_name": "Sakera Bhandoran Khas",
+   "gram_panchayat": "Sakera Bhadaran",
+   "block": "Prithvipur",
+   "hsc_count": 810,
+   "census_population": 4543,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 8,
+   "village_name": "Sakera Bhandoran Bhata",
+   "gram_panchayat": "Sakera Bhadaran",
+   "block": "Prithvipur",
+   "hsc_count": 1124,
+   "census_population": 142,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 9,
+   "village_name": "Gova Purvi",
+   "gram_panchayat": "Manetha",
+   "block": "Prithvipur",
+   "hsc_count": 178,
+   "census_population": 797,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 10,
+   "village_name": "Gova Paschami",
+   "gram_panchayat": "Choumokhas",
+   "block": "Prithvipur",
+   "hsc_count": 99,
+   "census_population": 1171,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 11,
+   "village_name": "Sakera Bhandoran Har",
+   "gram_panchayat": "Manetha",
+   "block": "Prithvipur",
+   "hsc_count": 21,
+   "census_population": 170,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 12,
+   "village_name": "Manetha",
+   "gram_panchayat": "Manetha",
+   "block": "Prithvipur",
+   "hsc_count": 280,
+   "census_population": 1673,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 13,
+   "village_name": "Chomo Bhata",
+   "gram_panchayat": "Choumokhas",
+   "block": "Prithvipur",
+   "hsc_count": 24,
+   "census_population": 276,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 14,
+   "village_name": "Chomo Khas",
+   "gram_panchayat": "Choumokhas",
+   "block": "Prithvipur",
+   "hsc_count": 434,
+   "census_population": 1598,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 15,
+   "village_name": "Pahadi Baksi",
+   "gram_panchayat": "Pahadi Bakshi",
+   "block": "Prithvipur",
+   "hsc_count": 197,
+   "census_population": 1044,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 16,
+   "village_name": "Banjaripura Bhata",
+   "gram_panchayat": "Banjaripura",
+   "block": "Prithvipur",
+   "hsc_count": 54,
+   "census_population": 124,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 17,
+   "village_name": "Banjaripura Khas",
+   "gram_panchayat": "Banjaripura",
+   "block": "Prithvipur",
+   "hsc_count": 317,
+   "census_population": 1832,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 18,
+   "village_name": "Parakhera",
+   "gram_panchayat": "Parakhera",
+   "block": "Prithvipur",
+   "hsc_count": 471,
+   "census_population": 2887,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 19,
+   "village_name": "Birora Khet",
+   "gram_panchayat": "Birorakhet",
+   "block": "Prithvipur",
+   "hsc_count": 899,
+   "census_population": 3824,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 20,
+   "village_name": "Birora Pahad Khas",
+   "gram_panchayat": "Birorakhas",
+   "block": "Prithvipur",
+   "hsc_count": 276,
+   "census_population": 1719,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 21,
+   "village_name": "Birora Pahad Bhata",
+   "gram_panchayat": "Bachouda",
+   "block": "Prithvipur",
+   "hsc_count": 465,
+   "census_population": 253,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 22,
+   "village_name": "Birora Pahad North",
+   "gram_panchayat": "Birorakhas",
+   "block": "Prithvipur",
+   "hsc_count": 250,
+   "census_population": 1376,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 23,
+   "village_name": "Bachhauda",
+   "gram_panchayat": "Bachouda",
+   "block": "Prithvipur",
+   "hsc_count": 463,
+   "census_population": 2757,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 24,
+   "village_name": "Chikta Gulenda",
+   "gram_panchayat": "Chiktagulenda",
+   "block": "Prithvipur",
+   "hsc_count": 329,
+   "census_population": 954,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 25,
+   "village_name": "Bitar",
+   "gram_panchayat": "Chiktagulenda",
+   "block": "Prithvipur",
+   "hsc_count": 149,
+   "census_population": 1227,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 26,
+   "village_name": "Gora Gusai Khas",
+   "gram_panchayat": "Gorakhas",
+   "block": "Prithvipur",
+   "hsc_count": 285,
+   "census_population": 1808,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 27,
+   "village_name": "Gailwara Khas",
+   "gram_panchayat": "Gailwarakhas",
+   "block": "Prithvipur",
+   "hsc_count": 253,
+   "census_population": 1943,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 28,
+   "village_name": "Gailwara Bhata",
+   "gram_panchayat": "Chiktagulenda",
+   "block": "Prithvipur",
+   "hsc_count": 180,
+   "census_population": 444,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 29,
+   "village_name": "Gora Bhata",
+   "gram_panchayat": "Gorakhas",
+   "block": "Prithvipur",
+   "hsc_count": 7,
+   "census_population": 86,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 30,
+   "village_name": "Jalandhar",
+   "gram_panchayat": "Gailwarakhas",
+   "block": "Prithvipur",
+   "hsc_count": 104,
+   "census_population": 734,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 31,
+   "village_name": "Madiya Khas",
+   "gram_panchayat": "Madiya",
+   "block": "Prithvipur",
+   "hsc_count": 1130,
+   "census_population": 6181,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 32,
+   "village_name": "Achhru Mata",
+   "gram_panchayat": "Madiya",
+   "block": "Prithvipur",
+   "hsc_count": 122,
+   "census_population": 1161,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 33,
+   "village_name": "Gatara",
+   "gram_panchayat": "Madiya",
+   "block": "Prithvipur",
+   "hsc_count": 134,
+   "census_population": 438,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 34,
+   "village_name": "Saitpura",
+   "gram_panchayat": "Barho Bujurg",
+   "block": "Prithvipur",
+   "hsc_count": 107,
+   "census_population": 846,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 35,
+   "village_name": "Tilpura",
+   "gram_panchayat": "Barho Bujurg",
+   "block": "Prithvipur",
+   "hsc_count": 73,
+   "census_population": 407,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 36,
+   "village_name": "Barah Bujurg",
+   "gram_panchayat": "Barho Bujurg",
+   "block": "Prithvipur",
+   "hsc_count": 139,
+   "census_population": 1550,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 37,
+   "village_name": "Bhopalpura",
+   "gram_panchayat": "Bhopalpura",
+   "block": "Prithvipur",
+   "hsc_count": 456,
+   "census_population": 3197,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 38,
+   "village_name": "Ghurara Jagir",
+   "gram_panchayat": "Ghurara",
+   "block": "Prithvipur",
+   "hsc_count": 112,
+   "census_population": 889,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 39,
+   "village_name": "Nayakhera",
+   "gram_panchayat": "Bhopalpura",
+   "block": "Prithvipur",
+   "hsc_count": 164,
+   "census_population": 1153,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 40,
+   "village_name": "Keripura",
+   "gram_panchayat": "Madiya",
+   "block": "Prithvipur",
+   "hsc_count": 163,
+   "census_population": 747,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 41,
+   "village_name": "Madwa rajgarh",
+   "gram_panchayat": "Madava Rajgarh",
+   "block": "Prithvipur",
+   "hsc_count": 381,
+   "census_population": 2533,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 42,
+   "village_name": "Ladwari Tal",
+   "gram_panchayat": "Ladwari Khas",
+   "block": "Prithvipur",
+   "hsc_count": 21,
+   "census_population": 66,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 43,
+   "village_name": "Ladwari Khas",
+   "gram_panchayat": "Ladwari Khas",
+   "block": "Prithvipur",
+   "hsc_count": 126,
+   "census_population": 1029,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 44,
+   "village_name": "Tenipura",
+   "gram_panchayat": "Ladwari Khas",
+   "block": "Prithvipur",
+   "hsc_count": 236,
+   "census_population": 1129,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 45,
+   "village_name": "Jaitwara",
+   "gram_panchayat": "Atarra",
+   "block": "Prithvipur",
+   "hsc_count": 25,
+   "census_population": 171,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 46,
+   "village_name": "Daretha",
+   "gram_panchayat": "Darretha",
+   "block": "Prithvipur",
+   "hsc_count": 165,
+   "census_population": 2319,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 47,
+   "village_name": "Atarra",
+   "gram_panchayat": "Atarra",
+   "block": "Prithvipur",
+   "hsc_count": 170,
+   "census_population": 1189,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 48,
+   "village_name": "Veersagar Khas",
+   "gram_panchayat": "Veersagar",
+   "block": "Prithvipur",
+   "hsc_count": 160,
+   "census_population": 1926,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 49,
+   "village_name": "Bishanpura Bhata",
+   "gram_panchayat": "",
+   "block": "Prithvipur",
+   "hsc_count": 67,
+   "census_population": 56,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 50,
+   "village_name": "Kakawani Khas",
+   "gram_panchayat": "Kakawani Khas",
+   "block": "Prithvipur",
+   "hsc_count": 631,
+   "census_population": 4785,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 51,
+   "village_name": "Kakawani Bhata",
+   "gram_panchayat": "Kakawani Khas",
+   "block": "Prithvipur",
+   "hsc_count": 141,
+   "census_population": 463,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 52,
+   "village_name": "Mamora",
+   "gram_panchayat": "Mamoura",
+   "block": "Prithvipur",
+   "hsc_count": 354,
+   "census_population": 2076,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 53,
+   "village_name": "Pancham Khera",
+   "gram_panchayat": "Mamoura",
+   "block": "Prithvipur",
+   "hsc_count": 130,
+   "census_population": 1185,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 54,
+   "village_name": "Tatarpura",
+   "gram_panchayat": "Tatarpura",
+   "block": "Prithvipur",
+   "hsc_count": 300,
+   "census_population": 2523,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 55,
+   "village_name": "Majal",
+   "gram_panchayat": "Majal",
+   "block": "Prithvipur",
+   "hsc_count": 92,
+   "census_population": 2836,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 56,
+   "village_name": "Jawaharpura",
+   "gram_panchayat": "Jawarpura",
+   "block": "Prithvipur",
+   "hsc_count": 239,
+   "census_population": 1942,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 57,
+   "village_name": "Jiraoni",
+   "gram_panchayat": "",
+   "block": "Prithvipur",
+   "hsc_count": 209,
+   "census_population": 1690,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 58,
+   "village_name": "Maujipura khas",
+   "gram_panchayat": "Ghurara",
+   "block": "Prithvipur",
+   "hsc_count": 161,
+   "census_population": 831,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 59,
+   "village_name": "Majra Suri",
+   "gram_panchayat": "Majra Soori",
+   "block": "Prithvipur",
+   "hsc_count": 361,
+   "census_population": 1633,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 60,
+   "village_name": "Dirguwan",
+   "gram_panchayat": "Dirguvan",
+   "block": "Prithvipur",
+   "hsc_count": 265,
+   "census_population": 1266,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 61,
+   "village_name": "Mudeni",
+   "gram_panchayat": "Mudeni",
+   "block": "Prithvipur",
+   "hsc_count": 331,
+   "census_population": 2119,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 62,
+   "village_name": "Majra Kachhar",
+   "gram_panchayat": "Dirguvan",
+   "block": "Prithvipur",
+   "hsc_count": 38,
+   "census_population": 887,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 63,
+   "village_name": "Majra Khairai",
+   "gram_panchayat": "Dirguvan",
+   "block": "Prithvipur",
+   "hsc_count": 170,
+   "census_population": 605,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 64,
+   "village_name": "Todi",
+   "gram_panchayat": "Todi",
+   "block": "Prithvipur",
+   "hsc_count": 297,
+   "census_population": 1588,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 65,
+   "village_name": "Bhelsi Khurd",
+   "gram_panchayat": "Rampura Bhelsi",
+   "block": "Prithvipur",
+   "hsc_count": 124,
+   "census_population": 935,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 66,
+   "village_name": "Boresar bhata",
+   "gram_panchayat": "Majra Shivlal",
+   "block": "Prithvipur",
+   "hsc_count": 106,
+   "census_population": 425,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 67,
+   "village_name": "Majra Shivlal",
+   "gram_panchayat": "Majra Shivlal",
+   "block": "Prithvipur",
+   "hsc_count": 251,
+   "census_population": 1409,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 68,
+   "village_name": "Rampura Naj Simra",
+   "gram_panchayat": "Rampura Bhelsi",
+   "block": "Prithvipur",
+   "hsc_count": 324,
+   "census_population": 864,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 69,
+   "village_name": "Jera Khas",
+   "gram_panchayat": "Jerakhas",
+   "block": "Prithvipur",
+   "hsc_count": 594,
+   "census_population": 4526,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 70,
+   "village_name": "Chhewla Mata",
+   "gram_panchayat": "Kachiyakhera",
+   "block": "Prithvipur",
+   "hsc_count": 383,
+   "census_population": 1218,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 71,
+   "village_name": "Kachhiya Khera",
+   "gram_panchayat": "Kachiyakhera",
+   "block": "Prithvipur",
+   "hsc_count": 189,
+   "census_population": 1229,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 72,
+   "village_name": "Banyani",
+   "gram_panchayat": "Banyani",
+   "block": "Prithvipur",
+   "hsc_count": 116,
+   "census_population": 1217,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 73,
+   "village_name": "Mahua Bag",
+   "gram_panchayat": "Mahua Bag",
+   "block": "Prithvipur",
+   "hsc_count": 266,
+   "census_population": 1173,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 74,
+   "village_name": "Veersagar Tal",
+   "gram_panchayat": "Bamrouli",
+   "block": "Prithvipur",
+   "hsc_count": 216,
+   "census_population": 812,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 75,
+   "village_name": "Jera Bhata",
+   "gram_panchayat": "Mahua Bag",
+   "block": "Prithvipur",
+   "hsc_count": 271,
+   "census_population": 1013,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 76,
+   "village_name": "Bamroli",
+   "gram_panchayat": "Bamrouli",
+   "block": "Prithvipur",
+   "hsc_count": 192,
+   "census_population": 1141,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 77,
+   "village_name": "Simra Bhata",
+   "gram_panchayat": "Simra Bhata",
+   "block": "Prithvipur",
+   "hsc_count": 174,
+   "census_population": 1777,
+   "coverage_percent": 100
+  },
+  {
+   "sr_no": 78,
+   "village_name": "Simra Khas",
+   "gram_panchayat": "Simra Khas",
+   "block": "Prithvipur",
+   "hsc_count": 650,
+   "census_population": 6282,
+   "coverage_percent": 100
+  }
+ ],
+ "meters": [
+  {
+   "meter_key": "IN-01",
+   "meter_label": "Intake EMF meter",
+   "meter_type": "Intake Meter",
+   "meter_kind": "Digital (EMF)",
+   "mf": 1,
+   "sort_order": 1,
+   "active": 1
+  },
+  {
+   "meter_key": "IN-02",
+   "meter_label": "Intake meter 2 · line 2",
+   "meter_type": "Intake Meter",
+   "meter_kind": "Digital (EMF)",
+   "mf": 1,
+   "sort_order": 2,
+   "active": 0
+  },
+  {
+   "meter_key": "IN-03",
+   "meter_label": "Intake meter 3 · line 3",
+   "meter_type": "Intake Meter",
+   "meter_kind": "Analog (mechanical)",
+   "mf": 1,
+   "sort_order": 3,
+   "active": 0
+  },
+  {
+   "meter_key": "IN-04",
+   "meter_label": "Intake meter 4 · line 4",
+   "meter_type": "Intake Meter",
+   "meter_kind": "Analog (mechanical)",
+   "mf": 1,
+   "sort_order": 4,
+   "active": 0
+  },
+  {
+   "meter_key": "CW-EMF",
+   "meter_label": "Clear-water meter · WTP outlet (EMF)",
+   "meter_type": "Clear Water Meter",
+   "meter_kind": "Digital (EMF)",
+   "mf": 1,
+   "sort_order": 5
+  },
+  {
+   "meter_key": "1",
+   "meter_label": "No. 1",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 1,
+   "zone": "Zone 1",
+   "mf": 1,
+   "location": "Gora Khera keshriganj Rod (Rampura)",
+   "coverage": "Dhimaryana,Yadav Muhalla,Keshriganj",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1141 (Chambal)",
+   "coordinates": "Lat 25.089945 Long 78.763428",
+   "sort_order": 100
+  },
+  {
+   "meter_key": "2",
+   "meter_label": "No. 2",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 2,
+   "zone": "Zone 1",
+   "mf": 1,
+   "location": "O.H.T. Rampura",
+   "coverage": "Rampura,Dhimaryana,Yadav Muhalla,Keshriganj",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1135 (Chambal)",
+   "coordinates": "Lat 25.088355 Long 78.76499",
+   "sort_order": 101
+  },
+  {
+   "meter_key": "3",
+   "meter_label": "No. 3",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 3,
+   "zone": "Zone 2",
+   "mf": 1,
+   "location": "Palya Khirak",
+   "coverage": "Chirpura,Chirpura Nai Basti,Tikamagarh Road",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1007 (Chambal)",
+   "coordinates": "Lat 25.09383 Long 78.80498",
+   "sort_order": 102
+  },
+  {
+   "meter_key": "4",
+   "meter_label": "No. 4",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 4,
+   "zone": "Zone 9",
+   "mf": 1,
+   "location": "Khiston Tiraha Gora Road",
+   "coverage": "Gola Ka Khirak,Laxman Ka Khirak,Dolat Ka Khirak,Gora Gusai,Nai Basti,Gora Bhata,(Karikacha)",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1123 (Chambal)",
+   "coordinates": "Lat 25.212563 Long 78.816198",
+   "sort_order": 103
+  },
+  {
+   "meter_key": "5",
+   "meter_label": "No. 5",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 5,
+   "zone": "Zone 9",
+   "mf": 1,
+   "location": "Khiston Tiraha Gailwara Line",
+   "coverage": "Khiston Tiraha,Gadaryana (Pal Muhalla) Kolu Toriya, Gailwara Khas,Jalandar,Adiwasi Nai Basti,Harijan Basti",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1116 (Chambal)",
+   "coordinates": "Lat 25.212426 Long 78.815772",
+   "sort_order": 104
+  },
+  {
+   "meter_key": "6",
+   "meter_label": "No. 6",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 6,
+   "zone": "Zone 9",
+   "mf": 1,
+   "location": "Vitar Tiraha",
+   "coverage": "Vitar,Kewat Basti",
+   "diameter": "100MM",
+   "serial_no": "24-HT-1156 (Chambal)",
+   "coordinates": "Lat 25.19417 Long 78.829642",
+   "sort_order": 105
+  },
+  {
+   "meter_key": "7",
+   "meter_label": "No. 7",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 7,
+   "zone": "Zone 4",
+   "mf": 1,
+   "location": "Manetha Tiraha",
+   "coverage": "Manetha Tiraha,Sakera Bhadaran",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1120 (Chambal)",
+   "coordinates": "Lat 25.132285 Long 78.833699",
+   "sort_order": 106
+  },
+  {
+   "meter_key": "8",
+   "meter_label": "No. 8",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 8,
+   "zone": "Zone 5",
+   "mf": 1,
+   "location": "Nearby OHT. Tatta Khirak Manetha Road",
+   "coverage": "Fatta Khirak,Kacharyana Manetha,Manetha,Pal Khirak,Nake Ka Khirak,Khachar Ka Khirak,Pipal Wala Khirak",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1121 (Chambal)",
+   "coordinates": "Lat 25.152942 Long 78.856847",
+   "sort_order": 107
+  },
+  {
+   "meter_key": "9",
+   "meter_label": "No. 9",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 9,
+   "zone": "Zone 5",
+   "mf": 1,
+   "location": "Nearby OHT. Gova Road",
+   "coverage": "Mannu Ka Khirak,Chirol Khirak,Gova Paschami,Sakera Badavan Wala",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1114 (Chambal)",
+   "coordinates": "Lat 25.153108 Long 78.856053",
+   "sort_order": 108
+  },
+  {
+   "meter_key": "10",
+   "meter_label": "No. 10",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 10,
+   "zone": "Zone 9",
+   "mf": 1,
+   "location": "Hanuman Mandir Ke Samne",
+   "coverage": "Gailwara Bhat,Adiwasi Basti,Muhar Khirak",
+   "diameter": "80MM",
+   "serial_no": "24-HT-1249 (Chambal)",
+   "coordinates": "Lat 25.202879 Long 78.823658",
+   "sort_order": 109
+  },
+  {
+   "meter_key": "11",
+   "meter_label": "No. 11",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 11,
+   "zone": "Zone 6",
+   "mf": 1,
+   "location": "Nearby OHT.Badiya Khirak",
+   "coverage": "Badiya Khirak,Duda Bala Khirak,Jasrathpura",
+   "diameter": "80MM",
+   "serial_no": "24-HT-1187 (Chambal)",
+   "coordinates": "Lat 25.164175 Long 78.847284",
+   "sort_order": 110
+  },
+  {
+   "meter_key": "12",
+   "meter_label": "No. 12",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 12,
+   "zone": "Zone 9",
+   "mf": 10,
+   "location": "O.H.T. Vitar",
+   "coverage": "Khor Khirak,Lagi bariya,Bitar Berma,Berbaro Khirak,Hanuman Mandir,Khiston Tiraha,Gola Khirak,Laxman Ka Khirak,Dolat Ka Khirak Gora Gusai,Nai basti,Kari Kach ,Gadaryana, Kolu Toriya, Jalandhar,Naibasti,Gailwara Khas,Nai Basti Gailwara",
+   "diameter": "250MM",
+   "serial_no": "24-CS-1009 (Chambal)",
+   "coordinates": "Lat 25.184585 Long 78.833462",
+   "sort_order": 111
+  },
+  {
+   "meter_key": "13",
+   "meter_label": "No. 13",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 13,
+   "zone": "Zone 6",
+   "mf": 1,
+   "location": "Bhasuaan Tiraha",
+   "coverage": "Bhasuan Khirak,Chira Baro Khirak",
+   "diameter": "80MM",
+   "serial_no": "24-HT-1195 (Chambal)",
+   "coordinates": "Lat 25.169815 Long 78.859015",
+   "sort_order": 112
+  },
+  {
+   "meter_key": "14",
+   "meter_label": "No. 14",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 14,
+   "zone": "Zone 7",
+   "mf": 1,
+   "location": "Birora Khet Parakhera Road",
+   "coverage": "Barakhera,Jamna Ka Khirak,Urdora Khirak,Bariya Bala Khirak,Chakki Bala Khirak",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1117 (Chambal)",
+   "coordinates": "Lat 25.131825 Long 78.771063",
+   "sort_order": 113
+  },
+  {
+   "meter_key": "15",
+   "meter_label": "No. 15",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 15,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Tore Tiraha (Majal Tiraha)",
+   "coverage": "Tore Tiraha,Tore Khirak,Suklayai,Bargujja Khirak",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1010 (Chambal)",
+   "coordinates": "Lat 25.150543 Long 78.70612",
+   "sort_order": 114
+  },
+  {
+   "meter_key": "16",
+   "meter_label": "No. 16",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 16,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Ladwari Pahadi Ke Pass Veersagar Line",
+   "coverage": "Veersagar Khas,Dhimaryana Khirak,Kanchanpura,Nath Babba Khirak",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1013 (Chambal)",
+   "coordinates": "Lat 25.205838 Long 78.709275",
+   "sort_order": 115
+  },
+  {
+   "meter_key": "17",
+   "meter_label": "No. 17",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 17,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Darretha LNT Line",
+   "coverage": "Pal Khirak,Haran Bara Khirak,Samele Khirak",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1005",
+   "coordinates": "Lat 25.264343 Long 78.705517",
+   "sort_order": 116
+  },
+  {
+   "meter_key": "18",
+   "meter_label": "No. 18",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 18,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Puliya Ke Pass (Darretha Mandoran Line)",
+   "coverage": "Darretha,Adiwasi Nai Basti,Mandoran,Pal Khirak",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1014",
+   "coordinates": "Lat 25.256375 Long 78.70075",
+   "sort_order": 117
+  },
+  {
+   "meter_key": "19",
+   "meter_label": "No. 19",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 19,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Badi Mundi Tiraha",
+   "coverage": "Badi Mundi,Niche bali Mundi",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1144",
+   "coordinates": "Lat 25.169749 Long 78.664103",
+   "sort_order": 118
+  },
+  {
+   "meter_key": "20",
+   "meter_label": "No. 20",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 20,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Pariyan Balo Khirak Ke Pahle",
+   "coverage": "Pariyan Balo Khirak,Binna Ki Mundi,Bali,Kataryana,Bodera,Rmpura naj",
+   "diameter": "100MM",
+   "serial_no": "24-HT-1152",
+   "coordinates": "Lat 25.170665 Long 78.656593",
+   "sort_order": 119
+  },
+  {
+   "meter_key": "21",
+   "meter_label": "No. 21",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 21,
+   "zone": "Zone 19",
+   "mf": 1,
+   "location": "Chhevlamata Tiraha",
+   "coverage": "Chhevla Mata Tiraha,Hasaiya Khirak,Khusali Khirak, Milan Ka Khirak,Chhevlamata,Sarpancha Ka Khirak,Khunni Khirak",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1147",
+   "coordinates": "Lat 25.196217 Long 78.662952",
+   "sort_order": 120
+  },
+  {
+   "meter_key": "22",
+   "meter_label": "No. 22",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 22,
+   "zone": "Zone 19",
+   "mf": 1,
+   "location": "Khunni Ka Khirak To Paltu Ka Khirak Ke Bicha Me",
+   "coverage": "Paltu Ka Khirak,Bandiya Baro Khirak,Kachhiya Khera,Lamata",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1150",
+   "coordinates": "Lat 25.193727 Long 78.64236",
+   "sort_order": 121
+  },
+  {
+   "meter_key": "23",
+   "meter_label": "No. 23",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 23,
+   "zone": "Zone 20",
+   "mf": 1,
+   "location": "Mahuabag Tiraha Ke Pass",
+   "coverage": "Mahuabag,Mathurapur,Porvaiya Khirak,Bado Kua,Khajra Khirak,Bariya Baro Khirak,Banyani",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1118",
+   "coordinates": "Lat 25.19106 Long 78.678323",
+   "sort_order": 122
+  },
+  {
+   "meter_key": "24",
+   "meter_label": "No. 24",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 24,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Achhru Mata Get Ke Pass Men Road",
+   "coverage": "Doma Khirak,Thopa Khirak,Bijoe Khirak,Madwa nai basti",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1115",
+   "coordinates": "Lat 25.183308 Long 78.726177",
+   "sort_order": 123
+  },
+  {
+   "meter_key": "25",
+   "meter_label": "No. 25",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 25,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Keripura Ghurara Road",
+   "coverage": "Pathla Khirak,Ghurara Jageer",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1129",
+   "coordinates": "Lat 25.153099 Long 78.713715",
+   "sort_order": 124
+  },
+  {
+   "meter_key": "26",
+   "meter_label": "No. 26",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 26,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Bhopalpura Men Road",
+   "coverage": "Bhopalpura,Eslapura Muhalla,Athae Muhalla,Pal Khirak,Keripura,Rotiyan Ka Khirak,Kalaryana Muhalla",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1127",
+   "coordinates": "Lat 25.166468 Long 78.718375",
+   "sort_order": 125
+  },
+  {
+   "meter_key": "27",
+   "meter_label": "No. 27",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 27,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Nya Kheda Tiraha",
+   "coverage": "Chintipura,Nya Kheda,Kewat Basti",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1003",
+   "coordinates": "Lat 25.175326 Long 78.72477",
+   "sort_order": 126
+  },
+  {
+   "meter_key": "28",
+   "meter_label": "No. 28",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 28,
+   "zone": "Zone 20",
+   "mf": 1,
+   "location": "Bamrauli Kund Khirak Pahadi Ke Pass",
+   "coverage": "Kund Ka Khira,Bamroli,Kumrra,Dhoviyana,Khero",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1128",
+   "coordinates": "Lat 25.181507 Long 78.688986",
+   "sort_order": 127
+  },
+  {
+   "meter_key": "29",
+   "meter_label": "No. 29",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 29,
+   "zone": "Zone 3",
+   "mf": 1,
+   "location": "Nearby OHT Maniya",
+   "coverage": "Chaude Ka Khirak,Kuvarbara,Kuvarbara Adiwasi Basti",
+   "diameter": "80MM",
+   "serial_no": "24-HT-1192",
+   "coordinates": "Lat 25.117122 Long 78.949346",
+   "sort_order": 128
+  },
+  {
+   "meter_key": "30",
+   "meter_label": "No. 30",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 30,
+   "zone": "Zone 6",
+   "mf": 1,
+   "location": "Basuaan Khirak Tiraha Banjaripura Road",
+   "coverage": "Merma Khirak,Berma Harijan basti,Bandu Ka Khirak,Pahadi Baksi",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1125 (Chambal)",
+   "coordinates": "Lat 25.169753 Long 78.858913",
+   "sort_order": 129
+  },
+  {
+   "meter_key": "31",
+   "meter_label": "No. 31",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 31,
+   "zone": "Zone 6",
+   "mf": 1,
+   "location": "Manuman Mandir Ke Pass Pahadi Baksi",
+   "coverage": "Bati Ka Khirak,Banjaripura Bhata,Gamadua Khirak,Banhjaripura Harijan Basti",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1110",
+   "coordinates": "Lat 25.20698 Long 78.864122",
+   "sort_order": 130
+  },
+  {
+   "meter_key": "32",
+   "meter_label": "No. 32",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 32,
+   "zone": "Zone 5",
+   "mf": 1,
+   "location": "Nearby OHT",
+   "coverage": "Fatta Khirak,Bhadorya Khirak,Harijan Basti Manetha,Kucharyana,Manetha,Bal Khirak,Nake Ka Khirak,Pipal Ka Khirak,Mannu Ka Khirak,Chirol Ka Khirak,Gova Pachmi,Sakera Bhadaran Har",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1126",
+   "coordinates": "Lat 25.15341 Long 78.856243",
+   "sort_order": 131
+  },
+  {
+   "meter_key": "33",
+   "meter_label": "No. 33",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 33,
+   "zone": "Zone 10",
+   "mf": 1,
+   "location": "Keripura Tiraha Kakavani Road",
+   "coverage": "Ghua Tata,Tilpura,Setpura,Barho Bujurag",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1114",
+   "coordinates": "Lat 25.154188 Long 78.73575",
+   "sort_order": 132
+  },
+  {
+   "meter_key": "34",
+   "meter_label": "No. 34",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 34,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Nearby OHT Misra Khirak Road",
+   "coverage": "Misra Ka Khirak,Khat Ka Khirak,Bada Pal Muhalla",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1004 (Chambal)",
+   "coordinates": "Lat 25.148798 Long 78.795182",
+   "sort_order": 133
+  },
+  {
+   "meter_key": "35",
+   "meter_label": "No. 35",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 35,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Kariya Khet Tiraha",
+   "coverage": "Chikta,Guleda,Khor Ka Khirak,Molanan Ka Khirak",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1132 (Chambal)",
+   "coordinates": "Lat 25.161107 Long 78.824926",
+   "sort_order": 134
+  },
+  {
+   "meter_key": "36",
+   "meter_label": "No. 36",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 36,
+   "zone": "Zone 10",
+   "mf": 1,
+   "location": "Torest Office Ke Samne Madiya",
+   "coverage": "Jhinan Ka Khirak,Gatara Kewat Basti,Gatara, Lohgadiya Basti,Gatara,Durgapur Kewat Basti,Durgapur",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1139",
+   "coordinates": "Lat 25.166608 Long 78.736341",
+   "sort_order": 135
+  },
+  {
+   "meter_key": "37",
+   "meter_label": "No. 37",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 37,
+   "zone": "Zone 13",
+   "mf": 1,
+   "location": "Budarra Tiraha Jasamau Khirak",
+   "coverage": "Amarpur Bhata,Budarra (Chirpura)",
+   "diameter": "100MM",
+   "serial_no": "24-HT-1177",
+   "coordinates": "Lat 25.115416 Long 78.719164",
+   "sort_order": 136
+  },
+  {
+   "meter_key": "38",
+   "meter_label": "No. 38",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 38,
+   "zone": "Zone 13",
+   "mf": 1,
+   "location": "Budarra Tiraha Parakhera Road Jasmau Khirak",
+   "coverage": "Barjja Khirak, Bariya Khirak, Parakhera",
+   "diameter": "100MM",
+   "serial_no": "24-HT-1146",
+   "coordinates": "Lat 25.115558 Long 78.718775",
+   "sort_order": 137
+  },
+  {
+   "meter_key": "39",
+   "meter_label": "No. 39",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 39,
+   "zone": "Zone 16",
+   "mf": 1,
+   "location": "OHT Ke Niche Dirguwa Road",
+   "coverage": "Dirguwa,Gadaryana,Rautyana,Dirguwa Khirak (Majra Kachhar)",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1122",
+   "coordinates": "Lat 25.114252 Long 78.631617",
+   "sort_order": 138
+  },
+  {
+   "meter_key": "40",
+   "meter_label": "No. 40",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 40,
+   "zone": "Zone 16",
+   "mf": 1,
+   "location": "OHT Ke Niche Mudaini Road",
+   "coverage": "Mudaini",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1112",
+   "coordinates": "Lat 25.114128 Long 78.63175",
+   "sort_order": 139
+  },
+  {
+   "meter_key": "41",
+   "meter_label": "No. 41",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 41,
+   "zone": "Zone 17",
+   "mf": 1,
+   "location": "Todi Koyalan Tiraha",
+   "coverage": "Bhelsi,Bhelsi Rautyana",
+   "diameter": "100MM",
+   "serial_no": "24-HT-1178",
+   "coordinates": "Lat 25.138082 Long 78.634275",
+   "sort_order": 140
+  },
+  {
+   "meter_key": "42",
+   "meter_label": "No. 42",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 42,
+   "zone": "Zone 17",
+   "mf": 1,
+   "location": "Todi Koyalan Tiraha",
+   "coverage": "Koyalan Khirak (Todi) Bairagad Nariya Khirak (Rampura)",
+   "diameter": "80MM",
+   "serial_no": "24-HT-1208",
+   "coordinates": "Lat 25.137983 Long 78.634573",
+   "sort_order": 141
+  },
+  {
+   "meter_key": "43",
+   "meter_label": "No. 43",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 43,
+   "zone": "Zone 16",
+   "mf": 1,
+   "location": "Majra Kachhar Chadarya Khirak",
+   "coverage": "Chadarya Khirak,Chaupra Khirak,Majra Kachhar,Majra Khairae",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1115",
+   "coordinates": "Lat 25.123347 Long 78.638278",
+   "sort_order": 142
+  },
+  {
+   "meter_key": "44",
+   "meter_label": "No. 44",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 44,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Samdua Khirak Majal Road",
+   "coverage": "Samdua,Maujipura Pal Basti,Jirawani Bhitara,Kanhaiya Khirak",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1131",
+   "coordinates": "Lat 25.122062 Long 78.683067",
+   "sort_order": 143
+  },
+  {
+   "meter_key": "45",
+   "meter_label": "No. 45",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 45,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Majrasuri Tiraha Ke Pass",
+   "coverage": "Majrasuri,Kushwaha Khirak,kakraila,Karasdev Ka Khirak",
+   "diameter": "200MM",
+   "serial_no": "24-HT-1103",
+   "coordinates": "Lat 25.140855 Long 78.6973",
+   "sort_order": 144
+  },
+  {
+   "meter_key": "46",
+   "meter_label": "No. 46",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 46,
+   "zone": "Zone 14",
+   "mf": 1,
+   "location": "Pancham Khera Aganwadi Ke Pass",
+   "coverage": "Panchamkhera,Babbju Ka Khirak,Bajrangad Khirak,Mamaura,Imli Khirak,Bda khirak,Sarpancha Bala Khirak",
+   "diameter": "125MM",
+   "serial_no": "24-CS-1015",
+   "coordinates": "Lat 25.081257 Long 78.666473",
+   "sort_order": 145
+  },
+  {
+   "meter_key": "47",
+   "meter_label": "No. 47",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 47,
+   "zone": "Zone 21",
+   "mf": 1,
+   "location": "Viray Road Talab Ke Pass",
+   "coverage": "Viray Khirak,Saliaya Patha (Simra Bhata)",
+   "diameter": "100MM",
+   "serial_no": "24-HT-1194",
+   "coordinates": "Lat 25.169883 Long 78.635572",
+   "sort_order": 146
+  },
+  {
+   "meter_key": "48",
+   "meter_label": "No. 48",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 48,
+   "zone": "Zone 4",
+   "mf": 1,
+   "location": "Nimta Khirak Chomo Road",
+   "coverage": "Nimta Khirak",
+   "diameter": "80MM",
+   "serial_no": "24-HT-1209",
+   "coordinates": "Lat 25.143474 Long 78.837757",
+   "sort_order": 147
+  },
+  {
+   "meter_key": "49",
+   "meter_label": "No. 49",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 49,
+   "zone": "Zone 21",
+   "mf": 1,
+   "location": "Jera Simra Tiraha",
+   "coverage": "Simra Khas,Simra Bhata,Badae Khirak,Kori,Men Tiraha,Salaeya Patha,Jogi Muhalla,Paththan Rahaj Muhalla,raikwar Muhalla,Vishwakarma,Haet Ariya,Harjan Basti",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1134",
+   "coordinates": "Lat 25.183412 Long 78.66315",
+   "sort_order": 148
+  },
+  {
+   "meter_key": "50",
+   "meter_label": "No. 50",
+   "meter_type": "Bulk Water Meter",
+   "meter_no": 50,
+   "zone": "Zone 20",
+   "mf": 1,
+   "location": "Banyani School Ke Samne",
+   "coverage": "Badi Banyani",
+   "diameter": "150MM",
+   "serial_no": "24-HT-1131",
+   "coordinates": "Lat 25.209839 Long 78.671254",
+   "sort_order": 149
+  },
+  {
+   "meter_key": "OHT-2",
+   "meter_label": "OHT-2",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 2",
+   "mf": 1,
+   "location": "Jyora Mora",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 150
+  },
+  {
+   "meter_key": "OHT-3",
+   "meter_label": "OHT-3",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 3",
+   "mf": 1,
+   "location": "Maniyan",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 151
+  },
+  {
+   "meter_key": "OHT-4",
+   "meter_label": "OHT-4",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 4",
+   "mf": 1,
+   "location": "Sakera Bhandoran Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 152
+  },
+  {
+   "meter_key": "OHT-6",
+   "meter_label": "OHT-6",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 6",
+   "mf": 1,
+   "location": "Chomo Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 153
+  },
+  {
+   "meter_key": "OHT-7",
+   "meter_label": "OHT-7",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 7",
+   "mf": 1,
+   "location": "Birora Khet",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 154
+  },
+  {
+   "meter_key": "OHT-8",
+   "meter_label": "OHT-8",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Birora Pahad Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 155
+  },
+  {
+   "meter_key": "OHT-10",
+   "meter_label": "OHT-10",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 10",
+   "mf": 1,
+   "location": "Madiya Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 156
+  },
+  {
+   "meter_key": "OHT-11",
+   "meter_label": "OHT-11",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Bhopalpura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 157
+  },
+  {
+   "meter_key": "OHT-12",
+   "meter_label": "OHT-12",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Ladwari Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 158
+  },
+  {
+   "meter_key": "OHT-13",
+   "meter_label": "OHT-13",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 13",
+   "mf": 1,
+   "location": "Kakawani Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 159
+  },
+  {
+   "meter_key": "OHT-14",
+   "meter_label": "OHT-14",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 14",
+   "mf": 1,
+   "location": "Majra Suri",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 160
+  },
+  {
+   "meter_key": "OHT-15",
+   "meter_label": "OHT-15",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Tatarpura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 161
+  },
+  {
+   "meter_key": "OHT-17",
+   "meter_label": "OHT-17",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 17",
+   "mf": 1,
+   "location": "Todi",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 162
+  },
+  {
+   "meter_key": "OHT-18",
+   "meter_label": "OHT-18",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Majra Shivlal",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 163
+  },
+  {
+   "meter_key": "OHT-19",
+   "meter_label": "OHT-19",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 19",
+   "mf": 1,
+   "location": "Jera Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 164
+  },
+  {
+   "meter_key": "OHT-20",
+   "meter_label": "OHT-20",
+   "meter_type": "OHT Meter",
+   "meter_no": 0,
+   "zone": "Zone 20",
+   "mf": 1,
+   "location": "Jera Khas / Jera Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 165
+  },
+  {
+   "meter_key": "Sakera Bhandoran Bhata",
+   "meter_label": "Sakera Bhandoran Bhata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 4",
+   "mf": 1,
+   "location": "Sakera Bhandoran Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 166
+  },
+  {
+   "meter_key": "Birora Pahad North",
+   "meter_label": "Birora Pahad North meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Birora Pahad North",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 167
+  },
+  {
+   "meter_key": "Birora Pahad Bhata",
+   "meter_label": "Birora Pahad Bhata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Birora Pahad Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 168
+  },
+  {
+   "meter_key": "Tenipura",
+   "meter_label": "Tenipura meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Tenipura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 169
+  },
+  {
+   "meter_key": "Kakawani Khas",
+   "meter_label": "Kakawani Khas meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 14",
+   "mf": 1,
+   "location": "Kakawani Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 170
+  },
+  {
+   "meter_key": "Jawaharpura",
+   "meter_label": "Jawaharpura meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Jawaharpura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 171
+  },
+  {
+   "meter_key": "Jawaharpura #2",
+   "meter_label": "Jawaharpura meter 2",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Jawaharpura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 172
+  },
+  {
+   "meter_key": "Majra Khairai",
+   "meter_label": "Majra Khairai meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 16",
+   "mf": 1,
+   "location": "Majra Khairai",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 173
+  },
+  {
+   "meter_key": "Boresar bhata",
+   "meter_label": "Boresar bhata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Boresar bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 174
+  },
+  {
+   "meter_key": "Jera Khas",
+   "meter_label": "Jera Khas meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Jera Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 175
+  },
+  {
+   "meter_key": "Simra Khas",
+   "meter_label": "Simra Khas meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 19",
+   "mf": 1,
+   "location": "Simra Khas",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 176
+  },
+  {
+   "meter_key": "Banyani",
+   "meter_label": "Banyani meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 19",
+   "mf": 1,
+   "location": "Banyani",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 177
+  },
+  {
+   "meter_key": "Gova Paschami",
+   "meter_label": "Gova Paschami meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 5",
+   "mf": 1,
+   "location": "Gova Paschami",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 178
+  },
+  {
+   "meter_key": "Bachhauda",
+   "meter_label": "Bachhauda meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Bachhauda",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 179
+  },
+  {
+   "meter_key": "Mavai",
+   "meter_label": "Mavai meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Mavai",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 180
+  },
+  {
+   "meter_key": "Gora Bhata",
+   "meter_label": "Gora Bhata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 9",
+   "mf": 1,
+   "location": "Gora Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 181
+  },
+  {
+   "meter_key": "Jalandhar",
+   "meter_label": "Jalandhar meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 9",
+   "mf": 1,
+   "location": "Jalandhar",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 182
+  },
+  {
+   "meter_key": "Achhru Mata",
+   "meter_label": "Achhru Mata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 10",
+   "mf": 1,
+   "location": "Achhru Mata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 183
+  },
+  {
+   "meter_key": "Barah Bujurg",
+   "meter_label": "Barah Bujurg meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 10",
+   "mf": 1,
+   "location": "Barah Bujurg",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 184
+  },
+  {
+   "meter_key": "Tilpura",
+   "meter_label": "Tilpura meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 10",
+   "mf": 1,
+   "location": "Tilpura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 185
+  },
+  {
+   "meter_key": "Keripura",
+   "meter_label": "Keripura meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Keripura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 186
+  },
+  {
+   "meter_key": "Ladwari Tal",
+   "meter_label": "Ladwari Tal meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Ladwari Tal",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 187
+  },
+  {
+   "meter_key": "Bishanpura Bhata",
+   "meter_label": "Bishanpura Bhata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Bishanpura Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 188
+  },
+  {
+   "meter_key": "Bishanpura Bhata #2",
+   "meter_label": "Bishanpura Bhata meter 2",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Bishanpura Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 189
+  },
+  {
+   "meter_key": "Atarra",
+   "meter_label": "Atarra meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Atarra",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 190
+  },
+  {
+   "meter_key": "Keshriganj",
+   "meter_label": "Keshriganj meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 13",
+   "mf": 1,
+   "location": "Keshriganj",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 191
+  },
+  {
+   "meter_key": "Mamora",
+   "meter_label": "Mamora meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 14",
+   "mf": 1,
+   "location": "Mamora",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 192
+  },
+  {
+   "meter_key": "Majra Suri",
+   "meter_label": "Majra Suri meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 14",
+   "mf": 1,
+   "location": "Majra Suri",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 193
+  },
+  {
+   "meter_key": "Luhurguwan",
+   "meter_label": "Luhurguwan meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 14",
+   "mf": 1,
+   "location": "Luhurguwan",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 194
+  },
+  {
+   "meter_key": "Jiraoni",
+   "meter_label": "Jiraoni meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Jiraoni",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 195
+  },
+  {
+   "meter_key": "Majra Shivlal",
+   "meter_label": "Majra Shivlal meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Majra Shivlal",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 196
+  },
+  {
+   "meter_key": "Chhewla Mata",
+   "meter_label": "Chhewla Mata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 19",
+   "mf": 1,
+   "location": "Chhewla Mata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 197
+  },
+  {
+   "meter_key": "Jawaharpura #3",
+   "meter_label": "Jawaharpura meter 3",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 20",
+   "mf": 1,
+   "location": "Jawaharpura",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 198
+  },
+  {
+   "meter_key": "Banjaripura Bhata",
+   "meter_label": "Banjaripura Bhata meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 6",
+   "mf": 1,
+   "location": "Banjaripura Bhata",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 199
+  },
+  {
+   "meter_key": "Jaitwara",
+   "meter_label": "Jaitwara meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 12",
+   "mf": 1,
+   "location": "Jaitwara",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 200
+  },
+  {
+   "meter_key": "Rampura Naj Simra",
+   "meter_label": "Rampura Naj Simra meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 18",
+   "mf": 1,
+   "location": "Rampura Naj Simra",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 201
+  },
+  {
+   "meter_key": "Veersagar Tal",
+   "meter_label": "Veersagar Tal meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 11",
+   "mf": 1,
+   "location": "Veersagar Tal",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 202
+  },
+  {
+   "meter_key": "Majra Suri #2",
+   "meter_label": "Majra Suri meter 2",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 15",
+   "mf": 1,
+   "location": "Majra Suri",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 203
+  },
+  {
+   "meter_key": "Sakera Bhandoran Har",
+   "meter_label": "Sakera Bhandoran Har meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 5",
+   "mf": 1,
+   "location": "Sakera Bhandoran Har",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 204
+  },
+  {
+   "meter_key": "Sakera Panchayat",
+   "meter_label": "Sakera Panchayat meter",
+   "meter_type": "Village Meter",
+   "meter_no": 0,
+   "zone": "Zone 8",
+   "mf": 1,
+   "location": "Sakera Panchayat",
+   "coverage": "",
+   "diameter": "",
+   "serial_no": "",
+   "coordinates": "",
+   "sort_order": 205
+  }
+ ],
+ "nodes": [
+  {
+   "node_id": "R2L1",
+   "zone": "Zone 1",
+   "level": 1,
+   "village": "Rampura Khas",
+   "meter": "2",
+   "sort_order": 1,
+   "minus": [
+    {
+     "node": "R2L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R2L2",
+   "zone": "Zone 1",
+   "level": 2,
+   "village": "Keshriganj",
+   "meter": "1",
+   "sort_order": 2,
+   "minus": []
+  },
+  {
+   "node_id": "R4L1",
+   "zone": "Zone 2",
+   "level": 1,
+   "village": "Jyora Mora",
+   "meter": "OHT-2",
+   "sort_order": 3,
+   "minus": [
+    {
+     "node": "R4L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R4L2",
+   "zone": "Zone 2",
+   "level": 2,
+   "village": "Chirpura",
+   "meter": "3",
+   "sort_order": 4,
+   "minus": []
+  },
+  {
+   "node_id": "R6L1",
+   "zone": "Zone 3",
+   "level": 1,
+   "village": "Maniyan",
+   "meter": "OHT-3",
+   "sort_order": 5,
+   "minus": [
+    {
+     "node": "R6L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R6L2",
+   "zone": "Zone 3",
+   "level": 2,
+   "village": "Kunwarpura",
+   "meter": "29",
+   "sort_order": 6,
+   "minus": []
+  },
+  {
+   "node_id": "R8L1",
+   "zone": "Zone 4",
+   "level": 1,
+   "village": "Sakera Bhandoran Khas",
+   "meter": "OHT-4",
+   "sort_order": 7,
+   "minus": [
+    {
+     "node": "R8L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R8L2",
+   "zone": "Zone 4",
+   "level": 2,
+   "village": "Sakera Bhandoran Bhata",
+   "meter": "Sakera Bhandoran Bhata",
+   "sort_order": 8,
+   "minus": []
+  },
+  {
+   "node_id": "R9L1",
+   "zone": "Zone 4",
+   "level": 1,
+   "village": "Sakera Bhandoran Khas",
+   "meter": "7",
+   "sort_order": 9,
+   "minus": []
+  },
+  {
+   "node_id": "R9L2",
+   "zone": "Zone 4",
+   "level": 2,
+   "village": "Sakera Bhandoran Bhata",
+   "meter": "48",
+   "sort_order": 10,
+   "minus": []
+  },
+  {
+   "node_id": "R11L1",
+   "zone": "Zone 5",
+   "level": 1,
+   "village": "Gova Purvi",
+   "meter": "32",
+   "sort_order": 11,
+   "minus": [
+    {
+     "node": "R11L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R12L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R11L2",
+   "zone": "Zone 5",
+   "level": 2,
+   "village": "Gova Purvi",
+   "meter": "9",
+   "sort_order": 12,
+   "minus": [
+    {
+     "node": "R11L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R11L3",
+   "zone": "Zone 5",
+   "level": 3,
+   "village": "Gova Paschami",
+   "meter": "Gova Paschami",
+   "sort_order": 13,
+   "minus": []
+  },
+  {
+   "node_id": "R12L2",
+   "zone": "Zone 5",
+   "level": 2,
+   "village": "Manetha",
+   "meter": "8",
+   "sort_order": 14,
+   "minus": []
+  },
+  {
+   "node_id": "R13L1",
+   "zone": "Zone 5",
+   "level": 1,
+   "village": "Sakera Bhandoran Har",
+   "meter": "Sakera Bhandoran Har",
+   "sort_order": 15,
+   "minus": []
+  },
+  {
+   "node_id": "R15L1",
+   "zone": "Zone 6",
+   "level": 1,
+   "village": "Chomo Khas",
+   "meter": "OHT-6",
+   "sort_order": 16,
+   "minus": [
+    {
+     "node": "R15L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R16L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R17L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R15L2",
+   "zone": "Zone 6",
+   "level": 2,
+   "village": "Pahadi Baksi",
+   "meter": "30",
+   "sort_order": 17,
+   "minus": [
+    {
+     "node": "R15L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R15L3",
+   "zone": "Zone 6",
+   "level": 3,
+   "village": "Banjaripura Khas",
+   "meter": "31",
+   "sort_order": 18,
+   "minus": [
+    {
+     "node": "R15L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R15L4",
+   "zone": "Zone 6",
+   "level": 4,
+   "village": "Banjaripura Bhata",
+   "meter": "Banjaripura Bhata",
+   "sort_order": 19,
+   "minus": []
+  },
+  {
+   "node_id": "R16L2",
+   "zone": "Zone 6",
+   "level": 2,
+   "village": "Chomo Khas",
+   "meter": "11",
+   "sort_order": 20,
+   "minus": []
+  },
+  {
+   "node_id": "R17L2",
+   "zone": "Zone 6",
+   "level": 2,
+   "village": "Chomo Bhata",
+   "meter": "13",
+   "sort_order": 21,
+   "minus": []
+  },
+  {
+   "node_id": "R19L1",
+   "zone": "Zone 7",
+   "level": 1,
+   "village": "Birora Khet",
+   "meter": "OHT-7",
+   "sort_order": 22,
+   "minus": [
+    {
+     "node": "R19L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R19L2",
+   "zone": "Zone 7",
+   "level": 2,
+   "village": "Parakhera",
+   "meter": "14",
+   "sort_order": 23,
+   "minus": []
+  },
+  {
+   "node_id": "R21L1",
+   "zone": "Zone 8",
+   "level": 1,
+   "village": "Birora Pahad Khas",
+   "meter": "OHT-8",
+   "sort_order": 24,
+   "minus": [
+    {
+     "node": "R21L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R22L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R24L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R21L2",
+   "zone": "Zone 8",
+   "level": 2,
+   "village": "Birora Pahad Khas",
+   "meter": "34",
+   "sort_order": 25,
+   "minus": []
+  },
+  {
+   "node_id": "R22L2",
+   "zone": "Zone 8",
+   "level": 2,
+   "village": "Birora Pahad North",
+   "meter": "Birora Pahad North",
+   "sort_order": 26,
+   "minus": [
+    {
+     "node": "R22L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R22L3",
+   "zone": "Zone 8",
+   "level": 3,
+   "village": "Chikta Gulenda",
+   "meter": "35",
+   "sort_order": 27,
+   "minus": []
+  },
+  {
+   "node_id": "R23L3",
+   "zone": "Zone 8",
+   "level": 3,
+   "village": "Sakera Panchayat",
+   "meter": "Sakera Panchayat",
+   "sort_order": 28,
+   "minus": []
+  },
+  {
+   "node_id": "R24L2",
+   "zone": "Zone 8",
+   "level": 2,
+   "village": "Birora Pahad Bhata",
+   "meter": "Birora Pahad Bhata",
+   "sort_order": 29,
+   "minus": [
+    {
+     "node": "R24L3",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R25L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R24L3",
+   "zone": "Zone 8",
+   "level": 3,
+   "village": "Bachhauda",
+   "meter": "Bachhauda",
+   "sort_order": 30,
+   "minus": []
+  },
+  {
+   "node_id": "R25L3",
+   "zone": "Zone 8",
+   "level": 3,
+   "village": "Mavai",
+   "meter": "Mavai",
+   "sort_order": 31,
+   "minus": []
+  },
+  {
+   "node_id": "R27L1",
+   "zone": "Zone 9",
+   "level": 1,
+   "village": "Bitar",
+   "meter": "12",
+   "sort_order": 32,
+   "minus": [
+    {
+     "node": "R27L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R28L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R29L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R30L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R27L2",
+   "zone": "Zone 9",
+   "level": 2,
+   "village": "Bitar",
+   "meter": "6",
+   "sort_order": 33,
+   "minus": []
+  },
+  {
+   "node_id": "R28L2",
+   "zone": "Zone 9",
+   "level": 2,
+   "village": "Gailwara Bhata",
+   "meter": "10",
+   "sort_order": 34,
+   "minus": []
+  },
+  {
+   "node_id": "R29L2",
+   "zone": "Zone 9",
+   "level": 2,
+   "village": "Gora Gusai Khas",
+   "meter": "4",
+   "sort_order": 35,
+   "minus": [
+    {
+     "node": "R29L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R29L3",
+   "zone": "Zone 9",
+   "level": 3,
+   "village": "Gora Bhata",
+   "meter": "Gora Bhata",
+   "sort_order": 36,
+   "minus": []
+  },
+  {
+   "node_id": "R30L2",
+   "zone": "Zone 9",
+   "level": 2,
+   "village": "Gailwara Khas",
+   "meter": "5",
+   "sort_order": 37,
+   "minus": [
+    {
+     "node": "R30L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R30L3",
+   "zone": "Zone 9",
+   "level": 3,
+   "village": "Jalandhar",
+   "meter": "Jalandhar",
+   "sort_order": 38,
+   "minus": []
+  },
+  {
+   "node_id": "R32L1",
+   "zone": "Zone 10",
+   "level": 1,
+   "village": "Madiya Khas",
+   "meter": "OHT-10",
+   "sort_order": 39,
+   "minus": [
+    {
+     "node": "R32L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R33L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R32L2",
+   "zone": "Zone 10",
+   "level": 2,
+   "village": "Gatara",
+   "meter": "36",
+   "sort_order": 40,
+   "minus": [
+    {
+     "node": "R32L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R32L3",
+   "zone": "Zone 10",
+   "level": 3,
+   "village": "Achhru Mata",
+   "meter": "Achhru Mata",
+   "sort_order": 41,
+   "minus": []
+  },
+  {
+   "node_id": "R33L2",
+   "zone": "Zone 10",
+   "level": 2,
+   "village": "Saitpura",
+   "meter": "33",
+   "sort_order": 42,
+   "minus": [
+    {
+     "node": "R33L3",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R34L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R33L3",
+   "zone": "Zone 10",
+   "level": 3,
+   "village": "Barah Bujurg",
+   "meter": "Barah Bujurg",
+   "sort_order": 43,
+   "minus": []
+  },
+  {
+   "node_id": "R34L3",
+   "zone": "Zone 10",
+   "level": 3,
+   "village": "Tilpura",
+   "meter": "Tilpura",
+   "sort_order": 44,
+   "minus": []
+  },
+  {
+   "node_id": "R36L1",
+   "zone": "Zone 11",
+   "level": 1,
+   "village": "Bhopalpura",
+   "meter": "OHT-11",
+   "sort_order": 45,
+   "minus": [
+    {
+     "node": "R36L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R37L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R38L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R36L2",
+   "zone": "Zone 11",
+   "level": 2,
+   "village": "Madwa rajgarh",
+   "meter": "24",
+   "sort_order": 46,
+   "minus": []
+  },
+  {
+   "node_id": "R37L2",
+   "zone": "Zone 11",
+   "level": 2,
+   "village": "Nayakhera",
+   "meter": "27",
+   "sort_order": 47,
+   "minus": []
+  },
+  {
+   "node_id": "R38L2",
+   "zone": "Zone 11",
+   "level": 2,
+   "village": "Bhopalpura",
+   "meter": "26",
+   "sort_order": 48,
+   "minus": [
+    {
+     "node": "R38L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R38L3",
+   "zone": "Zone 11",
+   "level": 3,
+   "village": "Keripura",
+   "meter": "Keripura",
+   "sort_order": 49,
+   "minus": [
+    {
+     "node": "R38L4",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R39L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R38L4",
+   "zone": "Zone 11",
+   "level": 4,
+   "village": "Ghurara Jagir",
+   "meter": "25",
+   "sort_order": 50,
+   "minus": []
+  },
+  {
+   "node_id": "R39L4",
+   "zone": "Zone 11",
+   "level": 4,
+   "village": "Bhopalpura",
+   "meter": "15",
+   "sort_order": 51,
+   "minus": [
+    {
+     "node": "R39L5",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R39L5",
+   "zone": "Zone 11",
+   "level": 5,
+   "village": "Veersagar Tal",
+   "meter": "Veersagar Tal",
+   "sort_order": 52,
+   "minus": []
+  },
+  {
+   "node_id": "R41L1",
+   "zone": "Zone 12",
+   "level": 1,
+   "village": "Ladwari Khas",
+   "meter": "OHT-12",
+   "sort_order": 53,
+   "minus": [
+    {
+     "node": "R41L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R42L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R43L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R41L2",
+   "zone": "Zone 12",
+   "level": 2,
+   "village": "Veersagar Khas",
+   "meter": "16",
+   "sort_order": 54,
+   "minus": []
+  },
+  {
+   "node_id": "R42L2",
+   "zone": "Zone 12",
+   "level": 2,
+   "village": "Tenipura",
+   "meter": "Tenipura",
+   "sort_order": 55,
+   "minus": [
+    {
+     "node": "R42L3",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R43L3",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R44L3",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R45L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R42L3",
+   "zone": "Zone 12",
+   "level": 3,
+   "village": "Ladwari Tal",
+   "meter": "Ladwari Tal",
+   "sort_order": 56,
+   "minus": []
+  },
+  {
+   "node_id": "R43L3",
+   "zone": "Zone 12",
+   "level": 3,
+   "village": "Bishanpura Bhata",
+   "meter": "Bishanpura Bhata",
+   "sort_order": 57,
+   "minus": []
+  },
+  {
+   "node_id": "R44L3",
+   "zone": "Zone 12",
+   "level": 3,
+   "village": "Bishanpura Bhata",
+   "meter": "Bishanpura Bhata #2",
+   "sort_order": 58,
+   "minus": []
+  },
+  {
+   "node_id": "R45L3",
+   "zone": "Zone 12",
+   "level": 3,
+   "village": "Atarra",
+   "meter": "Atarra",
+   "sort_order": 59,
+   "minus": [
+    {
+     "node": "R45L4",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R46L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R45L4",
+   "zone": "Zone 12",
+   "level": 4,
+   "village": "Jaitwara",
+   "meter": "Jaitwara",
+   "sort_order": 60,
+   "minus": []
+  },
+  {
+   "node_id": "R46L4",
+   "zone": "Zone 12",
+   "level": 4,
+   "village": "Daretha",
+   "meter": "18",
+   "sort_order": 61,
+   "minus": [
+    {
+     "node": "R46L5",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R46L5",
+   "zone": "Zone 12",
+   "level": 5,
+   "village": "Daretha",
+   "meter": "17",
+   "sort_order": 62,
+   "minus": []
+  },
+  {
+   "node_id": "R48L1",
+   "zone": "Zone 13",
+   "level": 1,
+   "village": "Kakawani Khas",
+   "meter": "OHT-13",
+   "sort_order": 63,
+   "minus": [
+    {
+     "node": "R48L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R49L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R48L2",
+   "zone": "Zone 13",
+   "level": 2,
+   "village": "Barah Bujurg",
+   "meter": "38",
+   "sort_order": 64,
+   "minus": []
+  },
+  {
+   "node_id": "R49L2",
+   "zone": "Zone 13",
+   "level": 2,
+   "village": "Kakawani Bhata",
+   "meter": "37",
+   "sort_order": 65,
+   "minus": [
+    {
+     "node": "R49L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R49L3",
+   "zone": "Zone 13",
+   "level": 3,
+   "village": "Keshriganj",
+   "meter": "Keshriganj",
+   "sort_order": 66,
+   "minus": []
+  },
+  {
+   "node_id": "R52L1",
+   "zone": "Zone 14",
+   "level": 1,
+   "village": "Majra Suri",
+   "meter": "OHT-14",
+   "sort_order": 67,
+   "minus": [
+    {
+     "node": "R52L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R53L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R52L2",
+   "zone": "Zone 14",
+   "level": 2,
+   "village": "Pancham Khera",
+   "meter": "46",
+   "sort_order": 68,
+   "minus": [
+    {
+     "node": "R52L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R52L3",
+   "zone": "Zone 14",
+   "level": 3,
+   "village": "Mamora",
+   "meter": "Mamora",
+   "sort_order": 69,
+   "minus": []
+  },
+  {
+   "node_id": "R53L2",
+   "zone": "Zone 14",
+   "level": 2,
+   "village": "Kakawani Khas",
+   "meter": "Kakawani Khas",
+   "sort_order": 70,
+   "minus": [
+    {
+     "node": "R53L3",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R54L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R53L3",
+   "zone": "Zone 14",
+   "level": 3,
+   "village": "Majra Suri",
+   "meter": "Majra Suri",
+   "sort_order": 71,
+   "minus": []
+  },
+  {
+   "node_id": "R54L3",
+   "zone": "Zone 14",
+   "level": 3,
+   "village": "Luhurguwan",
+   "meter": "Luhurguwan",
+   "sort_order": 72,
+   "minus": []
+  },
+  {
+   "node_id": "R56L1",
+   "zone": "Zone 15",
+   "level": 1,
+   "village": "Tatarpura",
+   "meter": "OHT-15",
+   "sort_order": 73,
+   "minus": [
+    {
+     "node": "R56L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R57L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R58L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R56L2",
+   "zone": "Zone 15",
+   "level": 2,
+   "village": "Jawaharpura",
+   "meter": "Jawaharpura",
+   "sort_order": 74,
+   "minus": []
+  },
+  {
+   "node_id": "R57L2",
+   "zone": "Zone 15",
+   "level": 2,
+   "village": "Jawaharpura",
+   "meter": "Jawaharpura #2",
+   "sort_order": 75,
+   "minus": []
+  },
+  {
+   "node_id": "R58L2",
+   "zone": "Zone 15",
+   "level": 2,
+   "village": "Maujipura khas",
+   "meter": "44",
+   "sort_order": 76,
+   "minus": [
+    {
+     "node": "R58L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R58L3",
+   "zone": "Zone 15",
+   "level": 3,
+   "village": "Jiraoni",
+   "meter": "Jiraoni",
+   "sort_order": 77,
+   "minus": [
+    {
+     "node": "R58L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R58L4",
+   "zone": "Zone 15",
+   "level": 4,
+   "village": "Majal",
+   "meter": "45",
+   "sort_order": 78,
+   "minus": [
+    {
+     "node": "R58L5",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R58L5",
+   "zone": "Zone 15",
+   "level": 5,
+   "village": "Majra Suri",
+   "meter": "Majra Suri #2",
+   "sort_order": 79,
+   "minus": []
+  },
+  {
+   "node_id": "R60L1",
+   "zone": "Zone 16",
+   "level": 1,
+   "village": "Dirguwan",
+   "meter": "39",
+   "sort_order": 80,
+   "minus": []
+  },
+  {
+   "node_id": "R61L1",
+   "zone": "Zone 16",
+   "level": 1,
+   "village": "Mudeni",
+   "meter": "40",
+   "sort_order": 81,
+   "minus": []
+  },
+  {
+   "node_id": "R62L1",
+   "zone": "Zone 16",
+   "level": 1,
+   "village": "Majra Kachhar",
+   "meter": "43",
+   "sort_order": 82,
+   "minus": [
+    {
+     "node": "R62L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R62L2",
+   "zone": "Zone 16",
+   "level": 2,
+   "village": "Majra Khairai",
+   "meter": "Majra Khairai",
+   "sort_order": 83,
+   "minus": []
+  },
+  {
+   "node_id": "R64L1",
+   "zone": "Zone 17",
+   "level": 1,
+   "village": "Todi",
+   "meter": "OHT-17",
+   "sort_order": 84,
+   "minus": [
+    {
+     "node": "R64L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R65L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R64L2",
+   "zone": "Zone 17",
+   "level": 2,
+   "village": "Bhelsi Khurd",
+   "meter": "41",
+   "sort_order": 85,
+   "minus": []
+  },
+  {
+   "node_id": "R65L2",
+   "zone": "Zone 17",
+   "level": 2,
+   "village": "Bhelsi Khurd",
+   "meter": "42",
+   "sort_order": 86,
+   "minus": []
+  },
+  {
+   "node_id": "R67L1",
+   "zone": "Zone 18",
+   "level": 1,
+   "village": "Majra Shivlal",
+   "meter": "OHT-18",
+   "sort_order": 87,
+   "minus": [
+    {
+     "node": "R67L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R68L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R69L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R67L2",
+   "zone": "Zone 18",
+   "level": 2,
+   "village": "Boresar bhata",
+   "meter": "Boresar bhata",
+   "sort_order": 88,
+   "minus": [
+    {
+     "node": "R67L3",
+     "minus_type": "Supplied of node"
+    }
+   ]
+  },
+  {
+   "node_id": "R67L3",
+   "zone": "Zone 18",
+   "level": 3,
+   "village": "Majra Shivlal",
+   "meter": "Majra Shivlal",
+   "sort_order": 89,
+   "minus": [
+    {
+     "node": "R67L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R68L2",
+   "zone": "Zone 18",
+   "level": 2,
+   "village": "Jera Khas",
+   "meter": "19",
+   "sort_order": 90,
+   "minus": [
+    {
+     "node": "R68L3",
+     "minus_type": "Supplied of node"
+    }
+   ]
+  },
+  {
+   "node_id": "R68L3",
+   "zone": "Zone 18",
+   "level": 3,
+   "village": "Simra Khas",
+   "meter": "20",
+   "sort_order": 91,
+   "minus": [
+    {
+     "node": "R68L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R68L4",
+   "zone": "Zone 18",
+   "level": 4,
+   "village": "Rampura Naj Simra",
+   "meter": "Rampura Naj Simra",
+   "sort_order": 92,
+   "minus": []
+  },
+  {
+   "node_id": "R69L2",
+   "zone": "Zone 18",
+   "level": 2,
+   "village": "Jera Khas",
+   "meter": "Jera Khas",
+   "sort_order": 93,
+   "minus": []
+  },
+  {
+   "node_id": "R71L1",
+   "zone": "Zone 19",
+   "level": 1,
+   "village": "Jera Khas",
+   "meter": "OHT-19",
+   "sort_order": 94,
+   "minus": [
+    {
+     "node": "R71L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R72L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R73L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R71L2",
+   "zone": "Zone 19",
+   "level": 2,
+   "village": "Jera Bhata",
+   "meter": "21",
+   "sort_order": 95,
+   "minus": [
+    {
+     "node": "R71L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R71L3",
+   "zone": "Zone 19",
+   "level": 3,
+   "village": "Chhewla Mata",
+   "meter": "Chhewla Mata",
+   "sort_order": 96,
+   "minus": [
+    {
+     "node": "R71L4",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R71L4",
+   "zone": "Zone 19",
+   "level": 4,
+   "village": "Kachhiya Khera",
+   "meter": "22",
+   "sort_order": 97,
+   "minus": []
+  },
+  {
+   "node_id": "R72L2",
+   "zone": "Zone 19",
+   "level": 2,
+   "village": "Simra Khas",
+   "meter": "Simra Khas",
+   "sort_order": 98,
+   "minus": []
+  },
+  {
+   "node_id": "R73L2",
+   "zone": "Zone 19",
+   "level": 2,
+   "village": "Banyani",
+   "meter": "Banyani",
+   "sort_order": 99,
+   "minus": []
+  },
+  {
+   "node_id": "R75L1",
+   "zone": "Zone 20",
+   "level": 1,
+   "village": "Jera Khas",
+   "meter": "OHT-20",
+   "sort_order": 100,
+   "minus": [
+    {
+     "node": "R75L2",
+     "minus_type": "Meter KL"
+    },
+    {
+     "node": "R76L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R75L2",
+   "zone": "Zone 20",
+   "level": 2,
+   "village": "Mahua Bag",
+   "meter": "23",
+   "sort_order": 101,
+   "minus": [
+    {
+     "node": "R75L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R75L3",
+   "zone": "Zone 20",
+   "level": 3,
+   "village": "Banyani",
+   "meter": "50",
+   "sort_order": 102,
+   "minus": []
+  },
+  {
+   "node_id": "R76L2",
+   "zone": "Zone 20",
+   "level": 2,
+   "village": "Bamroli",
+   "meter": "28",
+   "sort_order": 103,
+   "minus": [
+    {
+     "node": "R76L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R76L3",
+   "zone": "Zone 20",
+   "level": 3,
+   "village": "Jawaharpura",
+   "meter": "Jawaharpura #3",
+   "sort_order": 104,
+   "minus": []
+  },
+  {
+   "node_id": "R78L1",
+   "zone": "Zone 21",
+   "level": 1,
+   "village": "Simra Khas",
+   "meter": "49",
+   "sort_order": 105,
+   "minus": [
+    {
+     "node": "R78L2",
+     "minus_type": "Meter KL"
+    }
+   ]
+  },
+  {
+   "node_id": "R78L2",
+   "zone": "Zone 21",
+   "level": 2,
+   "village": "Simra Bhata",
+   "meter": "47",
+   "sort_order": 106,
+   "minus": [
+    {
+     "node": "R78L3",
+     "minus_type": "Meter KL"
+    }
+   ]
+  }
+ ],
+ "chemicals": [
+  {
+   "chemical_name": "Alum",
+   "uom": "kg",
+   "purpose": "Coagulant — makes mud settle",
+   "min_dose": 15,
+   "max_dose": 100,
+   "typical_dose": "35–40, up to 100 in monsoon",
+   "reorder_level": 2500,
+   "opening_stock": 0
+  },
+  {
+   "chemical_name": "Lime",
+   "uom": "kg",
+   "purpose": "pH correction",
+   "min_dose": 5,
+   "max_dose": 15,
+   "typical_dose": "5–15",
+   "reorder_level": 800,
+   "opening_stock": 0
+  },
+  {
+   "chemical_name": "Chlorine",
+   "uom": "kg",
+   "purpose": "Disinfection",
+   "min_dose": 1,
+   "max_dose": 3,
+   "typical_dose": "1–3",
+   "reorder_level": 300,
+   "opening_stock": 0
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sb_project",
+  "project_name",
+  "piu",
+  "block",
+  "lab_report_header",
+  "agreement_no",
+  "cb_p1",
+  "contract_value",
+  "approved_variation_amount",
+  "revised_value",
+  "om_share_percent",
+  "monthly_om_amount",
+  "total_census_population",
+  "sb_rules",
+  "om_mode",
+  "lpcd_min",
+  "ufw_base",
+  "ufw_allow",
+  "gst_percent",
+  "complaint_sla_days",
+  "cb_r1",
+  "treatment_loss_allow",
+  "treatment_loss_alarm",
+  "pressure_limit",
+  "compensation_rate",
+  "complaint_deduction_percent",
+  "sb_power",
+  "demand_mld",
+  "approved_kwh_day",
+  "approved_kwh_day_fixed",
+  "cb_w1",
+  "power_unit_rate",
+  "sb_erp",
+  "erp_warehouse",
+  "cb_e1",
+  "erp_item_group",
+  "sb_wq",
+  "raw_ph_min",
+  "raw_ph_max",
+  "clear_ph_min",
+  "clear_ph_max",
+  "cb_q1",
+  "turbidity_warn",
+  "turbidity_max",
+  "chlorine_min",
+  "chlorine_max",
+  "cb_q2",
+  "tap_chlorine_min",
+  "tap_chlorine_max",
+  "sb_supply",
+  "lpcd_high",
+  "lpcd_low",
+  "cb_s1",
+  "min_coverage_percent",
+  "sb_ai",
+  "ai_read_enabled",
+  "ai_model",
+  "cb_a1",
+  "ai_api_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "sb_project",
+   "fieldtype": "Section Break",
+   "label": "Project"
+  },
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "label": "Project"
+  },
+  {
+   "fieldname": "piu",
+   "fieldtype": "Data",
+   "label": "PIU"
+  },
+  {
+   "fieldname": "block",
+   "fieldtype": "Data",
+   "label": "Block"
+  },
+  {
+   "fieldname": "lab_report_header",
+   "fieldtype": "Small Text",
+   "label": "Lab report header (one line per row)"
+  },
+  {
+   "fieldname": "agreement_no",
+   "fieldtype": "Data",
+   "label": "Agreement"
+  },
+  {
+   "fieldname": "cb_p1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "contract_value",
+   "fieldtype": "Currency",
+   "label": "Contract value"
+  },
+  {
+   "fieldname": "approved_variation_amount",
+   "fieldtype": "Currency",
+   "label": "Total approved variation amount"
+  },
+  {
+   "fieldname": "revised_value",
+   "fieldtype": "Currency",
+   "label": "Revised value"
+  },
+  {
+   "fieldname": "om_share_percent",
+   "fieldtype": "Float",
+   "label": "O&M share (%)"
+  },
+  {
+   "fieldname": "monthly_om_amount",
+   "fieldtype": "Currency",
+   "label": "Monthly O&M amount"
+  },
+  {
+   "fieldname": "total_census_population",
+   "fieldtype": "Int",
+   "label": "Total census population"
+  },
+  {
+   "fieldname": "sb_rules",
+   "fieldtype": "Section Break",
+   "label": "Billing rules"
+  },
+  {
+   "fieldname": "om_mode",
+   "fieldtype": "Select",
+   "label": "O&M mode",
+   "options": "Partial\nFull",
+   "default": "Partial"
+  },
+  {
+   "fieldname": "lpcd_min",
+   "fieldtype": "Float",
+   "label": "Minimum LPCD"
+  },
+  {
+   "fieldname": "ufw_base",
+   "fieldtype": "Float",
+   "label": "UFW base (LPCD)"
+  },
+  {
+   "fieldname": "ufw_allow",
+   "fieldtype": "Float",
+   "label": "UFW allowance (%)"
+  },
+  {
+   "fieldname": "gst_percent",
+   "fieldtype": "Float",
+   "label": "GST (%)"
+  },
+  {
+   "fieldname": "complaint_sla_days",
+   "fieldtype": "Int",
+   "label": "Complaint SLA (days)"
+  },
+  {
+   "fieldname": "cb_r1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "treatment_loss_allow",
+   "fieldtype": "Float",
+   "label": "Treatment loss allowed (%)"
+  },
+  {
+   "fieldname": "treatment_loss_alarm",
+   "fieldtype": "Float",
+   "label": "Treatment loss alarm (%)"
+  },
+  {
+   "fieldname": "pressure_limit",
+   "fieldtype": "Float",
+   "label": "Minimum pressure (m)"
+  },
+  {
+   "fieldname": "compensation_rate",
+   "fieldtype": "Currency",
+   "label": "Compensation rate",
+   "hidden": 1
+  },
+  {
+   "fieldname": "complaint_deduction_percent",
+   "fieldtype": "Float",
+   "label": "Complaint deduction per event (% of village amount)"
+  },
+  {
+   "fieldname": "sb_power",
+   "fieldtype": "Section Break",
+   "label": "Power consumption"
+  },
+  {
+   "fieldname": "demand_mld",
+   "fieldtype": "Float",
+   "label": "Intermediate demand of water (MLD) (X)"
+  },
+  {
+   "fieldname": "approved_kwh_day",
+   "fieldtype": "Float",
+   "label": "Approved power guarantee (KWH/day) Variable (F)"
+  },
+  {
+   "fieldname": "approved_kwh_day_fixed",
+   "fieldtype": "Float",
+   "label": "Approved power guarantee (KWH/day) Fixed"
+  },
+  {
+   "fieldname": "cb_w1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "power_unit_rate",
+   "fieldtype": "Currency",
+   "label": "Per unit charges (₹/kWh)"
+  },
+  {
+   "fieldname": "sb_erp",
+   "fieldtype": "Section Break",
+   "label": "ERPNext stock"
+  },
+  {
+   "fieldname": "erp_warehouse",
+   "fieldtype": "Link",
+   "label": "WTP store warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "cb_e1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "erp_item_group",
+   "fieldtype": "Link",
+   "label": "Chemical item group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "sb_wq",
+   "fieldtype": "Section Break",
+   "label": "Water quality limits"
+  },
+  {
+   "fieldname": "raw_ph_min",
+   "fieldtype": "Float",
+   "label": "Raw water pH from"
+  },
+  {
+   "fieldname": "raw_ph_max",
+   "fieldtype": "Float",
+   "label": "Raw water pH up to"
+  },
+  {
+   "fieldname": "clear_ph_min",
+   "fieldtype": "Float",
+   "label": "Clear water pH from"
+  },
+  {
+   "fieldname": "clear_ph_max",
+   "fieldtype": "Float",
+   "label": "Clear water pH up to"
+  },
+  {
+   "fieldname": "cb_q1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "turbidity_warn",
+   "fieldtype": "Float",
+   "label": "Clear water turbidity warning above (NTU)"
+  },
+  {
+   "fieldname": "turbidity_max",
+   "fieldtype": "Float",
+   "label": "Clear water turbidity limit (NTU)"
+  },
+  {
+   "fieldname": "chlorine_min",
+   "fieldtype": "Float",
+   "label": "Clear water chlorine from (ppm)"
+  },
+  {
+   "fieldname": "chlorine_max",
+   "fieldtype": "Float",
+   "label": "Clear water chlorine up to (ppm)"
+  },
+  {
+   "fieldname": "cb_q2",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "tap_chlorine_min",
+   "fieldtype": "Float",
+   "label": "Consumer tap chlorine from (ppm)"
+  },
+  {
+   "fieldname": "tap_chlorine_max",
+   "fieldtype": "Float",
+   "label": "Consumer tap chlorine up to (ppm)"
+  },
+  {
+   "fieldname": "sb_supply",
+   "fieldtype": "Section Break",
+   "label": "Supply and billing limits"
+  },
+  {
+   "fieldname": "lpcd_high",
+   "fieldtype": "Float",
+   "label": "LPCD highlighted above"
+  },
+  {
+   "fieldname": "lpcd_low",
+   "fieldtype": "Float",
+   "label": "LPCD highlighted below"
+  },
+  {
+   "fieldname": "cb_s1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "min_coverage_percent",
+   "fieldtype": "Float",
+   "label": "Village billed from coverage (%)"
+  },
+  {
+   "fieldname": "sb_ai",
+   "fieldtype": "Section Break",
+   "label": "AI meter reading"
+  },
+  {
+   "fieldname": "ai_read_enabled",
+   "fieldtype": "Check",
+   "label": "Read meter photos with AI"
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "AI model"
+  },
+  {
+   "fieldname": "cb_a1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "ai_api_key",
+   "fieldtype": "Password",
+   "label": "Anthropic API key"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-02 10:20:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  },
+  {
+   "role": "Water Supply OM Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  },
+  {
+   "role": "Water Supply OM User",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

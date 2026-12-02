@@ -1,0 +1,43 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "node",
+  "minus_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "node",
+   "fieldtype": "Data",
+   "label": "Node ID",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "minus_type",
+   "fieldtype": "Select",
+   "label": "Subtract",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Meter KL\nSupplied of node",
+   "default": "Meter KL"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-23 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Flow Chain Minus",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

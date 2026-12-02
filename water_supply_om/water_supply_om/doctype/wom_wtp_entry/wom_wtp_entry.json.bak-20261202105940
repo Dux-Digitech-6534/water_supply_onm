@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entry_date",
+  "entry_time",
+  "recorded_by",
+  "sb_raw",
+  "raw_ph",
+  "raw_turbidity",
+  "raw_chlorine",
+  "intake_kl",
+  "cb_w1",
+  "clear_ph",
+  "clear_turbidity",
+  "clear_chlorine",
+  "sb_cw",
+  "cw_meter",
+  "start_reading",
+  "end_reading",
+  "clear_water_kl",
+  "remarks",
+  "sb_dose",
+  "dosing"
+ ],
+ "fields": [
+  {
+   "fieldname": "entry_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "entry_time",
+   "fieldtype": "Data",
+   "label": "Time"
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Data",
+   "label": "Recorded by"
+  },
+  {
+   "fieldname": "sb_raw",
+   "fieldtype": "Section Break",
+   "label": "Raw water"
+  },
+  {
+   "fieldname": "raw_ph",
+   "fieldtype": "Float",
+   "label": "pH"
+  },
+  {
+   "fieldname": "raw_turbidity",
+   "fieldtype": "Float",
+   "label": "Turbidity (NTU)"
+  },
+  {
+   "fieldname": "raw_chlorine",
+   "fieldtype": "Float",
+   "label": "Chlorine (ppm)"
+  },
+  {
+   "fieldname": "intake_kl",
+   "fieldtype": "Float",
+   "label": "Raw water flow (KL)"
+  },
+  {
+   "fieldname": "cb_w1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "clear_ph",
+   "fieldtype": "Float",
+   "label": "Clear water pH"
+  },
+  {
+   "fieldname": "clear_turbidity",
+   "fieldtype": "Float",
+   "label": "Clear water turbidity (NTU)"
+  },
+  {
+   "fieldname": "clear_chlorine",
+   "fieldtype": "Float",
+   "label": "Clear water chlorine (ppm)"
+  },
+  {
+   "fieldname": "sb_cw",
+   "fieldtype": "Section Break",
+   "label": "Clear water meter"
+  },
+  {
+   "fieldname": "cw_meter",
+   "fieldtype": "Link",
+   "label": "Clear water meter",
+   "options": "WOM Flow Meter"
+  },
+  {
+   "fieldname": "start_reading",
+   "fieldtype": "Float",
+   "label": "Start reading (KL)"
+  },
+  {
+   "fieldname": "end_reading",
+   "fieldtype": "Float",
+   "label": "End reading (KL)"
+  },
+  {
+   "fieldname": "clear_water_kl",
+   "fieldtype": "Float",
+   "label": "Clear water (KL)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "sb_dose",
+   "fieldtype": "Section Break",
+   "label": "Chemical dosing"
+  },
+  {
+   "fieldname": "dosing",
+   "fieldtype": "Table",
+   "label": "Chemicals used",
+   "options": "WOM WTP Dosing"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM WTP Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "WOM WTP Operator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "entry_date",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:WTP-{entry_date}",
+ "naming_rule": "Expression"
+}

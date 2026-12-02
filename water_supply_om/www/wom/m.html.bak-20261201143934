@@ -1,0 +1,1135 @@
+<!-- no-cache -->
+<!-- no-breadcrumbs -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#5C4DE6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex, nofollow">
+<title>Water Supply O&amp;M</title>
+<script>
+/* theme first, so the page never flashes the other one: Light / Dark / Auto (follows the phone), chosen in Profile */
+(function setTheme() { var p = 'system'; try { p = JSON.parse(localStorage.getItem('wom.theme')) || 'system'; } catch (e) { /* default */ }
+  var d = p === 'dark' || (p === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light'); })();
+</script>
+<style>
+:root{--brand:#5C4DE6;--brand-2:#7a6df0;--bg:#F3F4F7;--panel:#fff;--ink:#1A2030;--mute:#667085;--line:#E7E9EE;--soft:#F7F7FB;
+  --ok:#1f9d6b;--ok-bg:#e7f6ef;--bad:#C8475E;--bad-bg:#fbecef;--warn:#b7791f;--warn-bg:#fdf3e3;--radius:14px;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06)}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--brand:#8a7ef8;--brand-2:#6D5EF6;--bg:#0A0D13;--panel:#141925;--ink:#E8EAF1;--mute:#98a2b3;--line:#232938;--soft:#1a2030;
+  --ok:#3ecf8e;--ok-bg:#12291f;--bad:#E8738A;--bad-bg:#2c1720;--warn:#e0a84a;--warn-bg:#2a2112;--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+button,input,select,textarea{font:inherit;color:inherit}
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:var(--bg)}
+.hd h1{font-size:18px;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .sub{font-size:12px;color:var(--mute);font-weight:400}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;flex:none}
+.wrap{padding:0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:0 0 12px}
+.card h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;cursor:pointer;min-height:108px}
+.mod .t{font-weight:650;font-size:15px}.mod .s{font-size:12.5px;color:var(--mute)}.mod .i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand)}
+.mod.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.pill.brand{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);border-color:transparent}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.sp{flex:1}
+.fld{display:flex;flex-direction:column;gap:5px;margin:0 0 12px}.fld label{font-size:12.5px;font-weight:600;color:var(--mute)}
+.in{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 12px;font-size:16px;outline:none}
+textarea.in{height:auto;min-height:70px;padding:10px 12px}
+.in:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.in.big{height:56px;font-size:22px;font-weight:650;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.full{width:100%}.btn.sm{height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
+.btn.bad{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
+.hint{font-size:13px;border-radius:10px;padding:9px 11px;margin:0 0 12px;background:var(--soft);color:var(--mute)}
+.hint.ok{background:var(--ok-bg);color:var(--ok)}.hint.bad{background:var(--bad-bg);color:var(--bad)}.hint.warn{background:var(--warn-bg);color:var(--warn)}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}.kv:last-child{border:0}.kv b{font-variant-numeric:tabular-nums}
+.mute{color:var(--mute)}.small{font-size:12.5px}.mono{font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.tile{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 4px;text-align:center;cursor:pointer;font-weight:700}
+.tile small{display:block;font-weight:500;font-size:11.5px;color:var(--mute)}
+.tile.on{background:color-mix(in srgb,var(--ok) 85%,#000);border-color:transparent;color:#fff}.tile.on small{color:#e7fff3}
+.tile.dis{opacity:.4;cursor:not-allowed}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:13.5px;cursor:pointer}
+.seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.photo{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.photo img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.meter{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--panel)}
+.meter .nm{font-weight:650}.meter.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#1A2030;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
+.toast.bad{background:var(--bad)}
+.layer{position:fixed;inset:0;z-index:30;background:rgba(10,13,19,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--panel);width:100%;max-width:560px;max-height:88vh;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
+.sheet h3{margin:0 0 12px;font-size:16px}
+.cam{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column}
+.cam video{flex:1;width:100%;object-fit:cover;min-height:0}
+.cam .bar{display:flex;align-items:center;justify-content:space-around;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);background:#000}
+.cam .shut{width:70px;height:70px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.25);cursor:pointer}
+.cam .gps{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;color:#fff;font-size:12.5px;background:rgba(0,0,0,.45);border-radius:10px;padding:7px 10px}
+.cam .cb{color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:12px;height:44px;min-width:70px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line);background:none;font-size:15px;cursor:pointer}
+.login{padding:calc(env(safe-area-inset-top) + 60px) 20px 20px}
+.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--brand),#2db7d8);display:grid;place-items:center;color:#fff;margin:0 0 14px}
+.empty{text-align:center;color:var(--mute);padding:20px 10px;font-size:14px}
+.spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:sp .8s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar-off{background:var(--warn-bg);color:var(--warn);font-size:13px;padding:8px 16px;text-align:center}
+/* header logo (DUX mark: dark on the light theme, white on the dark one) and the profile button */
+.th-d{display:none}:root[data-theme="dark"] .th-l{display:none}:root[data-theme="dark"] .th-d{display:block}
+.mk{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);flex:none}
+.mk img{width:22px;height:auto}
+.ib.round{border-radius:50%}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:650;letter-spacing:.02em;color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--panel));position:relative;border:0;padding:0;cursor:pointer;flex:none}
+.av::after{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:linear-gradient(135deg,#5C4DE6,#4F9FD8 55%,#0E9C8B);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+/* profile */
+.pf{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 0 16px}
+.pf .av{width:76px;height:76px;font-size:25px;cursor:default;margin-bottom:8px}
+.pf .av::after{inset:-4px;padding:2.5px}
+.pf h2{margin:0;font-size:21px;letter-spacing:-.02em}.pf p{margin:0 0 4px;font-size:12.5px;color:var(--mute)}
+.card.set{padding:0;overflow:hidden}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-top:1px solid var(--line);background:none;font-size:14px;text-align:left}
+.srow:first-child{border-top:0}
+button.srow{cursor:pointer}
+.srow.col{flex-direction:column;align-items:stretch;gap:10px}.srow.col .top{display:flex;align-items:center;gap:12px}
+.srow .si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);flex:none}
+.srow .si.cy{background:color-mix(in srgb,#0E9C8B 14%,transparent);color:#13a593}.srow .si.am{background:var(--warn-bg);color:var(--warn)}
+.srow b{font-weight:550}
+.srow .sv{margin-left:auto;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:4px;text-align:right}
+.tg{display:flex;padding:3px;border-radius:999px;background:var(--soft);border:1px solid var(--line);gap:2px}
+.tg button{flex:1;height:34px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:550;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.tg button.on{background:var(--panel);color:var(--brand);box-shadow:0 2px 8px rgba(22,28,46,.12)}
+:root[data-theme="dark"] .tg button.on{background:#262d3f}
+.btn.out{background:var(--bad-bg);color:var(--bad);border-color:transparent;height:52px;margin-top:4px}
+/* dropdowns in the app's colours (Android draws a <select> list in the phone's own colours) */
+.in.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer}
+.in.sel>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in.sel svg{transform:rotate(90deg);color:var(--mute);flex:none}
+.opt.rad{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-radius:10px}
+.opt.rad i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.rad.on{color:var(--brand);font-weight:600;background:color-mix(in srgb,var(--brand) 7%,transparent)}
+.opt.rad.on i{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3px var(--panel)}
+.pl .opt:last-child{border-bottom:0}
+/* Bill & Reports inside the app: the desk page in a frame under the app's own header */
+.dk{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.dk[hidden]{display:none}
+.dk .hd{position:static}
+.dk iframe{flex:1;width:100%;min-height:0;border:0;background:var(--panel)}
+html.dk-on,html.dk-on body{overflow:hidden}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<script>window.frappe = window.frappe || {};</script>
+<!-- csrf_token -->
+<script>
+(function () {
+'use strict';
+/* Water Supply O&M mobile app: daily site entries with photo + GPS, saved straight away or queued on the phone while
+   there is no network. Who may enter what comes from the server (DocType permissions), never from this page. */
+const VERSION = '1.2.0';
+const M = 'water_supply_om.mobile_v1.';
+const QKEY = 'wom.queue', BKEY = 'wom.boot';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = (n) => String(n).padStart(2, '0');
+const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => isoOf(new Date());
+const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const dmy = (s) => (s ? String(s).slice(0, 10).split('-').reverse().join('-') : '');
+const has = (v) => v !== '' && v != null && isFinite(parseFloat(v));
+const N = (v) => (has(v) ? parseFloat(v) : null);
+const fmt = (v, dp = 0) => (v == null || v === '' || !isFinite(v) ? '—' : Number(v).toLocaleString('en-IN', { maximumFractionDigits: dp }));
+const plain = (v) => (has(v) ? String(+(+v).toFixed(3)) : '');
+const uuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'w' + Date.now() + Math.random().toString(16).slice(2));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* nothing */ } }
+};
+const IC = {
+  back: '<path d="m15 18-6-6 6-6"/>', drop: '<path d="M12 3c3.6 4.3 6 7.2 6 10.4a6 6 0 0 1-12 0C6 10.2 8.4 7.3 12 3z"/>',
+  pump: '<circle cx="9" cy="13" r="5"/><path d="M14 13h6v-3h-6M9 8V4h4M9 13l2-2"/>', filter: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>', gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/>',
+  press: '<circle cx="12" cy="13" r="7"/><path d="M12 13V9M9 3h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', zap: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+  card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>', cloud: '<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
+  cam: '<path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 4v4h-4"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 20v-4h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>', chev: '<path d="m9 6 6 6-6 6"/>',
+  server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  shield: '<path d="M12 3 4.5 6v6c0 4.4 3.2 7.9 7.5 9 4.3-1.1 7.5-4.6 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  rocket: '<path d="M5.5 15.5c-1.5 1.2-2 4.5-2 4.5s3.3-.5 4.5-2"/><path d="m9 15-3-3c1-4.5 5-8.5 13-9-.5 8-4.5 12-10 12z"/><circle cx="14.5" cy="9.5" r="1.6"/>',
+  out: '<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="m16 16 4-4-4-4M20 12H10"/>', inbox: '<path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L21 13v6H3v-6z"/>'
+};
+const LOGO = { d: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAADSCAYAAABnw1pyAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAB/0SURBVHhe7Z0LmFxFmYZDQggqSc+pOtfJkBF3EIggIHJf5LIqCCgIuMguqCCL6MPNC6jLAl4wCqJcFxXkpqBrlCCwrCBEQGAVFKNyFSTcSbiGIJCQBHa/mvrbCclMpqf7dHdVne99nu/puXSfrv+vv75Tp/r0OeMIIYQQQgghxEtWGzdu+hqjyzyPEFJJ4jj75yTpPU3rbHmdGsf5WfjfhXi8oFlpnZ8PzcR2fg5d1qRmYVuXQ79qVYjrBujmEjQHcf0J+mNzyuYgrrvw81zogVVoLtp9Jx7Na/4g730j/nadzUt2IX5Hf+UzoM9B+2td7IH+3Ebr3vWSJMnRxRNtTxNCvAOD/JI87/u/NO1dSRjoDqmgXiebl5X7y/4fJv4atBB6ALoVRn4pDPy0OC6OQp/vliRTN54ypU9JGRBCXAQD93tmcGMQU8Hp9YY+ZOSDBg5lz8K0zWz+p6iDL2HCvbdS+QZFUbxRyoMQ0k1o0NXViuZtHvF3M/N+BLoG5v01s2SSZdmbpVwIaYgYs4M4nror6uh1iqJiZ/xrO/z8rga0fRQl26AuN4nj3k1HV/EO1OqGSZL8AzQwmtDGdfH8ddCmaaMJ42D9rkxcaNDUinq9aZvZdrYIdXI7/ncmft7XFLWUDyErYZbOYJZ31+unFZmjwBXrswEthZY1qCWo6VdGEur+FdMOPN4YRVFNQuwcNGiqEZkiHZplZ4vxt98miZlhZzvAsN8k5UQqz8AkHHn9OhRPkTgeVmpqnwTYWWjQVDMaMuzBGc4jmOlcYNaw+cFjtUENzAzFT6S2nzOfy0h4nYcGTbWq18+u8yehi5UqPpgkyVpSZqQCYOZ8ekjmDC2BP+4o4XUHGjRVpmxh12fWxUP42xlpOnUrKTcSKPCRo0PyETvZSPeT8LoHDZpql4Zm1oOHir/FDOuTRVHEUnokELRODpCjpyBkaha1+lkJr7vQoKlOqD6zxs9PJkl+WpqmG0kJEo/ROv0nHCktbfJsC+dkJxT56RJe96FBU51UfVaNn5dhUF+K+ttBSpF4htnJwsyelyMk7yUz55kSnhvQoKluaWitOr8WA30XKUniAVHUu7b5jCEUc5aju5sGBgYmSYhuQIOmuq3ljHo2jdp9zNk5mGnOCWXd2cSBeP4yeXKvlhDdgQZNuaIhoy5+gcPnraVEiVuMj+Ps6lA8Q+rtqTieuq7E5xY0aMo1mXqUgfNDc80EKVXiAOifC8Iy53xxFPVuI+G5Bw2aclVi1C/g5+N5hb3ug36YEY5X2Gt9KJXvJeG5CQ2acllmENn6LO7WOt1TypZ0GK3zT4Wy5mxkakqp7AgJz11o0JQPMkYth6QXK6WmSvmSDqBUspfkPgiJ331DwnMbGjTlk2Q2PT9J8gOkhEkbMddjRt4XhWLQ4nWXSHjuQ4OmfNPQskd2Ya1W65FSJiVjLmiPfD8dmDnPRmir2wg9gAZN+Sqp23uUyraQciYlked5gtzeG4o3yPr5HbXatEhC9AMaNOWzZOAt0jr/hJQ0aRHzbTrk9JZwzHnwCGCel7duo0FTvssMQDHqs1DS421lk2aJ4+zSsMy5eBE78M0lPL+gQVOhSOr4Gt7VpXmQv7NCMmdr0NnuEp5/0KCpkGRrubhTa72elDhpEKWyL4bkBVILh0h4fkKDpkKTWe7AIe08fnjYOErlHwntiyjwthMlPH+hQVMhSg5vX1CqeI+UOhmBKEp2wUzzVbscMHw+fZI15/w8Cc9vaNBUqBLDWQztKuVOViBJkk2SJH8hLHPOrkZoE2yEnkODpkKWzKSXap1+QEqeCFEUrQ1zfiwUc5YlmjlB3U2eBk2FrvpMOop4M4A6SqkpyMmcUMa+mPPDiKtPQgwDGjRVBYlJv4TZlbvX/u0cE5CLa8MxZ/t5A/p2Y4kvHGjQVFUkJv2MUvl0Kf9KEsfFDwIz51eVSt4r4YUFDZqqksSkH8iyLJUhUCkQ+0khjXe7tJEdJOGFh48GLXvNUjXc+1BhSur9ZpS/P1c1K4EkyQ4PyZxtLOmxEl6Y+DmDzp7ROn9yZGVP4TnPjkHP4TUvQS/L46hCO5ZBr0GvNqhhdwyNq3ewIOsyv9f/Z7ZNjU0mh6iVMM6VbQCl8r1trYRRL9azsu9KeOECs/HNoJeacze11pNHkvmE2lyPoVGZ261HUe/aUVRMs4+jK45734qi36ARaV2sbz7AgCG8s1EplW2J12yLAbUdYt4VM4X98PdPoL8+j9/Pws8/gm6B7jc7jOVNnMbdmEyukOfDZCgEC2J9F7Q4lJoQv7pCwgsbHw3ay8sGtonNNttsInZKvebOFziE/Rj681vI0XUw7nlmtmRn2ta0V8gjZbU05K+EozbWQ4zPBGbOt1bmJsI+GrS504M0n4yAOYowxoPDwCOSJJ+Jx4fNIDV9TbMekuQCRyF6sqQuGNI0zUxsofS3mWjg8UEcWeYSYvjQoKuBmXEgd9tDX8fs+naTS5q1lckDxsGFkqog6OvrewNi+41nY3tESZ0+F0XZ2yTEakCDriZxXGyGicjXkM97TfHL7KSysstA+d6SHu9BTJeHZM7QUnjVjhJedaBBV5vp06evEcfZbhgAM5HbxaYWZLZSKUnM8zHz9P5i/+jPs0MxZyM7eUj3k/CqBQ2a1DFnpmBm/U3k+OkqGrUdB34vdSCO40IyZxMLPOoYCa960KDJipgPYZDn47TO59vaqI5Rm50SxsQOkgqvUCo7KKSlKlN7KMXTJLxqghnDd2jQZDjM16GR7xkw6L95ViNNyxgcdkx/QvheXU8YbX8fdi6vhbIzNfWGfpgp4VUXJOMCz/a6NOgOgxn1AAb+D8zssgrLHmIOn5TwnQd9s5nZiYbSNzIZuGXcuIFJEmJ1QSH+hAZNGiGKip2R/z+HPpu2yxz5/CiKahK6s/T05P1o8+OhmLMcwfylKIpYQqw2SMZ/0aBJ4/SviT6YEfps2s6isy9J0E5Sq9UitPUOz8bviJJ6ehrj+60SIqFBk2ZAP2yfJPm9oc6mxSwWmOu0SMiuYS66PzuU/Eu+F5tLFkh8xECDJs2CGVwP6udHoZq0zKK/IuE6RWh5t0dk+YckPFKHBk1axSwFmBoKb8nDxJM9O23atEhCdQK07eSwzNnEkh0h4ZHloUGTMlAqOxCGtiw0k7az6PyzEmbXQZs+E5I5SywnS3hkRWjQpCxgzjuHdLqXkYkFY+SBgYHun/KFWea+IeVWdn4/kvDIcPhl0IOD5UVz/WNpPnGMKEq3TpL82dCMRKl8LwmxK6Ad26P+l4SSV5k5z0Zolbrt2Jjx0KD/hhl0Ic0nDmLuHgOTfiIUMzHjQ+vsWgmv42DnMB3tCOai+9ZvsrtqNbfW9p2EBk3aQZZlG6LP5gc0k15mLiYl4XUMe12UYq4/Y3TVknqYh/pYR0Ikq4IGTdoF+uqd6LcFIZi0XS/NviyhdQSY2Jsw07xNlgO8l9TBSyHfYqx0aNCknaCrzE1vF/lu0rb92b0IqWMXUUKtXxmKOZuxa3KIndz7JTzSCDRo0m60Tve0Bue/SadpupWE1VZgZOeEY8523Rlj91AJjzQKDZp0AhzWHuG74dj2Z6dISG0D73VCSOZsYsEO50QJj4wFGjTpFDA33649/jrJMsc9CGW8jah84jg9xJ/xOLqsOefnS3hkrNCgSQeZgP67yXcDSpKpG0s8pQLzN/eGxHv4vRRUl+yMr0FobduhBQ8NmnQSpab2oS+ftkY0XB+7LTlcL/0eeajrzbH9l3zNy4oST5mjtZ4sIZJmoEGTTqN1uoevRiRj5ToJpRTSNH0L8hHQF3sG43g0ioppEiJpFho06QY4nD/bx/VoYz6YQS+q1fp7JJSWMN+mQznf5c8YXLVsfsz1WHo3kRBJK9CgSTcwX8JAX/7Vt1mj7FROQAglXENiYBLM/gYfd1TDa/Bc52X4+X0SIGkVGjTpFjCnnXwyaDHS0i6NacZeOOZsl3+SJDtQwiNlQIMm3QT9eYEPJmXaiLaeI81uGeycTg3JnCWW4yQ8UhY0aNJNsixL0bfPuTyTFnMu7brF2NbnQjNnxPQ9CY+UCQ2adBv0rbN3CZF2XYFmlnIur9bFv/i27r4qSX4ul/BI2dCgSfeZvgYO+e9zzbjEfK7v7+9fUxraEohxR8QYzEX3rW9kt5kPfCVEUjY0aOICWqf7uzSLtm0pfqeUmiJNbImennQjbDeIS68a2TiKB831qiVE0g5o0MQRxqOP73TBwGQ83JnneSJtawmt1+5FyT7kzzhbtaSPnkvTdCMJkbQLGjRxBfRt12fRdiwUD5b1LTjMMNdCXLeHZM6YNC8zp0hKiKSd0KCJO2w2Ef07t1uzaHnf+UrlG0iDWmU8jOwql5ZuWpXxCq3Tf5X4SLuhQROXgKEd3Q1DE3NegNJ6hzSlZVCr54VkziYW9M/nJTzSCWjQxCXMui/6+oWV+759EnN+OUmSf5RmtAyM7KvhmXN+hoRHOgUNmrhGHGcXdcrc7Jpq8aq5FrO8fcugRg/1Z0yNLtsX2SwJj3QSGjRxDcw+zfnCw/R/2bI3MoX57Ctv3TJDl1LtRPvbL9lR3jJuXDnngpMxQoMmDrI6TLrtX1yxdZ8dJO/ZMkplW2K7L3dm59J+SRz3p2maSYik09CgiYugv09q5zKHbPvT8nYtg5pcF2X5ZGDm/FyJZ7SQZqBBExcxs9F2mZ0xZ8zQvyxv1TK9vb0a273Hn3G0aknelyBHO0iIpFv4ZtB4XGiugCbNJ+GyOmqz9HOi5QOvb8p7tMzAwMAkbO/mds72OyuzLj94xsb+EiLpJh4a9AIzY5Hmk4BBbX6/TOMz20qSrLRrOhtgzj8Nx5z/fnTBc51dwUODfp4GXQ2SJN+nrNq0xpP/RDZdCtjeGaGZM3Y4/ynhERegQRNXiaLetWEYi1eug7FJzPlKbLKE+whaMMs8Jjxz5nWdnYMGTVwGRjinlXVoYzx4/Q1lnseLMXOAP2NmdIk531oUxRslROIKNGjiMjDoc5qdqZrXob5vj6KoJptrGaXS98Dwl5X94WW3ZOMoHuKZUY5CgyYuE8fZx5sxaFvTxd1lXlA+TdO3Y3MLQzJnaGEUZRtKiMQ1aNDEZey388ZmiGLOD5V1TWeDXQ/PHwnMnJcpVbxXQiQuQoMmLlMUBY6+s4WNmrQ10OIprYv1ZRMtYy66j5nzH5pdanFRJhbs/D4mIRJXoUET10Gf/7mRmaudFeYLUdOby0vLYAK2fU1o5ozH/5D4iMvQoInroM+vGK1GxcAXQe+Sl5UCZu8XhmbOGPPnSnjEdWjQxHW0zr69KpO0M+diGX7eVV5SCnGcfj08c86uQmir2QiJ89Cgieug348c2SgHzRmP6X7y9FJIkuywkMzZjPEkyW/XWk+WEIkP0KCJ68BY9pEljJVkazf9N3lqKcRx9mH7fsO/p2+S3D2qlOqTEIkv0KCJ6+CwfIfhDFrq9jPytFLAe+2IbS4ZaYfgm2RHYy7Ru6mESHyCBk1cJ4qyt6HfX1u+FmQ99SvylFJIkmRjU1+hmLMZL4jF5K3UtXnSQWjQxHXMF07iOHulXgdizqfKv0shtC+iGMnyz8ESIvERGPSPadDEZcwNGmDQgzNba87lniZWq02LUFd3+jMORlc7jjBIF0Dh/4wGTVzGnHkAs3kiTadiVpjPlD+XxUTU1PUhnbFhY8kulPiIz6AjL6NBE5fp7+9fEwa9CP1/PX6daP9aDthucHdEweMvEdoEGyHxGhj0LBo0cRk7g87PLfOyoQbU0pkhmbOM4z8rpaZIiMR3aNDEA0q7E0od1NHxYZnz4HVInujpyfslRBICNGhSNcwXW/yp+dFlzzwpXlQq20JCJKFAgyZVQqnig3a2OVhLAcjGonX6AQmRhAQNmlSFKCq2Rf0sDsec7bqz1vknJUQSGjRoUgWUyqejdp4JyZxlDf0bEiIJERo0CR1zX0LUzdzwzDn7oYRIQoUGTULGnKKHuvm9PzU+umTmbM4JL/3sFuIYNGgSMONR31eHd65zcXet1t8jMZKQoUGTUDFLAKGd64zHJ5MkGZAQSej4ZND2dKLsCd4VgowG6vqUAM15URSlW0uIpAr4ZtBo76NZlr1Jmk/ISmAnfkxI5myOHE3tK5XvJSGSquChQT9GgyYjARP7qD9Ldo3J7mzSoyREUiVo0CQUkiTfBTWyzNbJ8DXkm6w5Z6dIiKRq0KBJCGidbx7HxYuhmTPi+omESKoIDZr4jjmrAeY8L7yZc34zwiv1+tfEM2jQxGfWWquIMcv8S0jrziYWxHTf5Mk8nbTy0KCJr/T19b0BdXFLSGdsyFHAM1oX60uYpMrQoImvYJZ5ZYDmvKSnp9hOQmyaKVP6FLZ1rPxKfIUGTXwE5nxuSOZcP9cZ9b2vhNgSWmdXZdlU88Wuo+VPxEdo0MQ3tE5nhGXO9TM2yjFTjJGz6/kxY0apfB/5F/ENGjTxCaWyw32p10ZlzDRJ8tMlxJaAyX9h+Z2XHTP5Eoyb3eUpxCdo0MQX0PcftjUwaDpByJppNktCbAmt8/3FkF+nukljJ/AheSrxBRo08QHMDHeEMb8ynAH5Kpnp/mZgYGCShNk0yM8OyA9MePj8mL/b/xVHykuID9CgieskydSN0fcLRzIfHyVj7oE0TTMJs2mUyjfAtp4bPT9FfadwBl62mn01cRoaNHGZKCqmoe8fDcucB2NZYO6TKGE2DcZCim3dP5YxbNe8s//hddU9gAZNXKVWmxah3+/wpT4bkalhaKnW2U4SZgsMTMI2b17+Q8FGZV9T3FGrZevIxoiL0KCJo0xEn1/fjPm4LDPWtM4PkBhbAtuZ2Up+ZNw/EkXZhrJJ4ho0aOIi6OefhWbOJh6lsi9KiC2B/JRyxxgz9pMkf4Im7Sg0aOIa6OszQzRn1O53JMSWiOP0yDLzI+N/Hk3aQWjQxCXQz8eHaM7muiESYksole9tx4HR8O/XjOomnabpRvJWxAVo0MQVMDM8xJdabFQ2nuK2MmpWqXQrbHOxHQfDv18rku3O6+mhSTsDDZq4AGaGe5n+bZf5dEMyrh7Weu1eCbNpMLN9C4z+yXbnR9o8nzNpR6BBk26Dft0W/bsoLHM2sRQLYXRvlzCbRk43vLNT49S+T8GZtAvQoEk3MV/WQN8+E5I5m/VhxLMsSZKdJcxWmIBtzu70urzsYOZDm0k7SDegQZNuAQPL0a9zfam/RmXiUSo7UMJsCa2zi7r1oansNBdEUbq1NId0Gho06QZa68la57eHZs7WTNPjJcyWSJLsq90+o0VM+nmadJegQZMuMB79eE23zadsmXiw0zlPYmwJc0aLK/kZMulkG2ke6RQeGvTjODReS5pPPAR9eXGI5oza/AXCa/kqcdjerqj118QYndCQSXMm3VE8NOiHzd2cpfnEM7TOvhWaOcv4mWOWbSTMpsHkY5M4Ll50yZzrqps02siZdKfw0KDvQbMn2NYTn4A5HxOeOQ+a1uNR1Lu2hNk0Sqk+bOsRF825LtM2iMsdncJDg74XzaZBe4ZS+UddNp5mZOMp/ga9Q8JsGrNs58uHptak84WcSXcAGjRpN1GUvw9992pYBj04k3wN9bibhNkSOLq4yqejC9uXZiZdbCshkHZAgybtBLPCd7q6ptqK7JhJD5EwWwI1/V0fl36kTxeif7eTUEjZ0KBJu8Ah8AAG77zQzNmYKWa8J0qYLYH8/LvP6/LSty8plb5bQiJlQoMm7aAoihh9dq8vtdWorJlmF0mYLaFU/pEQ8iMm/TJNug3QoEnZwJzfiP76X59nhsNJ4rkWIa5uI20ezMB3wux5aShHFxLHojRN3yMhkjKgQZOy0Tr/79DMWcbIHbVarUfCbBq5QNSCUMy5LonHzKRp0mVBgyZlAnM+NzxzHjSeebVa9mYJs2myLEuRo7+GZs51SVycSZcFDZqUBfonwG8JDhoOZoXZlhJmCwxMwraCW/pZUXWTVip5rwROmoUGTcogjgsvTxUbTabmtE73lDCbxlzgS+vsF6Gbc111k8YjTboVYHiX0qBJs5jrT6BvLg/TnAev63yYhNoSU6b0KdTuXVUxaCMx6cVK0aSbBgm8ggZNmiGOp66LPvl9iKYjMZ0koZbC5Mm9Gkcav6ugSZuZdBl3l6keSN5sSaLzokG7A/phd5jNU77s3MciMdBLJNRSMTNp1PFt1TPpYonW6R6SBtIoSOB1NGgyFtAXJ5i+8KVuxiIxzusR5kQbbfnIckflTBpaqnXR8np+pUDyaNCkIeI4Xhf98MtQjUWOBu6p1WqRhNw2rEnnt4Z4BDKSrEnny8r40LUyIHE0aDIqWueHog8WhGvOpraKp8xOSEJuO+ZLL3jP6yu43LFMqfSDkgayKpA0GjQZkZ6edCMMqMHTw3ypk7FK4lqMx45fOtOcfof3nl3B5Q6adCMgYTRoshK12rQIh6NfQ94XhW4epq6UyveR0DuOmPSvaNJkJZAsGjT5O/39/WvCmD+FfD9sDcOP2mhWYoqflvC7hlxgqqIz6YImPRJIFA2ajDM34oUZH4z8Dn6ZwpeaaEUmTq2zb0sKuk61lzuSvSQNZHmQJBp0hUkwXYZJHa11fp85o6AKxmxkzTmfKWlwBplJV3G541Wlcpr0iiBBNOgKgtnydjCoc5DXZ6tkzEZifreYixdJOpzCHs3kV1fRpLVODpA0EAOSQ4OuCHHcuynyeByMeY7JpTEAX/q+LMl5x/ebO75IWlxldbQzyGucjCRTi1b5RyUHBImhQQdKmqYZ8rU7DPlUY8omh1U05bok7mdxKL2BpMh1jEn/vEombT6UtiadfUxyUG2QFN8M+m5pOhligjFjpbIt7H3u8tOQr5ugwbt2VNmU67LxF0viON5ecuYLlTNp01dGqGeaNBLimUHnD5ovT5hZEDQ9irK3WWNKtzIXVS9JW+B9tjeXSTS37ylJ74Zx7mI+CGlGeO3ecZzuBx2sdfYFtO8k7KwuwuNsc1SBR3P7e+SodzlDrrYpLy+bj+zDUva+MQExVNKkKz+TRjK8MehVq25IZWj5Ailbxjxbkxmo1oSN7Hbr7aZWlskVdmrHSMn7iplJX1YlkzY1bes7O1ByUD2QiEAMmqJWlhjamVLuvlPZ5Y7KmjSSQIOmgpQ1suwyKfVQmKB1/uMqzqSVqqBJIwE0aCo4meUfPN5qvroupR4UiO2SKpo0drgHSQqqAYKnQVNBScx5boxRLWUeJIixUiZtfMoIRxCfkhSEDwKnQVPBSGr5+SjKNpQSDxrEWsGZtIk3PVJSEDYImgZNBSE7wxo83XA7Ke9KgNgvrpZJ14+SiqMkBeGCYGnQlPeSAfukOY9dSrtSIAcVNek0bJNGoDRoymuJMd2vVD5dyrqSxHH2w2oud3T/et5tA8HRoClvZQ2puDX0DwQbRev8ezTpgEBgNGjKS4kRzTIXupdyJkDrrGImXV/uCNCkERQNmvJMdtZkrtInZUxWwJi0mFZlFKRJIyAaNOWNTK1CS2HOh0oJkxGI4+y7FZ1Jf0ZS4D8IhgZNeSFjNkmSP4rZ4Y5SvmQUqmrSqJGjJQV+g4Bo0JTzEpO5TqmpfVK6pEGqaNIS73GSAn9BEDRoylnJkob5eYaULGkCrfMzaNIeggBo0JSTMgMsSfLHMAPcXcqVtAByenJFTfp4SYF/oPE0aMop2Vnz4MCapZSaKqVKSgA5rapJ+zmTRsNp0JQzklnzQp6l0T6Q55OqZtKyw/dvJo1G06CprsvUoDXn4qo47n2rlCdpE8h55Uxa4vXLpNFgGjTVVdmBU8yP4+zjUpakAyD336BJOw4aS4OmuiJz2GlqL0ny87TWvVKSpIOgH6pq0idICtwGDaVBUx2VqTcZJLdone0kpUi6BPrhuCqaNGrvS5ICd0FjadBURzRkzMVc6GApQeIA6J9jq2jSeDxJUuAmaCANmmqrljPmp/D7sUqpKVJ+xCGUSv+9oiZ9sqTAPdA4GjTVFg0Zc/4Mfj4xTdNMyo44ShzTpJ0CDaNBU6VqOWN+3Kzz8QNAv1Aq+2I1TTr7pqTAHdA4GjRViuxZGYMD+04U+xG12rRIyox4Bk3aEdAwGjTVtJabLS9LkuwqrYs9UVar2+oiPoOjn2Nkh1sZOWfSaBQNmhqT6qZsHrXO78ffZkRRtqGUFAmIOE6PtCZdHY9wyqTRIBo0NapWMOUn8LfzkyTfZdy4gUlSSiRQhkx6+NoIUWLSp0gKugcaQ4OmVpKpCTMolzPlv0Ln4rD3/TxNrnqYzxSq5hOm9lHv35IUdAc0hAZNrWTIGJBP4+/XQMfi920HBjhTrjrWpCu53PEdSUHnQSNo0BWRNeEhIx4y4/wVzI7vw+OsJMm+gFnDTr29vVpKhJC/o1R2uKmfoVpyTaZt5cmMkTzvwxjJZkVRVJM0dA4MytkmsPogdl/DdYrLGr7jx6K6mY5V9vW2HcjdMhTZM9A90C+hs5HLo/C/nbMsWwelwDMvSENgJ344ascseT2wCs1Fjd2Fnf0c/PzHEfQn+//sZugmeRxJN6KGfzWa8Lyr8L6zoMtWIfP/i/D8C0ZWdiHaZ5b0TsXjaUmSf1+pdCtJQedAY35jB/OKxjJ2YVuj6TUE/sqqhIQsgl4aWfmLeHwaemoE4dA8ewzv9eDwyh7CNlA85lzdkbVc8YykP0C/hm6AbhxGv8Z2YIT5FdjWlcNJ/vdjtOli6JIR9AM85/xRdDre79t4PE3rdIb5NhhmOofhtQdBu+HnLbXuXU/OSx5ve56Qlpg4btz0NVatcavZp5KmSdN0a62LPcwn8jDZnUcS9h7vjqJkm1Vo2zju3RSzsQ2xzY2G0duVyqfj/29elcxdm803z0ZSjF23MZqRNGVKn0qSZK3+/v41h1NfX98buJ5KCCGEEEIaZNy4/wcOjLE3IZI+VwAAAABJRU5ErkJggg==', w: 'data:image/png;base64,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' };
+const logoMark = () => `<div class="mk"><img class="th-l" src="${LOGO.d}" alt="DUX"><img class="th-d" src="${LOGO.w}" alt="DUX"></div>`;
+/** two letters for the profile button: first letters of the first and the last word ("Rahul Yadav" → RY) */
+const INI = (n) => { const p = String(n || '').replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean); if (!p.length) return '?'; return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : p[0].slice(0, 2)).toUpperCase(); };
+/* theme: Light / Dark / Auto (the phone's setting), remembered on this phone. Inside the Android app the status-bar
+   icons are switched too (Capacitor SystemBars: DARK = light icons for a dark page, LIGHT = dark icons). */
+const THEME_KEY = 'wom.theme';
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+function applyTheme() {
+  const pref = store.get(THEME_KEY, 'system');
+  const dark = pref === 'dark' || (pref === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.setAttribute('content', dark ? '#0A0D13' : '#F3F4F7');
+  const C = window.Capacitor, SB = C && C.Plugins && C.Plugins.SystemBars;
+  if (SB && SB.setStyle) Promise.resolve(SB.setStyle({ style: dark ? 'DARK' : 'LIGHT' })).catch(() => {});
+}
+applyTheme();
+if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { /* old WebView */ } }
+const ic = (n, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
+const app = document.getElementById('app');
+
+/* ---------------------------------------------------------------- server */
+class ApiError extends Error { constructor(m, status, type) { super(m); this.status = status; this.type = type; } }
+const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function serverMessage(j) {
+  try {
+    if (j && j._server_messages) {
+      const t = JSON.parse(j._server_messages).map((m) => { try { return JSON.parse(m).message; } catch (e) { return m; } }).map(strip).filter(Boolean).join(' ');
+      if (t) return t;
+    }
+  } catch (e) { /* fall through */ }
+  if (j && j.exception) { const t = String(j.exception).split(':').slice(1).join(':').trim(); if (t) return strip(t); }
+  return '';
+}
+const csrf = () => (window.frappe && window.frappe.csrf_token) || '';
+async function api(method, args, get) {
+  let r;
+  try {
+    r = await fetch('/api/method/' + method + (get && args ? '?' + new URLSearchParams(args) : ''), get ? { credentials: 'same-origin', headers: { Accept: 'application/json' } } : {
+      method: 'POST', credentials: 'same-origin', body: JSON.stringify(args || {}),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Frappe-CSRF-Token': csrf() }
+    });
+  } catch (e) { throw new ApiError('No network.', 0, 'Network'); }
+  let j = {};
+  try { j = await r.json(); } catch (e) { /* not json */ }
+  if (r.ok) return j.message;
+  const type = j.exc_type || '';
+  if (type === 'CSRFTokenError' && !sessionStorage.getItem('wom_csrf')) { sessionStorage.setItem('wom_csrf', '1'); location.reload(); }
+  if (r.status === 401 || r.status === 403) {
+    const who = await fetch('/api/method/frappe.auth.get_logged_user', { credentials: 'same-origin' }).then((x) => x.json()).catch(() => ({}));
+    if (!who.message || who.message === 'Guest') { S.user = ''; throw new ApiError('Please sign in again.', 401, 'Guest'); }
+  }
+  throw new ApiError(serverMessage(j) || 'Something went wrong. Please try again.', r.status, type);
+}
+async function uploadBlob(blob, name) {
+  const fd = new FormData();
+  fd.append('file', blob, name); fd.append('is_private', '1'); fd.append('folder', 'Home/Attachments');
+  let r;
+  try { r = await fetch('/api/method/upload_file', { method: 'POST', credentials: 'same-origin', headers: { 'X-Frappe-CSRF-Token': csrf(), Accept: 'application/json' }, body: fd }); }
+  catch (e) { throw new ApiError('No network.', 0, 'Network'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.message) throw new ApiError(serverMessage(j) || 'The photo could not be uploaded.', r.status, '');
+  return j.message.file_url;
+}
+
+/* ---------------------------------------------------------------- photos waiting on the phone (IndexedDB) */
+const IDB = (() => {
+  let p = null;
+  const open = () => (p = p || new Promise((ok, no) => {
+    const r = indexedDB.open('wom-mobile', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('photos');
+    r.onsuccess = () => ok(r.result); r.onerror = () => { p = null; no(r.error); };
+  }));
+  const run = (mode, f) => open().then((db) => new Promise((ok, no) => {
+    const t = db.transaction('photos', mode), q = f(t.objectStore('photos'));
+    t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error);
+  }));
+  return { put: (k, v) => run('readwrite', (s) => s.put(v, k)), get: (k) => run('readonly', (s) => s.get(k)), del: (k) => run('readwrite', (s) => s.delete(k)) };
+})();
+
+/* ---------------------------------------------------------------- state */
+const S = { user: '', boot: null, screen: 'home', f: {}, queue: store.get(QKEY, []), busy: false, online: navigator.onLine, cached: false };
+const B = () => S.boot || {};
+const mods = () => B().modules || {};
+const saveQueue = () => store.set(QKEY, S.queue);
+let toastT = 0;
+function toast(msg, bad) {
+  $$('.toast').forEach((t) => t.remove());
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; document.body.appendChild(t);
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), bad ? 5200 : 2800);
+}
+
+/* ---------------------------------------------------------------- the offline queue */
+// an entry waits here until the server has it: {id, kind, method, label, data, photos:[{path, key}], up:{key:url}, at, err}
+function setPath(o, path, v) { const k = path.split('.'); let x = o; k.slice(0, -1).forEach((p) => { x = x[p]; }); x[k[k.length - 1]] = v; }
+async function enqueue(kind, method, label, data, photos) {
+  const id = uuid();
+  data.ref = data.ref || id;
+  S.queue.push({ id, kind, method, label, data, photos: photos || [], up: {}, at: new Date().toISOString(), err: '' });
+  if (!saveQueue()) toast('The phone storage is full — the entry could not be kept.', true);
+  render();
+  return syncNow();
+}
+async function dropItem(it) {
+  for (const p of it.photos) await IDB.del(p.key).catch(() => {});
+  S.queue = S.queue.filter((x) => x.id !== it.id); saveQueue();
+}
+async function syncNow(force) {
+  if (S.busy) return;
+  if (!navigator.onLine && !force) { render(); return; }
+  S.busy = true; render();
+  let sent = 0, stop = false;
+  for (const it of S.queue.slice()) {
+    if (stop || it.err) continue;
+    try {
+      for (const p of it.photos) {
+        if (!it.up[p.key]) {
+          const blob = await IDB.get(p.key);
+          it.up[p.key] = blob ? await uploadBlob(blob, it.kind + '-' + p.key.slice(0, 8) + '.jpg') : '';
+          saveQueue();
+        }
+        setPath(it.data, p.path, it.up[p.key]);
+      }
+      await api(M + it.method, { data: JSON.stringify(it.data) });
+      await dropItem(it); sent++;
+    } catch (e) {
+      if (e.status === 0 || e.type === 'Guest') { stop = true; if (e.type === 'Guest') S.user = ''; }
+      else { it.err = e.message || 'Not saved'; saveQueue(); toast(it.label + ': ' + it.err, true); }
+    }
+  }
+  S.busy = false;
+  if (sent) { toast(sent === 1 ? 'Saved on the server' : sent + ' entries saved on the server'); await loadBoot(true).catch(() => {}); }
+  if (!S.user) { S.screen = 'login'; }
+  render();
+}
+const waiting = (kind) => S.queue.filter((x) => !kind || x.kind === kind);
+const errors = () => S.queue.filter((x) => x.err);
+
+/* ---------------------------------------------------------------- start */
+async function loadBoot(quiet) {
+  const b = await api(M + 'boot', {}, true);
+  S.boot = b; S.user = b.user; S.cached = false; store.set(BKEY, b);
+  return b;
+}
+async function start() {
+  try { await loadBoot(); S.screen = 'home'; }
+  catch (e) {
+    if (e.type === 'Guest' || e.status === 401) { S.screen = 'login'; }
+    else if (e.status === 0) {
+      const b = store.get(BKEY, null);
+      if (b) { S.boot = b; S.user = b.user; S.cached = true; S.screen = 'home'; } else S.screen = 'offline';
+    } else { S.screen = 'denied'; S.denied = e.message; }
+  }
+  render();
+  if (S.user && S.queue.length) syncNow();
+}
+window.addEventListener('online', () => { S.online = true; syncNow(); });
+window.addEventListener('offline', () => { S.online = false; render(); });
+setInterval(() => { if (S.queue.some((x) => !x.err) && navigator.onLine) syncNow(); }, 60000);
+
+/* ---------------------------------------------------------------- camera: live preview, GPS, stamped photo */
+let gpsWatch = null, gpsFix = null;
+function gpsStart() {
+  if (!navigator.geolocation || gpsWatch != null) return;
+  gpsWatch = navigator.geolocation.watchPosition((p) => { gpsFix = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, at: Date.now() }; const g = $('#gpsLine'); if (g) g.textContent = gpsText(); },
+    () => { const g = $('#gpsLine'); if (g) g.textContent = 'GPS: not available — switch on Location'; }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+}
+function gpsStop() { if (gpsWatch != null && navigator.geolocation) navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; }
+const gpsNow = () => (gpsFix && Date.now() - gpsFix.at < 30000 ? gpsFix : null);
+const gpsText = () => { const g = gpsNow(); return g ? `GPS ${g.lat.toFixed(6)}, ${g.lng.toFixed(6)} (±${Math.round(g.acc)} m)` : 'GPS: looking for location…'; };
+const stampTime = (d) => { const h = d.getHours(); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(h % 12 || 12)}:${pad(d.getMinutes())}:${pad(d.getSeconds())} ${h >= 12 ? 'PM' : 'AM'}`; };
+function drawPhoto(src, sw, sh, lines) {
+  const k = Math.min(1, 1600 / Math.max(sw, sh)), w = Math.round(sw * k), h = Math.round(sh * k);
+  const raw = document.createElement('canvas'); raw.width = w; raw.height = h; raw.getContext('2d').drawImage(src, 0, 0, w, h);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(raw, 0, 0);
+  const fs = Math.max(14, Math.round(w / 40)), lh = Math.round(fs * 1.35), bh = Math.round(lh * lines.length + fs * 0.9);
+  x.fillStyle = 'rgba(0,0,0,.58)'; x.fillRect(0, h - bh, w, bh); x.fillStyle = '#fff'; x.textBaseline = 'top';
+  lines.forEach((t, i) => { x.font = (i ? '500 ' : '700 ') + fs + 'px system-ui,Arial,sans-serif'; x.fillText(t, fs * 0.6, h - bh + fs * 0.45 + i * lh, w - fs * 1.2); });
+  const blob = (cv, q) => new Promise((ok) => cv.toBlob((b) => ok(b), 'image/jpeg', q));
+  return Promise.all([blob(c, 0.82), blob(raw, 0.9)]).then(([stamped, plainPic]) => ({ stamped, raw: plainPic }));
+}
+// returns {blob (stamped, kept), raw (for reading the number), lat, lng} or null when closed
+function takePhoto(title) {
+  return new Promise((done) => {
+    gpsStart();
+    const L = document.createElement('div'); L.className = 'cam';
+    L.innerHTML = `<video playsinline muted autoplay></video><div class="gps" id="gpsLine">${esc(gpsText())}</div>
+      <div class="bar"><button class="cb" data-x="close" type="button">Close</button><button class="shut" data-x="shot" type="button" aria-label="Take photo"></button><button class="cb" data-x="file" type="button">Gallery</button></div>
+      <input type="file" accept="image/*" capture="environment" hidden>`;
+    document.body.appendChild(L);
+    const v = $('video', L), file = $('input', L);
+    let stream = null;
+    const end = (res) => { if (stream) stream.getTracks().forEach((t) => t.stop()); L.remove(); done(res); };
+    const finish = (src, sw, sh) => {
+      const g = gpsNow(), at = new Date();
+      const lines = [title, stampTime(at) + ' · ' + (B().full_name || ''), g ? `${g.lat.toFixed(6)}, ${g.lng.toFixed(6)} (±${Math.round(g.acc)} m)` : 'GPS: not available'];
+      drawPhoto(src, sw, sh, lines).then((p) => end({ blob: p.stamped, raw: p.raw, lat: g ? g.lat : 0, lng: g ? g.lng : 0 }));
+    };
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
+        .then((s) => { stream = s; v.srcObject = s; }).catch(() => { toast('Camera not allowed — pick a photo instead.', true); file.click(); });
+    } else file.click();
+    L.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-x]'); if (!b) return;
+      if (b.dataset.x === 'close') end(null);
+      else if (b.dataset.x === 'file') file.click();
+      else if (b.dataset.x === 'shot') { if (!v.videoWidth) { toast('The camera is not ready yet.', true); return; } finish(v, v.videoWidth, v.videoHeight); }
+    });
+    file.onchange = () => {
+      const f = file.files && file.files[0]; if (!f) return;
+      const im = new Image(); im.onload = () => { URL.revokeObjectURL(im.src); finish(im, im.naturalWidth, im.naturalHeight); }; im.src = URL.createObjectURL(f);
+    };
+  });
+}
+// a photo for an entry: kept on the phone until it is uploaded with the entry
+async function keepPhoto(p) { const key = uuid(); await IDB.put(key, p.blob); return { key, url: URL.createObjectURL(p.blob), lat: p.lat, lng: p.lng }; }
+// read the number on a meter photo (Tesseract, in the phone); fills the field when it is empty
+function readNumber(raw, prev, inp, hintEl) {
+  if (!navigator.onLine && !window.Tesseract) { if (hintEl) hintEl.innerHTML = '<div class="hint">No network: the number cannot be read from the photo now — type it.</div>'; return; }
+  if (hintEl) hintEl.innerHTML = '<div class="hint">Reading the number on the photo…</div>';
+  ocrMeter(raw, prev, null, false).then((v) => {
+    if (!hintEl) return;
+    if (v == null) { hintEl.innerHTML = '<div class="hint warn">No number could be read from the photo — type it.</div>'; return; }
+    if (inp && !inp.value) { inp.value = plain(v); inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    hintEl.innerHTML = `<div class="hint ok">Read from the photo: <b>${esc(plain(v))}</b> — check it against the meter.</div>`;
+  }).catch(() => { if (hintEl) hintEl.innerHTML = '<div class="hint warn">The number could not be read — type it.</div>'; });
+}
+
+/* ---------------------------------------------------------------- pickers and sheets */
+function sheet(title, html, bind) {
+  const L = document.createElement('div'); L.className = 'layer';
+  L.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${esc(title)}</h3>${html}</div>`;
+  document.body.appendChild(L);
+  const close = () => L.remove();
+  L.addEventListener('click', (e) => { if (e.target === L) close(); });
+  if (bind) bind($('.sheet', L), close);
+  return close;
+}
+function pick(title, options, cur) {
+  return new Promise((done) => {
+    const list = (q) => options.filter((o) => !q || o.toLowerCase().includes(q)).map((o) => `<button class="opt rad${o === cur ? ' on' : ''}" data-v="${esc(o)}" type="button"><span>${esc(o)}</span><i></i></button>`).join('') || '<div class="empty">Nothing matches</div>';
+    const close = sheet(title, `<input class="in" placeholder="Search…" style="margin-bottom:8px"><div class="pl">${list('')}</div>`, (el, c) => {
+      const q = $('input', el);
+      q.oninput = () => { $('.pl', el).innerHTML = list(q.value.trim().toLowerCase()); };
+      el.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { c(); done(b.dataset.v); } });
+    });
+    void close;
+  });
+}
+/* Dropdowns in the app's colours: Android draws a <select> list in the phone's own colours, so every <select class="in">
+   gets a button that opens its list as an app sheet. The select stays in the page (hidden): each screen still reads its
+   value and hears its input / change events, as before. */
+const dressed = new WeakSet();
+function dressSelect(s) {
+  if (dressed.has(s)) return;
+  dressed.add(s);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'in sel'; b.style.cssText = s.style.cssText;
+  const paint = () => { const o = s.options[s.selectedIndex], blank = !o || o.value === ''; b.innerHTML = `<span${blank ? ' class="mute"' : ''}>${esc(o ? o.textContent : '')}</span>${ic('chev', 18)}`; };
+  paint(); s.hidden = true; s.after(b);
+  s.addEventListener('change', paint);
+  b.addEventListener('click', () => {
+    const f = s.closest('.fld'), lab = f && $('label', f), first = s.options[0];
+    const title = (lab && lab.textContent) || (first && first.value === '' && first.textContent.replace(/…$/, '')) || 'Choose';
+    // a blank choice ("Chemical…", an empty point) is offered as None only when something is picked now
+    const opts = Array.from(s.options).filter((o) => !o.disabled && (o.value !== '' || s.value !== '')).map((o) => ({ v: o.value, t: o.value === '' ? 'None' : o.textContent }));
+    const list = (q) => opts.filter((o) => !q || o.t.toLowerCase().includes(q)).map((o) => `<button class="opt rad${o.v === s.value ? ' on' : ''}" data-v="${esc(o.v)}" type="button"><span>${esc(o.t)}</span><i></i></button>`).join('') || '<div class="empty">Nothing matches</div>';
+    sheet(title, (opts.length > 8 ? '<input class="in" placeholder="Search…" style="margin-bottom:8px">' : '') + `<div class="pl">${list('')}</div>`, (el, close) => {
+      const q = $('input', el);
+      if (q) q.oninput = () => { $('.pl', el).innerHTML = list(q.value.trim().toLowerCase()); };
+      el.addEventListener('click', (e) => {
+        const o = e.target.closest('[data-v]'); if (!o) return;
+        close();
+        if (o.dataset.v === s.value) return;
+        s.value = o.dataset.v; paint();
+        s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+  });
+}
+new MutationObserver((ms) => {
+  for (const m of ms) for (const n of m.addedNodes) {
+    if (n.nodeType !== 1) continue;
+    if (n.matches('select.in')) dressSelect(n); else $$('select.in', n).forEach(dressSelect);
+  }
+}).observe(document.body, { childList: true, subtree: true });
+
+/* ---------------------------------------------------------------- screens */
+const SCREENS = {};
+const head = (title, sub, back = true, right = '') => `<div class="hd">${back === 'logo' ? logoMark() : back ? `<button class="ib" data-go="home" type="button" aria-label="Back">${ic('back')}</button>` : ''}<h1>${esc(title)}${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</h1>${right}</div>` +
+  (S.cached || !navigator.onLine ? '<div class="bar-off">No network — entries are kept on the phone and sent when the network is back.</div>' : '');
+const fld = (label, inner) => `<div class="fld"><label>${esc(label)}</label>${inner}</div>`;
+const numIn = (id, val, ph, big) => `<input class="in${big ? ' big' : ''}" id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${esc(val == null ? '' : val)}" placeholder="${esc(ph || '')}">`;
+const queuedNote = (kind) => { const n = waiting(kind).length; return n ? `<div class="hint warn">${n} entr${n === 1 ? 'y is' : 'ies are'} waiting on this phone to be sent.</div>` : ''; };
+// photo buttons switched off for now on these screens (01-12-2026); take a name out of the list to bring its button back
+const PHOTO_OFF = ['intake', 'wtp', 'power'];
+const photoOn = (screen) => !PHOTO_OFF.includes(screen);
+const photoBox = (ph) =>`<div class="photo">${ph ? `<img src="${esc(ph.url)}" alt="Photo">` : ''}<button class="btn sm" data-a="photo" type="button">${ic('cam', 18)} ${ph ? 'Retake photo' : 'Take photo'}</button>${ph ? `<span class="small mute">${ph.lat ? 'GPS saved' : 'No GPS'}</span>` : ''}</div>`;
+
+function render() {
+  const sc = SCREENS[S.screen] || SCREENS.home;
+  const y = window.scrollY;
+  // a new container each time, so the listeners of the screen drawn before go with it
+  const root = document.createElement('div');
+  root.innerHTML = sc.html();
+  app.replaceChildren(root);
+  if (sc.bind) sc.bind(root);
+  if (S.keepScroll) window.scrollTo(0, y);
+  S.keepScroll = false;
+}
+function go(screen) { S.screen = screen; window.scrollTo(0, 0); render(); }
+app.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]');
+  if (g) { e.preventDefault(); go(g.dataset.go); }
+});
+
+SCREENS.login = {
+  html: () => `<div class="login"><div class="logo">${ic('drop', 34)}</div><h1 style="margin:0 0 4px;font-size:22px">Water Supply O&amp;M</h1>
+    <div class="mute" style="margin-bottom:22px">${esc((B().project || {}).name || 'Site entries')}</div>
+    ${fld('User ID or email', '<input class="in" id="lu" autocomplete="username" autocapitalize="off">')}
+    ${fld('Password', '<input class="in" id="lp" type="password" autocomplete="current-password">')}
+    <div id="le"></div><button class="btn pri full" id="lb" type="button">Sign in</button></div>`,
+  bind(r) {
+    const go2 = async () => {
+      const usr = $('#lu').value.trim(), pwd = $('#lp').value;
+      if (!usr || !pwd) { $('#le').innerHTML = '<div class="hint bad">Enter the user ID and the password.</div>'; return; }
+      $('#lb').disabled = true;
+      try {
+        const res = await fetch('/api/method/login', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ usr, pwd }) });
+        if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(serverMessage(j) || j.message || 'The user ID or password is wrong.'); }
+        sessionStorage.removeItem('wom_csrf'); location.reload(); // the page comes back with this session's CSRF token
+      } catch (e) { $('#le').innerHTML = `<div class="hint bad">${esc(e.message === 'Failed to fetch' ? 'No network.' : e.message)}</div>`; $('#lb').disabled = false; }
+    };
+    $('#lb').onclick = go2; $('#lp').onkeydown = (e) => { if (e.key === 'Enter') go2(); };
+  }
+};
+SCREENS.offline = { html: () => `<div class="login"><div class="logo">${ic('cloud', 34)}</div><h2>No network</h2><p class="mute">Connect once to sign in; after that the app also works without network.</p><button class="btn pri full" type="button" onclick="location.reload()">Try again</button></div>` };
+SCREENS.denied = { html: () => `<div class="login"><div class="logo">${ic('drop', 34)}</div><h2>No access</h2><p class="mute">${esc(S.denied || '')}</p><button class="btn full" type="button" data-a="logout">Sign out</button></div>`, bind: (r) => bindMenu(r) };
+
+/* home */
+function modStatus(k) {
+  const b = B(), q = waiting(k === 'wq' ? 'wq' : k).length, qs = q ? ` · ${q} waiting` : '';
+  if (k === 'intake') { const t = (b.intake || {}).today || [], n = ((b.intake || {}).meters || []).length; return (t.length ? `Entered ${t.length} of ${n} · ${fmt(t.reduce((a, x) => a + x.kl, 0))} KL` : 'Not entered today') + qs; }
+  if (k === 'pump') { const st = ((b.pump || {}).stations || []); return (st.map((s) => s.running ? `${s.site}: ${s.running.running.join('+')}` : `${s.site}: stopped`).join(' · ') || 'No pump station') + qs; }
+  if (k === 'wtp') { const t = (b.wtp || {}).today; return (t && t.end != null ? `Clear water ${fmt(t.kl)} KL` : 'Meter not entered today') + qs; }
+  if (k === 'wq') { const t = (b.wq || {}).today || []; return (t.length ? `${t.length} test${t.length > 1 ? 's' : ''} today` : 'No test today') + qs; }
+  if (k === 'flow') { const f = b.flow || {}; return `${Object.keys(f.today || {}).length} of ${(f.meters || []).length} meters today` + qs; }
+  if (k === 'pressure') { const t = (b.pressure || {}).today || []; return (t.length ? `${t.length} village visit${t.length > 1 ? 's' : ''} today` : 'No visit today') + qs; }
+  if (k === 'complaint') { const o = (b.complaint || {}).open || []; return `${o.length} open` + qs; }
+  if (k === 'power') { const p = b.power || {}; return `${Object.keys(p.today || {}).length} of ${(p.meters || []).length} meters today` + qs; }
+  return '';
+}
+const MODS = [['intake', 'Intake Water', 'drop'], ['pump', 'Pump Running', 'pump'], ['wtp', 'WTP clear water', 'filter'], ['wq', 'Water Quality', 'flask'],
+  ['flow', 'Flow Meters', 'gauge'], ['pressure', 'Pressure & Chlorine', 'press'], ['complaint', 'Complaints', 'chat'], ['power', 'Power', 'zap']];
+SCREENS.home = {
+  html() {
+    const b = B(), m = mods(), qn = S.queue.length, en = errors().length;
+    const cards = MODS.filter(([k]) => m[k] && (k !== 'pump' || b.pump)).map(([k, t, i]) => `<button class="mod" data-go="${k}" type="button"><span class="i">${ic(i)}</span><span class="t">${esc(t)}</span><span class="s">${esc(modStatus(k))}</span></button>`).join('');
+    return head('Water Supply O&M', (b.full_name || '') + ' · ' + dmy(today()), 'logo',
+      `<button class="ib round" data-a="refresh" type="button" aria-label="Refresh">${ic('refresh', 19)}</button><button class="av" data-go="profile" type="button" aria-label="Profile">${esc(INI(b.full_name || S.user))}</button>`) +
+      `<div class="wrap">${qn ? `<button class="card" data-go="outbox" type="button" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer"><span class="pill ${en ? 'bad' : 'warn'}">${S.busy ? 'Sending…' : qn + ' waiting'}</span><span class="small">${en ? en + ' could not be saved — open to see why' : 'Entries kept on this phone, sent when the network is back'}</span></button>` : ''}
+      <div class="grid">${cards || '<div class="empty" style="grid-column:1/-1">No entry is given to your user.</div>'}
+      ${b.desk ? `<button class="mod wide" type="button" data-a="desk"><span class="i">${ic('card')}</span><span><span class="t">Bill &amp; Reports</span><br><span class="s">O&amp;M bill, deduction abstract and all reports</span></span></button>` : ''}</div></div>`;
+  },
+  bind: (r) => bindMenu(r)
+};
+// Bill & Reports is the desk page. In the Android app 1.0.2 and later it opens inside the app, under the app's own
+// header; the app's WomNative plugin makes its PDFs (Android's print screen: Save as PDF) and saves its Excel files.
+// The 1.0.1 app has no such plugin, so there it still opens in a Chrome tab; in a phone browser it is a plain link.
+function openDesk() {
+  const url = location.origin + '/app/water_supply_om';
+  const C = window.Capacitor, app = C && C.isNativePlatform && C.isNativePlatform();
+  if (app && C.isPluginAvailable && C.isPluginAvailable('WomNative')) { deskShow(url); return; }
+  const Br = app && C.Plugins && C.Plugins.Browser;
+  if (Br && Br.open) { Promise.resolve(Br.open({ url })).catch(() => { location.href = url; }); return; }
+  location.href = url;
+}
+let DK = null; // the Bill & Reports layer; kept (hidden) after Back, so opening it again is instant
+function deskShow(url) {
+  if (!DK) {
+    DK = document.createElement('div'); DK.className = 'dk';
+    DK.innerHTML = `<div class="hd"><button class="ib" data-dk="back" type="button" aria-label="Back">${ic('back')}</button><h1>Bill &amp; Reports</h1>
+      <button class="ib round" data-dk="reload" type="button" aria-label="Reload">${ic('refresh', 19)}</button></div><div class="spin"></div><iframe title="Bill &amp; Reports"></iframe>`;
+    const fr = $('iframe', DK);
+    fr.addEventListener('load', () => { const sp = $('.spin', DK); if (sp) sp.remove(); });
+    DK.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-dk]'); if (!b) return;
+      if (b.dataset.dk === 'back') deskHide();
+      else { try { fr.contentWindow.location.reload(); } catch (er) { fr.src = url; } }
+    });
+    document.body.appendChild(DK);
+    fr.src = url;
+  }
+  DK.hidden = false; document.documentElement.classList.add('dk-on');
+}
+function deskHide() { if (DK) DK.hidden = true; document.documentElement.classList.remove('dk-on'); }
+// the phone's Back key (the Android app asks here first): close the top sheet, the camera or Bill & Reports, else go to
+// the home screen. false = nothing left to close here, so Android does its own Back (the app goes to the background).
+window.womBack = () => {
+  const cam = $('.cam [data-x="close"]'); if (cam) { cam.click(); return true; }
+  const ls = $$('.layer'); if (ls.length) { ls[ls.length - 1].remove(); return true; }
+  if (DK && !DK.hidden) { deskHide(); return true; }
+  if (S.user && SCREENS[S.screen] && !['home', 'login', 'offline', 'denied'].includes(S.screen)) { go('home'); return true; }
+  return false;
+};
+function bindMenu(r) {
+  r.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-a]'); if (!a) return;
+    if (a.dataset.a === 'desk') openDesk();
+    if (a.dataset.a === 'logout') logout();
+    if (a.dataset.a === 'refresh') refresh(a);
+  });
+}
+async function refresh(btn) {
+  if (btn) btn.disabled = true;
+  try { await loadBoot(); toast('Up to date'); } catch (er) { toast(er.message, true); }
+  render();
+}
+
+/* profile: who is signed in, the theme, waiting entries, server, permissions, version, sign out */
+SCREENS.profile = {
+  html() {
+    const b = B(), pref = store.get(THEME_KEY, 'system'), n = S.queue.length, pj = b.project || {};
+    const t = (k, l, i) => `<button class="${pref === k ? 'on' : ''}" data-th="${k}" type="button">${i ? ic(i, 15) : ''}${l}</button>`;
+    return head('Profile') + `<div class="wrap">
+      <div class="pf"><div class="av">${esc(INI(b.full_name || S.user))}</div><h2>${esc(b.full_name || S.user)}</h2><p>${esc(S.user)}</p>
+        <div class="row" style="flex-wrap:wrap;justify-content:center;gap:6px">${pj.name ? `<span class="pill brand">${esc(pj.name)}</span>` : ''}${b.desk ? '<span class="pill">Bill &amp; Reports</span>' : ''}</div></div>
+      <div class="card set">
+        <div class="srow col"><div class="top"><span class="si">${ic(isDark() ? 'moon' : 'sun', 18)}</span><b>Appearance</b></div>
+          <div class="tg">${t('light', 'Light', 'sun')}${t('dark', 'Dark', 'moon')}${t('system', 'Auto', '')}</div></div>
+      </div>
+      <div class="card set">
+        <button class="srow" data-go="outbox" type="button"><span class="si am">${ic('inbox', 18)}</span><b>Waiting entries</b><span class="sv">${n ? `<span class="pill warn">${n}</span>` : 'None'}${ic('chev', 16)}</span></button>
+        <div class="srow"><span class="si">${ic('server', 18)}</span><b>Server</b><span class="sv mono">${esc(location.host)}</span></div>
+        <div class="srow"><span class="si cy">${ic('shield', 18)}</span><b>Camera &amp; location</b><span class="sv"><span class="pill" id="permPill">Checking</span></span></div>
+        <div class="srow"><span class="si am">${ic('rocket', 18)}</span><b>Version</b><span class="sv mono">${esc(VERSION)}</span></div>
+      </div>
+      <button class="btn full out" data-a="logout" type="button">${ic('out', 19)} Sign out</button></div>`;
+  },
+  bind(r) {
+    bindMenu(r);
+    r.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-th]'); if (!b) return;
+      store.set(THEME_KEY, b.dataset.th); applyTheme(); S.keepScroll = true; render();
+    });
+    checkPerms();
+  }
+};
+async function checkPerms() {
+  const pill = $('#permPill'); if (!pill) return;
+  let cam = 'prompt', loc = 'prompt';
+  try { if (navigator.permissions) { cam = (await navigator.permissions.query({ name: 'camera' })).state; loc = (await navigator.permissions.query({ name: 'geolocation' })).state; } } catch (e) { /* not supported here */ }
+  const ok = cam === 'granted' && loc === 'granted', no = cam === 'denied' || loc === 'denied';
+  pill.className = 'pill ' + (ok ? 'ok' : no ? 'bad' : 'warn');
+  pill.textContent = ok ? 'Allowed' : no ? 'Blocked' : 'Not asked yet';
+}
+async function logout() {
+  if (S.queue.length && !confirm(S.queue.length + ' entries are still waiting on this phone. Sign out anyway? They stay on the phone.')) return;
+  await fetch('/api/method/logout', { method: 'POST', credentials: 'same-origin', headers: { 'X-Frappe-CSRF-Token': csrf() } }).catch(() => {});
+  store.del(BKEY); location.reload();
+}
+
+/* outbox */
+SCREENS.outbox = {
+  html: () => head('Waiting entries', S.busy ? 'Sending…' : '') + `<div class="wrap">${S.queue.length ? `<button class="btn pri full" data-a="sync" type="button" style="margin-bottom:12px">${ic('refresh', 18)} Send now</button>
+    <div class="list">${S.queue.map((it) => `<div class="li"><div class="row"><b class="sp">${esc(it.label)}</b><span class="pill ${it.err ? 'bad' : 'warn'}">${it.err ? 'Not saved' : 'Waiting'}</span></div>
+    <div class="small mute">${esc(new Date(it.at).toLocaleString('en-IN'))}${it.photos.length ? ' · ' + it.photos.length + ' photo' + (it.photos.length > 1 ? 's' : '') : ''}</div>
+    ${it.err ? `<div class="hint bad" style="margin:8px 0">${esc(it.err)}</div><div class="row"><button class="btn sm" data-r="${it.id}" type="button">Try again</button><button class="btn sm bad" data-d="${it.id}" type="button">Delete</button></div>` : ''}</div>`).join('')}</div>`
+    : '<div class="empty">Nothing is waiting — every entry is on the server.</div>'}</div>`,
+  bind(r) {
+    r.addEventListener('click', async (e) => {
+      if (e.target.closest('[data-a="sync"]')) { S.queue.forEach((x) => { x.err = ''; }); saveQueue(); syncNow(true); }
+      const t = e.target.closest('[data-r]'); if (t) { const it = S.queue.find((x) => x.id === t.dataset.r); if (it) { it.err = ''; saveQueue(); syncNow(true); } }
+      const d = e.target.closest('[data-d]');
+      if (d && confirm('Delete this entry from the phone? It is not on the server.')) { const it = S.queue.find((x) => x.id === d.dataset.d); if (it) await dropItem(it); render(); }
+    });
+  }
+};
+
+/* intake */
+SCREENS.intake = {
+  html() {
+    const I = B().intake || { meters: [] }, f = S.f.intake = S.f.intake || { meter: (I.meters[0] || {}).id, curr: '', remarks: '' };
+    const m = I.meters.find((x) => x.id === f.meter) || I.meters[0] || {}, last = m.last, t = (I.today || []).find((x) => x.meter === m.id);
+    return head('Intake Water', dmy(today())) + `<div class="wrap">${queuedNote('intake')}<div class="card">
+      ${I.meters.length > 1 ? fld('Meter', `<select class="in" id="im">${I.meters.map((x) => `<option value="${esc(x.id)}"${x.id === m.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : `<div class="kv"><span>Meter</span><b>${esc(m.name || '—')}</b></div>`}
+      <div class="kv"><span>Last reading</span><b>${last ? fmt(last.v) + ' · ' + dmy(last.date) : 'none yet'}</b></div>
+      ${t ? `<div class="kv"><span>Already entered today</span><b>${fmt(t.curr)} (${fmt(t.kl)} KL)</b></div>` : ''}</div>
+      <div class="card">${photoOn('intake') ? photoBox(f.photo) + '<div id="ocr"></div>' : ''}
+      ${last ? '' : fld('Start reading (the meter has no reading yet)', numIn('is', f.prev || '', 'First reading'))}
+      ${fld('Meter reading now', numIn('ic', f.curr, 'Type the number on the meter', true))}<div id="kl"></div>
+      ${fld('Remarks', `<textarea class="in" id="ir" rows="2">${esc(f.remarks)}</textarea>`)}
+      <button class="btn pri full" data-a="save" type="button">${t ? 'Update reading' : 'Save reading'}</button></div></div>`;
+  },
+  bind(r) {
+    const I = B().intake || { meters: [] }, f = S.f.intake, m = () => I.meters.find((x) => x.id === f.meter) || I.meters[0] || {};
+    const base = () => (m().last ? m().last.v : N(f.prev));
+    const kl = () => { const c = N($('#ic').value), b = base(); $('#kl').innerHTML = c == null || b == null ? '' : c < b ? `<div class="hint bad">Lower than the last reading (${fmt(b)}). Check the meter.</div>` : `<div class="hint ok">Water drawn: <b>${fmt(c - b)} KL</b></div>`; };
+    if ($('#im')) $('#im').onchange = (e) => { f.meter = e.target.value; render(); };
+    if ($('#is')) $('#is').oninput = (e) => { f.prev = e.target.value; kl(); };
+    $('#ic').oninput = (e) => { f.curr = e.target.value; kl(); }; $('#ir').oninput = (e) => { f.remarks = e.target.value; }; kl();
+    r.addEventListener('click', async (e) => {
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'photo') { const p = await takePhoto('Intake · ' + (m().name || '')); if (!p) return; f.photo = await keepPhoto(p); S.keepScroll = true; render(); readNumber(p.raw, (m().last || {}).v, $('#ic'), $('#ocr')); }
+      if (a.dataset.a === 'save') {
+        const c = N(f.curr); if (c == null) { toast('Type the meter reading.', true); return; }
+        if (!m().last && !has(f.prev)) { toast('Type the start reading (the meter has no reading yet).', true); return; }
+        if (base() != null && c < base() && !confirm('The reading is lower than the last reading. Save anyway?')) return;
+        const ph = f.photo;
+        S.f.intake = null; go('home');
+        enqueue('intake', 'save_intake', 'Intake reading ' + plain(c), { date: today(), time: nowHM(), meter: m().id, curr: c, prev: m().last ? null : N(f.prev), remarks: f.remarks, lat: ph ? ph.lat : 0, lng: ph ? ph.lng : 0, photo: '' }, ph ? [{ path: 'photo', key: ph.key }] : []);
+      }
+    });
+  }
+};
+
+/* pumps */
+SCREENS.pump = {
+  html() {
+    const P = B().pump || { stations: [], nums: [], labels: {} };
+    const f = S.f.pump = S.f.pump || { st: (P.stations[0] || {}).name, sel: null, time: nowHM(), nums: {}, remarks: '' };
+    const st = P.stations.find((x) => x.name === f.st) || P.stations[0];
+    if (!st) return head('Pump Running') + '<div class="wrap"><div class="empty">No pump station is given to your user.</div></div>';
+    if (f.sel == null) f.sel = st.running ? st.running.running.slice() : [];
+    const kwOf = (l) => (st.pumps.find((p) => p.label === l) || {}).kw || 0, kw = f.sel.reduce((a, l) => a + kwOf(l), 0);
+    const tiles = st.pumps.map((p) => { const on = f.sel.includes(p.label), dis = !on && kw + p.kw > st.max_kw; return `<button class="tile${on ? ' on' : ''}${dis ? ' dis' : ''}" data-p="${esc(p.label)}" type="button"${dis ? ' title="Would cross ' + st.max_kw + ' kW"' : ''}>${esc(p.label)}<small>${fmt(p.kw, 1)} kW</small></button>`; }).join('');
+    const changed = JSON.stringify(f.sel.slice().sort()) !== JSON.stringify((st.running ? st.running.running : []).slice().sort());
+    return head('Pump Running', st.name) + `<div class="wrap">${queuedNote('pump')}
+      ${P.stations.length > 1 ? `<div class="seg">${P.stations.map((s) => `<button class="${s.name === st.name ? 'on' : ''}" data-st="${esc(s.name)}" type="button">${esc(s.site || s.name)}</button>`).join('')}</div>` : ''}
+      <div class="card"><div class="row" style="margin-bottom:10px"><span class="sp small">${st.running ? `Running now: <b>${esc(st.running.running.join(' + '))}</b> since ${esc(st.running.entry_time)}${st.running.entry_date !== today() ? ' (' + dmy(st.running.entry_date) + ')' : ''}` : 'All pumps stopped'}</span>
+      <span class="pill ${kw > st.max_kw ? 'bad' : 'brand'}">${fmt(kw, 1)} / ${fmt(st.max_kw, 1)} kW</span></div>
+      <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, st.pumps.length) || 1},1fr)">${tiles}</div>
+      ${fld('Time of the change', `<input class="in" id="pt" type="time" value="${esc(f.time)}">`)}
+      ${f.sel.length ? `<div class="two">${P.nums.map((k) => fld(P.labels[k] || k, numIn('pn_' + k, f.nums[k] || '', k === 'pf' ? '0 – 1' : ''))).join('')}</div>` : ''}
+      ${fld('Remarks', `<input class="in" id="prm" value="${esc(f.remarks)}">`)}
+      <button class="btn pri full" data-a="save" type="button"${changed ? '' : ' disabled'}>${f.sel.length ? (st.running ? 'Save change' : 'Start pumps') : 'Stop all pumps'}</button></div>
+      <div class="card"><h3>Today</h3>${(st.today || []).length ? `<div class="list">${st.today.slice().reverse().map((x) => `<div class="li"><div class="row"><b class="sp">${esc(x.running.join(' + '))}</b><span class="small mono">${esc(x.entry_time)} – ${esc(x.stop_time || 'running')}</span></div><div class="small mute">${fmt(x.running_kw, 1)} kW${x.hours != null ? ' · ' + fmt(x.hours, 2) + ' h' : ''}</div></div>`).join('')}</div>` : '<div class="empty">No entry today</div>'}</div></div>`;
+  },
+  bind(r) {
+    const P = B().pump || { stations: [], nums: [] }, f = S.f.pump, st = () => P.stations.find((x) => x.name === f.st) || P.stations[0];
+    if (!st()) return;
+    if ($('#pt')) $('#pt').onchange = (e) => { f.time = e.target.value; };
+    if ($('#prm')) $('#prm').oninput = (e) => { f.remarks = e.target.value; };
+    P.nums.forEach((k) => { const el = $('#pn_' + k); if (el) el.oninput = (e) => { f.nums[k] = e.target.value; }; });
+    r.addEventListener('click', (e) => {
+      const s = e.target.closest('[data-st]'); if (s) { S.f.pump = { st: s.dataset.st, sel: null, time: nowHM(), nums: {}, remarks: '' }; render(); return; }
+      const p = e.target.closest('[data-p]');
+      if (p && !p.classList.contains('dis')) { const l = p.dataset.p; f.sel = f.sel.includes(l) ? f.sel.filter((x) => x !== l) : f.sel.concat(l); S.keepScroll = true; render(); return; }
+      const a = e.target.closest('[data-a="save"]'); if (!a) return;
+      if (!/^\d{2}:\d{2}$/.test(f.time || '')) { toast('Enter the time.', true); return; }
+      const pf = N(f.nums.pf); if (pf != null && !(pf > 0 && pf <= 1)) { toast('PF must be more than 0 and at most 1.', true); return; }
+      const S0 = st(), run = S0.pumps.map((x) => x.label).filter((l) => f.sel.includes(l)), data = { date: today(), time: f.time, station: S0.name, running: run, remarks: f.remarks };
+      if (run.length) P.nums.forEach((k) => { if (has(f.nums[k])) data[k] = N(f.nums[k]); });
+      // shown at once on the phone; the server keeps the same order when the queue is sent
+      S0.running = run.length ? { running: run, entry_time: f.time, entry_date: today() } : null;
+      S0.today = (S0.today || []).concat(run.length ? [{ running: run, entry_time: f.time, stop_time: '', running_kw: run.reduce((a2, l) => a2 + ((S0.pumps.find((x) => x.label === l) || {}).kw || 0), 0) }] : []);
+      store.set(BKEY, S.boot);
+      S.f.pump = null; go('home');
+      enqueue('pump', 'pump_switch', (S0.site || S0.name) + ': ' + (run.length ? run.join(' + ') + ' from ' + f.time : 'all stopped at ' + f.time), data, []);
+    });
+  }
+};
+
+/* WTP clear water + dosing */
+SCREENS.wtp = {
+  html() {
+    const W = B().wtp || { meters: [], chems: [] }, t = W.today || {};
+    const f = S.f.wtp = S.f.wtp || { meter: (W.last && W.last.meter) || (W.meters[0] || {}).id, end: t.end != null ? plain(t.end) : '', dosing: (t.dosing || []).map((x) => ({ chem: x.chem, qty: plain(x.qty) })) };
+    if (!f.dosing.length) f.dosing.push({ chem: '', qty: '' });
+    return head('WTP clear water', dmy(today())) + `<div class="wrap">${queuedNote('wtp')}<div class="card"><h3>Clear-water meter</h3>
+      ${W.meters.length > 1 ? fld('Meter', `<select class="in" id="wm">${W.meters.map((x) => `<option value="${esc(x.id)}"${x.id === f.meter ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : ''}
+      <div class="kv"><span>Last reading</span><b>${W.last ? fmt(W.last.v) + ' · ' + dmy(W.last.date) : 'none yet'}</b></div>
+      ${photoOn('wtp') ? `<div class="photo"><button class="btn sm" data-a="read" type="button">${ic('cam', 18)} Read from a photo</button></div><div id="ocr"></div>` : ''}
+      ${W.last ? '' : fld('Start reading (the meter has no reading yet)', numIn('ws', f.start || '', 'First reading'))}
+      ${fld('Meter reading now', numIn('we', f.end, 'Type the number on the meter', true))}<div id="kl"></div></div>
+      <div class="card"><h3>Chemicals dosed today</h3><div id="dos">${f.dosing.map((d, i) => `<div class="row" style="margin-bottom:8px"><select class="in" data-dc="${i}" style="flex:1.4"><option value="">Chemical…</option>${W.chems.map((c) => `<option${c.id === d.chem ? ' selected' : ''}>${esc(c.id)}</option>`).join('')}</select>
+        <input class="in" data-dq="${i}" type="text" inputmode="decimal" placeholder="kg" value="${esc(d.qty)}" style="flex:1"><button class="ib" data-dx="${i}" type="button" aria-label="Remove">✕</button></div>`).join('')}</div>
+        <button class="btn sm" data-a="add" type="button">+ Add chemical</button></div>
+      <button class="btn pri full" data-a="save" type="button">Save</button></div>`;
+  },
+  bind(r) {
+    const W = B().wtp || {}, f = S.f.wtp;
+    const base = () => (W.last ? W.last.v : N(f.start));
+    const kl = () => { const e = N($('#we').value), b = base(); $('#kl').innerHTML = e == null || b == null ? '' : e < b ? `<div class="hint bad">Lower than the last reading (${fmt(b)}).</div>` : `<div class="hint ok">Clear water today: <b>${fmt(e - b)} KL</b></div>`; };
+    if ($('#wm')) $('#wm').onchange = (e) => { f.meter = e.target.value; };
+    if ($('#ws')) $('#ws').oninput = (e) => { f.start = e.target.value; kl(); };
+    $('#we').oninput = (e) => { f.end = e.target.value; kl(); }; kl();
+    r.addEventListener('input', (e) => { const c = e.target.dataset.dc, q = e.target.dataset.dq; if (c != null) f.dosing[c].chem = e.target.value; if (q != null) f.dosing[q].qty = e.target.value; });
+    r.addEventListener('change', (e) => { const c = e.target.dataset.dc; if (c != null) f.dosing[c].chem = e.target.value; });
+    r.addEventListener('click', async (e) => {
+      const x = e.target.closest('[data-dx]'); if (x) { f.dosing.splice(+x.dataset.dx, 1); S.keepScroll = true; render(); return; }
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'add') { f.dosing.push({ chem: '', qty: '' }); S.keepScroll = true; render(); }
+      if (a.dataset.a === 'read') { const p = await takePhoto('WTP clear-water meter'); if (p) readNumber(p.raw, (W.last || {}).v, $('#we'), $('#ocr')); }
+      if (a.dataset.a === 'save') {
+        const end = N(f.end), dos = f.dosing.filter((d) => d.chem && has(d.qty)).map((d) => ({ chem: d.chem, qty: N(d.qty) }));
+        if (end == null && !dos.length) { toast('Enter the meter reading or a chemical.', true); return; }
+        if (end != null && !W.last && !has(f.start)) { toast('Type the start reading (the meter has no reading yet).', true); return; }
+        const data = { date: today(), time: nowHM(), dosing: dos };
+        if (end != null) { data.meter = f.meter; data.end = end; if (!W.last) data.start = N(f.start); }
+        S.f.wtp = null; go('home');
+        enqueue('wtp', 'save_wtp', 'WTP' + (end != null ? ' reading ' + plain(end) : '') + (dos.length ? ' · ' + dos.length + ' chemical' + (dos.length > 1 ? 's' : '') : ''), data, []);
+      }
+    });
+  }
+};
+
+/* water quality */
+const LIM = (k) => (B().limits || {})[k];
+function wqTone(kind, k, v) {
+  if (v == null) return '';
+  const L = { ph: [LIM(kind + 'PhMin'), LIM(kind + 'PhMax')], tu: [null, kind === 'clear' ? LIM('tuMax') : null], cl: kind === 'clear' ? [LIM('clMin'), LIM('clMax')] : [null, null] }[k];
+  return (L[0] != null && v < L[0]) || (L[1] != null && v > L[1]) ? 'bad' : 'ok';
+}
+SCREENS.wq = {
+  html() {
+    const f = S.f.wq = S.f.wq || { r: {}, c: {}, remarks: '' }, T = (B().wq || {}).today || [];
+    const grp = (kind, t) => `<h3>${t}</h3><div class="three">${[['ph', 'pH'], ['tu', 'Turbidity (NTU)'], ['cl', 'Chlorine (ppm)']].map(([k, l]) => fld(l, numIn('q' + kind + k, f[kind][k] || ''))).join('')}</div>`;
+    return head('Water Quality', dmy(today())) + `<div class="wrap">${queuedNote('wq')}<div class="card">${grp('r', 'Raw water')}${grp('c', 'Clear water')}<div id="wqh"></div>
+      ${fld('Remarks', `<input class="in" id="qrm" value="${esc(f.remarks)}">`)}<button class="btn pri full" data-a="save" type="button">Save test</button></div>
+      <div class="card"><h3>Tests today</h3>${T.length ? `<div class="list">${T.map((x) => `<div class="li"><div class="row"><b class="sp">${esc(x.time || '—')}</b><span class="small mute">${esc(x.by)}</span></div><div class="small">Raw pH ${fmt(x.r.ph, 2)} · NTU ${fmt(x.r.tu, 2)} · Cl ${fmt(x.r.cl, 2)}<br>Clear pH ${fmt(x.c.ph, 2)} · NTU ${fmt(x.c.tu, 2)} · Cl ${fmt(x.c.cl, 2)}</div></div>`).join('')}</div>` : '<div class="empty">No test today</div>'}</div></div>`;
+  },
+  bind(r) {
+    const f = S.f.wq;
+    const hint = () => { const bad = []; [['r', 'raw', 'Raw'], ['c', 'clear', 'Clear']].forEach(([g, kind, t]) => ['ph', 'tu', 'cl'].forEach((k) => { if (wqTone(kind, k, N(f[g][k])) === 'bad') bad.push(t + ' ' + ({ ph: 'pH', tu: 'turbidity', cl: 'chlorine' })[k]); })); $('#wqh').innerHTML = bad.length ? `<div class="hint warn">Outside the limit: ${esc(bad.join(', '))}</div>` : ''; };
+    r.addEventListener('input', (e) => { const m = (e.target.id || '').match(/^q([rc])(ph|tu|cl)$/); if (m) { f[m[1]][m[2]] = e.target.value; hint(); } if (e.target.id === 'qrm') f.remarks = e.target.value; });
+    hint();
+    r.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-a="save"]')) return;
+      const vals = ['r', 'c'].map((g) => ['ph', 'tu', 'cl'].map((k) => f[g][k]));
+      if (!vals.flat().some(has)) { toast('Enter at least one value.', true); return; }
+      const d = { date: today(), time: nowHM(), r: {}, c: {}, remarks: f.remarks };
+      ['r', 'c'].forEach((g) => ['ph', 'tu', 'cl'].forEach((k) => { if (has(f[g][k])) d[g][k] = N(f[g][k]); }));
+      S.f.wq = null; go('home');
+      enqueue('wq', 'save_wq', 'Water quality test ' + d.time, d, []);
+    });
+  }
+};
+
+/* flow meters */
+SCREENS.flow = {
+  html() {
+    const F = B().flow || { zones: [], meters: [], today: {} };
+    const zs = F.zones.filter((z) => F.meters.some((m) => m.zone === z.id)).concat(F.meters.some((m) => !m.zone) ? [{ id: '', no: 999, name: 'Other' }] : []);
+    const f = S.f.flow = S.f.flow || { zone: zs.length ? zs[0].id : '', v: {} };
+    const ms = F.meters.filter((m) => m.zone === f.zone), done = ms.filter((m) => F.today[m.key]).length;
+    return head('Flow Meters', dmy(today())) + `<div class="wrap">${queuedNote('flow')}<div class="seg">${zs.map((z) => `<button class="${z.id === f.zone ? 'on' : ''}" data-z="${esc(z.id)}" type="button">${esc(z.no < 999 ? 'Zone ' + z.no : z.name)}</button>`).join('')}</div>
+      <div class="small mute" style="margin:0 0 10px">${done} of ${ms.length} meters of this zone entered today</div>
+      ${ms.map((m) => { const v = f.v[m.key] || {}, t = F.today[m.key], last = m.last; const e = has(v.e) ? N(v.e) : null, base = last ? last.v : N(v.s);
+        return `<div class="meter${t ? ' done' : ''}"><div class="row"><span class="sp"><span class="nm">${esc(m.label)}</span><br><span class="small mute">${esc(m.type)}${m.loc ? ' · ' + esc(m.loc) : ''}</span></span>${t ? '<span class="pill ok">Today ✓</span>' : ''}</div>
+        <div class="small" style="margin:6px 0">Last: <b class="mono">${last ? fmt(last.v, 2) : '—'}</b>${last ? ' · ' + dmy(last.date) : ''}${t ? ` · Today: <b class="mono">${fmt(t.e, 2)}</b>` : ''}</div>
+        ${last ? '' : `<input class="in" data-s="${esc(m.key)}" type="text" inputmode="decimal" placeholder="Start reading (first reading of this meter)" value="${esc(v.s || '')}" style="margin-bottom:8px">`}
+        <div class="row"><input class="in" data-e="${esc(m.key)}" type="text" inputmode="decimal" placeholder="Reading now" value="${esc(v.e || '')}" style="flex:1.3">
+        <select class="in" data-st="${esc(m.key)}" style="flex:1">${['Working', 'Not working', 'Maintenance'].map((s) => `<option${(v.st || 'Working') === s ? ' selected' : ''}>${s}</option>`).join('')}</select>
+        <button class="ib" data-ph="${esc(m.key)}" type="button" aria-label="Photo">${ic('cam', 18)}</button></div>
+        ${v.photo ? `<div class="photo" style="margin:8px 0 0"><img src="${esc(v.photo.url)}" alt="Photo"><span class="small mute">${v.photo.lat ? 'GPS saved' : 'No GPS'}</span></div>` : ''}
+        <div class="small" data-kl="${esc(m.key)}" style="margin-top:6px">${e != null && base != null ? (e < base ? '<span style="color:var(--bad)">Lower than the last reading</span>' : 'Water: <b>' + fmt((e - base) * m.mf, 2) + ' KL</b>' + (m.mf !== 1 ? ' (× ' + m.mf + ')' : '')) : ''}</div><div data-ocr="${esc(m.key)}"></div></div>`; }).join('') || '<div class="empty">No meter in this zone</div>'}
+      <button class="btn pri full" data-a="save" type="button">Save readings</button></div>`;
+  },
+  bind(r) {
+    const F = B().flow || { meters: [] }, f = S.f.flow, meter = (k) => F.meters.find((m) => m.key === k);
+    const v = (k) => (f.v[k] = f.v[k] || {});
+    const on = $('.seg button.on', r); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const klFor = (k) => { const m = meter(k), el = $(`[data-kl="${CSS.escape(k)}"]`), x = N(v(k).e), b = m.last ? m.last.v : N(v(k).s); if (el) el.innerHTML = x != null && b != null ? (x < b ? '<span style="color:var(--bad)">Lower than the last reading</span>' : 'Water: <b>' + fmt((x - b) * m.mf, 2) + ' KL</b>') : ''; };
+    r.addEventListener('input', (e) => { const k = e.target.dataset.e, s = e.target.dataset.s; if (k != null) { v(k).e = e.target.value; klFor(k); } if (s != null) { v(s).s = e.target.value; klFor(s); } });
+    r.addEventListener('change', (e) => { const k = e.target.dataset.st; if (k != null) v(k).st = e.target.value; });
+    r.addEventListener('click', async (e) => {
+      const z = e.target.closest('[data-z]'); if (z) { f.zone = z.dataset.z; window.scrollTo(0, 0); render(); return; }
+      const ph = e.target.closest('[data-ph]');
+      if (ph) { const k = ph.dataset.ph, m = meter(k), p = await takePhoto('Flow meter · ' + m.label); if (!p) return; v(k).photo = await keepPhoto(p); S.keepScroll = true; render();
+        readNumber(p.raw, m.last ? m.last.v : null, $(`[data-e="${CSS.escape(k)}"]`), $(`[data-ocr="${CSS.escape(k)}"]`)); return; }
+      if (!e.target.closest('[data-a="save"]')) return;
+      const rows = [], photos = [], nostart = [];
+      Object.entries(f.v).forEach(([k, x]) => {
+        const st = x.st || 'Working', m = meter(k);
+        if (!has(x.e) && st === 'Working') return;
+        if (!m.last && !has(x.s)) { nostart.push(m.label); return; }
+        const i = rows.length; rows.push({ key: k, e: N(x.e), s: m.last ? null : N(x.s), st, photo: '', lat: x.photo ? x.photo.lat : 0, lng: x.photo ? x.photo.lng : 0 });
+        if (x.photo) photos.push({ path: 'rows.' + i + '.photo', key: x.photo.key });
+      });
+      if (nostart.length) { toast('Type the start reading of ' + nostart.join(', ') + ' (no reading yet).', true); return; }
+      if (!rows.length) { toast('Enter at least one reading.', true); return; }
+      const low = rows.filter((x) => { const m = meter(x.key), b = m.last ? m.last.v : x.s; return x.st === 'Working' && b != null && x.e < b; });
+      if (low.length && !confirm(low.length + ' reading(s) are lower than the last reading. Save anyway?')) return;
+      S.f.flow = null; go('home');
+      enqueue('flow', 'save_flow', 'Flow meters · ' + rows.length + ' reading' + (rows.length > 1 ? 's' : ''), { date: today(), rows }, photos);
+    });
+  }
+};
+
+/* pressure & chlorine */
+const house = () => ({ name: '', mobile: '', point: '', p: '', cl: '', photo: null });
+SCREENS.pressure = {
+  html() {
+    const P = B().pressure || { points: [] }, f = S.f.pressure = S.f.pressure || { village: '', scheme: P.scheme || '', from: P.from || '', rows: [house()] }, pl = LIM('pl');
+    return head('Pressure & Chlorine', dmy(today())) + `<div class="wrap">${queuedNote('pressure')}<div class="card">
+      ${fld('Village', `<button class="in" data-a="village" type="button" style="text-align:left">${esc(f.village || 'Pick the village…')}</button>`)}
+      <div class="two">${fld('Name of scheme', `<input class="in" id="ps" value="${esc(f.scheme)}">`)}${fld('Sample collected from', `<input class="in" id="pf" value="${esc(f.from)}">`)}</div></div>
+      ${f.rows.map((h, i) => { const p = N(h.p), cl = N(h.cl), clMin = LIM('tapClMin'), clMax = LIM('tapClMax');
+        return `<div class="card"><div class="row" style="margin-bottom:8px"><b class="sp">House ${i + 1}</b>${p != null && pl != null && p < pl ? '<span class="pill bad">Low pressure</span>' : ''}${cl != null && ((clMin != null && cl < clMin) || (clMax != null && cl > clMax)) ? '<span class="pill warn">Chlorine</span>' : ''}${f.rows.length > 1 ? `<button class="ib" data-rx="${i}" type="button" aria-label="Remove">✕</button>` : ''}</div>
+        <div class="two">${fld('Name of beneficiary', `<input class="in" data-h="name" data-i="${i}" value="${esc(h.name)}">`)}${fld('Mobile', `<input class="in" data-h="mobile" data-i="${i}" type="tel" inputmode="numeric" value="${esc(h.mobile)}">`)}</div>
+        <div class="three">${fld('Pressure (m)', `<input class="in" data-h="p" data-i="${i}" type="text" inputmode="decimal" value="${esc(h.p)}">`)}${fld('FRC (ppm)', `<input class="in" data-h="cl" data-i="${i}" type="text" inputmode="decimal" value="${esc(h.cl)}">`)}
+        ${fld('Point', `<select class="in" data-h="point" data-i="${i}"><option value=""></option>${P.points.map((o) => `<option${o === h.point ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`)}</div>
+        <div class="photo" style="margin:0">${h.photo ? `<img src="${esc(h.photo.url)}" alt="Photo">` : ''}<button class="btn sm" data-hp="${i}" type="button">${ic('cam', 18)} ${h.photo ? 'Retake' : 'Photo'}</button>${h.photo ? `<span class="small mute">${h.photo.lat ? 'GPS saved' : 'No GPS'}</span>` : ''}</div></div>`; }).join('')}
+      <button class="btn full" data-a="addh" type="button" style="margin-bottom:12px">+ Add house</button>
+      <button class="btn pri full" data-a="save" type="button">Save village visit</button></div>`;
+  },
+  bind(r) {
+    const f = S.f.pressure;
+    $('#ps').oninput = (e) => { f.scheme = e.target.value; }; $('#pf').oninput = (e) => { f.from = e.target.value; };
+    const upd = (e) => { const k = e.target.dataset.h, i = e.target.dataset.i; if (k != null) { f.rows[i][k] = e.target.value; if (k === 'p' || k === 'cl') { S.keepScroll = true; } } };
+    r.addEventListener('input', upd); r.addEventListener('change', (e) => { upd(e); if (e.target.dataset.h === 'p' || e.target.dataset.h === 'cl') render(); });
+    r.addEventListener('click', async (e) => {
+      const x = e.target.closest('[data-rx]'); if (x) { f.rows.splice(+x.dataset.rx, 1); S.keepScroll = true; render(); return; }
+      const hp = e.target.closest('[data-hp]');
+      if (hp) { const i = +hp.dataset.hp, p = await takePhoto('Pressure · ' + (f.village || '') + ' · ' + (f.rows[i].name || 'House ' + (i + 1))); if (!p) return; f.rows[i].photo = await keepPhoto(p); S.keepScroll = true; render(); return; }
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'village') { const v = await pick('Village', B().villages || [], f.village); if (v) { f.village = v; render(); } }
+      if (a.dataset.a === 'addh') { f.rows.push(house()); S.keepScroll = true; render(); }
+      if (a.dataset.a === 'save') {
+        if (!f.village) { toast('Pick the village.', true); return; }
+        const rows = [], photos = [];
+        f.rows.forEach((h) => { if (!has(h.p) && !has(h.cl)) return; const i = rows.length;
+          rows.push({ name: h.name.trim(), mobile: h.mobile.trim(), point: h.point, p: N(h.p), cl: N(h.cl), photo: '', lat: h.photo ? h.photo.lat : 0, lng: h.photo ? h.photo.lng : 0 });
+          if (h.photo) photos.push({ path: 'rows.' + i + '.photo', key: h.photo.key }); });
+        if (!rows.length) { toast('Enter the pressure or the FRC for at least one house.', true); return; }
+        const d = { date: today(), time: nowHM(), village: f.village, scheme: f.scheme.trim(), from: f.from.trim(), rows };
+        S.f.pressure = null; go('home');
+        enqueue('pressure', 'save_pressure', 'Pressure · ' + d.village + ' · ' + rows.length + ' house' + (rows.length > 1 ? 's' : ''), d, photos);
+      }
+    });
+  }
+};
+
+/* complaints */
+const SRC = ['CM Helpline', 'Phone', 'Village visit', 'Other'], TYPES = [['G', 'G — General'], ['D', 'D — Demand not as per agreement'], ['T', 'T — Third party damage']],
+  CATS = ['No water supply', 'Low pressure', 'Water quality', 'Leakage', 'Meter issue', 'Extension demand', 'Other'];
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+SCREENS.complaint = {
+  html() {
+    const C = B().complaint || { open: [] }, f = S.f.complaint = S.f.complaint || { tab: 'open', n: { id: '', src: 'CM Helpline', name: '', mobile: '', village: '', type: 'G', cat: CATS[0], cdate: today(), recv: today(), detail: '' } }, n = f.n;
+    const sel = (id, opts, v) => `<select class="in" id="${id}">${opts.map((o) => { const [val, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
+    return head('Complaints') + `<div class="wrap">${queuedNote('complaint')}<div class="seg"><button class="${f.tab === 'open' ? 'on' : ''}" data-t="open" type="button">Open (${C.open.length})</button><button class="${f.tab === 'new' ? 'on' : ''}" data-t="new" type="button">New complaint</button></div>
+      ${f.tab === 'open' ? (C.open.length ? `<div class="list">${C.open.map((c) => { const age = days(c.recv || c.cdate || today(), today()); return `<button class="li" data-c="${esc(c.id)}" type="button" style="text-align:left;cursor:pointer"><div class="row"><b class="sp">${esc(c.id)}</b>${c.type === 'G' && LIM('sla') != null && age > LIM('sla') ? `<span class="pill bad">Above ${LIM('sla') * 24} h</span>` : `<span class="pill">${age} day${age === 1 ? '' : 's'}</span>`}</div>
+        <div class="small">${esc(c.cat)} · ${esc(c.village || '—')}</div><div class="small mute">${esc(c.name)}${c.mobile ? ' · ' + esc(c.mobile) : ''} · received ${dmy(c.recv)}</div></button>`; }).join('')}</div>` : '<div class="empty">No open complaint</div>')
+      : `<div class="card">${fld('Complaint / ticket ID', `<input class="in" id="cid" value="${esc(n.id)}">`)}<div class="two">${fld('Source', sel('csrc', SRC, n.src))}${fld('Type', sel('ctype', TYPES, n.type))}</div>
+        ${fld('Problem', sel('ccat', CATS, n.cat))}${fld('Village', `<button class="in" data-a="village" type="button" style="text-align:left">${esc(n.village || 'Pick the village…')}</button>`)}
+        <div class="two">${fld('Complainant', `<input class="in" id="cnm" value="${esc(n.name)}">`)}${fld('Mobile', `<input class="in" id="cmo" type="tel" inputmode="numeric" value="${esc(n.mobile)}">`)}</div>
+        <div class="two">${fld('Complaint date', `<input class="in" id="cdt" type="date" value="${esc(n.cdate)}" max="${today()}">`)}${fld('Received', `<input class="in" id="crc" type="date" value="${esc(n.recv)}" max="${today()}">`)}</div>
+        ${fld('Details', `<textarea class="in" id="cde">${esc(n.detail)}</textarea>`)}<button class="btn pri full" data-a="save" type="button">Register complaint</button></div>`}</div>`;
+  },
+  bind(r) {
+    const f = S.f.complaint, n = f.n, map = { cid: 'id', csrc: 'src', ctype: 'type', ccat: 'cat', cnm: 'name', cmo: 'mobile', cdt: 'cdate', crc: 'recv', cde: 'detail' };
+    const upd = (e) => { const k = map[e.target.id]; if (k) n[k] = e.target.value; };
+    r.addEventListener('input', upd); r.addEventListener('change', upd);
+    r.addEventListener('click', async (e) => {
+      const t = e.target.closest('[data-t]'); if (t) { f.tab = t.dataset.t; render(); return; }
+      const c = e.target.closest('[data-c]');
+      if (c) {
+        const x = ((B().complaint || {}).open || []).find((y) => y.id === c.dataset.c);
+        sheet('Complaint ' + x.id, `<div class="small mute" style="margin-bottom:10px">${esc(x.cat)} · ${esc(x.village || '')} · ${esc(x.name)}</div>
+          ${fld('Status', '<select class="in" id="rs"><option>Resolved</option><option>Closed</option><option>Assigned</option></select>')}${fld('Resolved on', `<input class="in" id="rd" type="date" value="${today()}" max="${today()}">`)}
+          ${fld('Resolution details', `<textarea class="in" id="rde">${esc(x.detail)}</textarea>`)}<button class="btn pri full" id="rb" type="button">Save</button>`, (el, close) => {
+          $('#rb', el).onclick = () => {
+            const st = $('#rs', el).value, d = { id: x.id, status: st, detail: $('#rde', el).value };
+            if (st !== 'Assigned') { if (!$('#rd', el).value) { toast('Enter the resolved date.', true); return; } d.res = $('#rd', el).value; }
+            close(); const C = B().complaint; if (C && st !== 'Assigned') C.open = C.open.filter((y) => y.id !== x.id); store.set(BKEY, S.boot); render();
+            enqueue('complaint', 'save_complaint', 'Complaint ' + x.id + ' · ' + st, d, []);
+          };
+        });
+        return;
+      }
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'village') { const v = await pick('Village', B().villages || [], n.village); if (v) { n.village = v; render(); } }
+      if (a.dataset.a === 'save') {
+        if (!n.id.trim()) { toast('Enter the complaint / ticket ID.', true); return; }
+        if (!n.village) { toast('Pick the village.', true); return; }
+        const d = Object.assign({}, n, { id: n.id.trim(), status: 'Open' });
+        const C = B().complaint; if (C) C.open = C.open.concat([{ id: d.id, name: d.name, mobile: d.mobile, village: d.village, type: d.type, cat: d.cat, cdate: d.cdate, recv: d.recv, status: 'Open', detail: d.detail }]);
+        store.set(BKEY, S.boot); S.f.complaint = null; go('home');
+        enqueue('complaint', 'save_complaint', 'Complaint ' + d.id, d, []);
+      }
+    });
+  }
+};
+
+/* power */
+SCREENS.power = {
+  html() {
+    const P = B().power || { meters: [], today: {} }, f = S.f.power = S.f.power || { site: (P.meters[0] || {}).name, end: '', fail: '', func: 'Yes', remarks: '' };
+    const m = P.meters.find((x) => x.name === f.site) || {}, t = (P.today || {})[m.name];
+    return head('Power', dmy(today())) + `<div class="wrap">${queuedNote('power')}<div class="card">
+      ${P.meters.length > 1 ? fld('Power meter', `<select class="in" id="pws">${P.meters.map((x) => `<option${x.name === m.name ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : `<div class="kv"><span>Meter</span><b>${esc(m.name || '—')}</b></div>`}
+      <div class="kv"><span>Last reading</span><b>${m.last ? fmt(m.last.v, 2) + ' · ' + dmy(m.last.date) : 'none yet'}</b></div>${t ? `<div class="kv"><span>Already entered today</span><b>${fmt(t.end, 2)} (${fmt(t.kwh, 2)} kWh)</b></div>` : ''}</div>
+      <div class="card">${photoOn('power') ? `<div class="photo"><button class="btn sm" data-a="read" type="button">${ic('cam', 18)} Read from a photo</button></div><div id="ocr"></div>` : ''}
+      ${m.last ? '' : fld('Start reading (the meter has no reading yet)', numIn('pw0', f.start || '', 'First reading'))}
+      ${fld('Meter reading now (kWh)', numIn('pwe', f.end, '', true))}<div id="kwh"></div>
+      <div class="two">${fld('Power failure (hours)', numIn('pwf', f.fail, '0'))}${fld('Functional?', `<select class="in" id="pwu">${['Yes', 'Partial', 'No'].map((o) => `<option${o === f.func ? ' selected' : ''}>${o}</option>`).join('')}</select>`)}</div>
+      ${fld('Remarks', `<input class="in" id="pwr" value="${esc(f.remarks)}">`)}<button class="btn pri full" data-a="save" type="button">Save reading</button></div></div>`;
+  },
+  bind(r) {
+    const P = B().power || { meters: [] }, f = S.f.power, m = () => P.meters.find((x) => x.name === f.site) || {};
+    const base = () => (m().last ? m().last.v : N(f.start));
+    const k = () => { const e = N($('#pwe').value), b = base(); $('#kwh').innerHTML = e == null || b == null ? '' : e < b ? `<div class="hint bad">Lower than the last reading (${fmt(b, 2)}).</div>` : `<div class="hint ok">Today: <b>${fmt((e - b) * (m().mf || 1), 2)} kWh</b></div>`; };
+    if ($('#pws')) $('#pws').onchange = (e) => { f.site = e.target.value; f.start = ''; render(); };
+    if ($('#pw0')) $('#pw0').oninput = (e) => { f.start = e.target.value; k(); };
+    $('#pwe').oninput = (e) => { f.end = e.target.value; k(); }; $('#pwf').oninput = (e) => { f.fail = e.target.value; };
+    $('#pwu').onchange = (e) => { f.func = e.target.value; }; $('#pwr').oninput = (e) => { f.remarks = e.target.value; }; k();
+    r.addEventListener('click', async (e) => {
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'read') { const p = await takePhoto('Power meter · ' + (m().name || '')); if (p) readNumber(p.raw, (m().last || {}).v, $('#pwe'), $('#ocr')); }
+      if (a.dataset.a === 'save') {
+        const end = N(f.end); if (end == null) { toast('Type the meter reading.', true); return; }
+        if (has(f.fail) && N(f.fail) < 0) { toast('Power failure hours cannot be negative.', true); return; }
+        if (!m().last && !has(f.start)) { toast('Type the start reading (the meter has no reading yet).', true); return; }
+        const d = { date: today(), site: m().name, end, start: m().last ? null : N(f.start), fail: N(f.fail) || 0, func: f.func, remarks: f.remarks };
+        S.f.power = null; go('home');
+        enqueue('power', 'save_power', 'Power · ' + d.site + ' ' + plain(end), d, []);
+      }
+    });
+  }
+};
+
+/* ---------------------------------------------------------------- reading meter numbers from a photo (as on the desk page) */
+// Tesseract.js is loaded from the CDN on the first photo; the workers are kept for the session
+let OCR_L=null,OCR_W=null,OCR_S=null;
+const ocrLib=()=>OCR_L=OCR_L||new Promise((ok,no)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>ok(window.Tesseract);s.onerror=()=>{OCR_L=null;no()};document.head.appendChild(s)});
+// ordinary text: numbers anywhere on the photo (analog counters, printed digits)
+const ocrWorker=()=>OCR_W=OCR_W||ocrLib().then(T=>T.createWorker('eng')).then(w=>w.setParameters({tessedit_char_whitelist:'0123456789.,',tessedit_pageseg_mode:'11'}).then(()=>w))
+  .catch(e=>{OCR_W=null;throw e});
+// seven-segment LCD digits: the free "7seg" model of Shreeshrii/tessdata_ssd (Apache-2.0), one text line at a time
+const segWorker=()=>OCR_S=OCR_S||ocrLib().then(T=>T.createWorker('7seg',1,{langPath:'https://cdn.jsdelivr.net/gh/Shreeshrii/tessdata_ssd@e493a10a4bf81632506cf24ba99d83854afff9f6',gzip:false}))
+  .then(w=>w.setParameters({tessedit_char_whitelist:'0123456789.',tessedit_pageseg_mode:'7'}).then(()=>w)).catch(e=>{OCR_S=null;throw e});
+const ocrLoad=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{URL.revokeObjectURL(im.src);ok(im)};im.onerror=no;im.src=URL.createObjectURL(f)});
+// the photo in grey with its contrast stretched, at most max px (Tesseract misses very large or low-contrast digits)
+const ocrCanvas=(im,max)=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data;let lo=255,hi=0;
+  for(let i=0;i<p.length;i+=4){const v=.299*p[i]+.587*p[i+1]+.114*p[i+2];p[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  for(let i=0;i<p.length;i+=4){const v=(p[i]-lo)*255/Math.max(1,hi-lo);p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);return c};
+// a lit display on the photo: an LCD with a green / blue backlight (dark digits) or glowing LED digits (red, green or blue on dark);
+// its box in photo pixels and whether the digits are the bright part (inv), or null
+function lcdBox(im){const k=Math.min(1,600/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const p=x.getImageData(0,0,w,h).data;let best=null;
+  [(r,g,b)=>g>130&&g-r>35&&g-b>35,(r,g,b)=>b>130&&b-r>35&&b-g>10,(r,g,b)=>r>150&&r-g>70&&r-b>60].forEach(lit=>{const m=new Uint8Array(w*h);let n=0;
+    for(let i=0;i<w*h;i++)if(lit(p[i*4],p[i*4+1],p[i*4+2])){m[i]=1;n++}
+    if(n<w*h*0.0015)return;
+    const rows=[];for(let y=0;y<h;y++){let s=0;for(let xx=0;xx<w;xx++)s+=m[y*w+xx];rows.push(s)}
+    const mr=Math.max(...rows),pk=rows.indexOf(mr);let y0=pk,y1=pk;while(y0>0&&rows[y0-1]>=mr*0.1)y0--;while(y1<h-1&&rows[y1+1]>=mr*0.1)y1++;
+    const xs=[];for(let xx=0;xx<w;xx++){let s=0;for(let y=y0;y<=y1;y++)s+=m[y*w+xx];if(s>=2)xs.push(xx)}if(!xs.length)return;
+    const x0=xs[0],bw=xs[xs.length-1]-x0+1,bh=y1-y0+1;if(bw<bh*1.3||bw>bh*12||bh<h*0.025||bw*bh<w*h*0.004)return;
+    let inBox=0;for(let y=y0;y<=y1;y++)for(let xx=x0;xx<x0+bw;xx++)inBox+=m[y*w+xx];
+    if(!best||n>best.n)best={n,inv:inBox<bw*bh*0.35,x:x0/k,y:y0/k,w:bw/k,h:bh/k}});
+  if(!best)return null;const px=best.inv?0.08:0.03,py=best.inv?0.3:0.06,bx=Math.max(0,best.x-best.w*px),by=Math.max(0,best.y-best.h*py);
+  return {inv:best.inv,x:bx,y:by,w:Math.min(im.width-bx,best.w*(1+2*px)),h:Math.min(im.height-by,best.h*(1+2*py))}}
+// the LCD cut out at about H px high, black-and-white against the local average (glare-proof), hollow segments filled by d px;
+// one white-padded canvas per text line, tallest first
+function lcdLines(im,b,H,C,d){const sc=Math.max(1,H/b.h),w=Math.round(b.w*sc),h=Math.round(b.h*sc),c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,b.x,b.y,b.w,b.h,0,0,w,h);const p=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)g[i]=b.inv?255-Math.max(p[i*4],p[i*4+1],p[i*4+2]):.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2]; // glowing digits: turned dark
+  const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let s=0;for(let xx=0;xx<w;xx++){s+=g[y*w+xx];I[(y+1)*(w+1)+xx+1]=I[y*(w+1)+xx+1]+s}}
+  const r=Math.round(h/4);let m=new Uint8Array(w*h);
+  for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++){const x0=Math.max(0,xx-r),x1=Math.min(w-1,xx+r),y0=Math.max(0,y-r),y1=Math.min(h-1,y+r);
+    const s=I[(y1+1)*(w+1)+x1+1]-I[y0*(w+1)+x1+1]-I[(y1+1)*(w+1)+x0]+I[y0*(w+1)+x0];m[y*w+xx]=g[y*w+xx]<s/((x1-x0+1)*(y1-y0+1))-C?1:0}
+  for(let k=0;k<d;k++){const n=new Uint8Array(w*h);for(let y=1;y<h-1;y++)for(let xx=1;xx<w-1;xx++){const i=y*w+xx;n[i]=m[i]|m[i-1]|m[i+1]|m[i-w]|m[i+w]}m=n}
+  // the display frame would join the text lines: drop long, thin black shapes (a frame is a hollow outline; digits are dense)
+  const seen=new Uint8Array(w*h);for(let i0=0;i0<w*h;i0++){if(!m[i0]||seen[i0])continue;
+    const st=[i0],cmp=[];seen[i0]=1;let ax=w,bx=0,ay=h,by=0;
+    while(st.length){const i=st.pop(),px=i%w,py=(i-px)/w;cmp.push(i);ax=Math.min(ax,px);bx=Math.max(bx,px);ay=Math.min(ay,py);by=Math.max(by,py);
+      [i-1,i+1,i-w,i+w].forEach(j=>{if(j>=0&&j<w*h&&!seen[j]&&m[j]&&Math.abs((j%w)-px)<=1){seen[j]=1;st.push(j)}})}
+    if((bx-ax>w*0.5||by-ay>h*0.85)&&cmp.length<(bx-ax+1)*(by-ay+1)*0.15)cmp.forEach(i=>m[i]=0)}
+  const rows=[];for(let y=0;y<h;y++){let s=0;for(let xx=0;xx<w;xx++)s+=m[y*w+xx];rows.push(s)}
+  const bands=[];let cur=null;rows.forEach((v,i)=>{if(v>w*0.02){if(!cur)cur=[i,i];else cur[1]=i}else if(cur){bands.push(cur);cur=null}});if(cur)bands.push(cur);
+  const tall=Math.max(0,...bands.map(t=>t[1]-t[0]));
+  return bands.filter(t=>t[1]-t[0]>=tall*0.3).sort((a,b2)=>(b2[1]-b2[0])-(a[1]-a[0])).map(t=>{const bh=t[1]-t[0]+1,o=document.createElement('canvas');o.width=w+60;o.height=bh+60;
+    const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);const od=ox.getImageData(0,0,o.width,o.height);
+    for(let y=0;y<bh;y++)for(let xx=0;xx<w;xx++)if(m[(y+t[0])*w+xx]){const j=((y+30)*o.width+xx+30)*4;od.data[j]=od.data[j+1]=od.data[j+2]=0}
+    ox.putImageData(od,0,0);
+    // the shapes on the line, merged by overlapping columns: tall groups are digits, a small blob at the bottom between them is the decimal point
+    const cs=[],sn=new Uint8Array(w*bh);for(let i0=0;i0<w*bh;i0++){if(!m[i0+t[0]*w]||sn[i0])continue;const st=[i0];sn[i0]=1;let a0=w,a1=0,b0=bh,b1=0,n=0;
+      while(st.length){const i=st.pop(),px=i%w,py=(i-px)/w;n++;a0=Math.min(a0,px);a1=Math.max(a1,px);b0=Math.min(b0,py);b1=Math.max(b1,py);
+        [i-1,i+1,i-w,i+w].forEach(j=>{if(j>=0&&j<w*bh&&!sn[j]&&m[j+t[0]*w]&&Math.abs((j%w)-px)<=1){sn[j]=1;st.push(j)}})}
+      if(n>3)cs.push({x0:a0,x1:a1,y0:b0,y1:b1})}
+    // a decimal point: a small, roughly square blob at the bottom (kept apart even when it touches the digit before it)
+    const isDot=c=>{const cw=c.x1-c.x0+1,ch=c.y1-c.y0+1;return ch<=bh*0.25&&cw<=bh*0.3&&c.y1>=bh*0.7&&cw<=2*ch&&ch<=2*cw};
+    const gs=[];cs.filter(c=>!isDot(c)).sort((a,b2)=>a.x0-b2.x0).forEach(c=>{const g=gs[gs.length-1];if(g&&c.x0<=g.x1){g.x1=Math.max(g.x1,c.x1);g.y0=Math.min(g.y0,c.y0);g.y1=Math.max(g.y1,c.y1)}else gs.push(Object.assign({},c))});
+    const dg=gs.filter(g=>g.y1-g.y0>=bh*0.6),mid=g=>(g.x0+g.x1)/2,dt=dg.length?cs.filter(isDot).find(c=>mid(c)>mid(dg[0])&&mid(c)<mid(dg[dg.length-1])):null;
+    o.nd=dg.length;o.dp=dt?dg.filter(g=>mid(g)<mid(dt)).length:-1;return o})}
+// LCD numbers: every line read in four versions; a whole-number part read at least twice counts; a decimal point seen on the line
+// (Tesseract often drops it) counts when half the versions agree, decimals read by Tesseract only when three in four agree
+function lcdRead(im,deep){const b=lcdBox(im);if(!b)return Promise.resolve([]);
+  const V=[[150,15,1],[240,15,0],[240,8,1],[240,15,1]].concat(deep?[[320,15,1],[320,10,0],[200,20,1],[180,12,2]]:[]);
+  return segWorker().then(w=>{const votes={};let q=Promise.resolve();
+    V.forEach(v=>{q=q.then(()=>lcdLines(im,b,v[0],v[1],v[2]).reduce((p,c,li)=>p.then(()=>w.recognize(c).then(r=>{
+      const mm=(r.data&&r.data.text||'').replace(/\s+/g,'').match(/(\d{3,})(?:\.(\d+))?/);if(!mm)return;
+      const o=votes[li+'|'+mm[1]]=votes[li+'|'+mm[1]]||{line:li,int:mm[1],n:0,dec:{},geo:{}};o.n++;if(mm[2]){if(!(c.nd&&mm[1].length>=c.nd))o.dec[mm[2]]=(o.dec[mm[2]]||0)+1}
+      else if(c.dp>0&&c.dp<mm[1].length&&mm[1].length===c.nd)o.geo[c.dp]=(o.geo[c.dp]||0)+1})),Promise.resolve()))});
+    return q.then(()=>Object.values(votes).filter(o=>o.n>=2).map(o=>{const d=Object.entries(o.dec).sort((a,b2)=>b2[1]-a[1])[0],g=Object.entries(o.geo).sort((a,b2)=>b2[1]-a[1])[0];
+      return {line:o.line,n:o.n,val:Number(g&&g[1]>=Math.ceil(V.length/2)?o.int.slice(0,+g[0])+'.'+o.int.slice(+g[0]):o.int+(d&&d[1]>=Math.ceil(V.length*0.75)?'.'+d[0]:''))}}).sort((a,b2)=>a.line-b2.line||b2.n-a.n))})}
+// a cut-out that is mostly dark has bright digits (white on black wheels): they are turned dark before reading
+function cutDark(im,b){const w=Math.max(1,Math.round(b.w)),h=Math.max(1,Math.round(b.h)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(im,b.x,b.y,b.w,b.h,0,0,w,h);const p=x.getImageData(0,0,w,h).data;let s=0;for(let i=0;i<w*h;i++)s+=.299*p[i*4]+.587*p[i*4+1]+.114*p[i*4+2];return s/(w*h)<110}
+// red wheels at the right end of a counter are fractions (tenths and less): the cut-out stops before them
+function cutRed(im,b){const w=Math.max(1,Math.round(b.w)),h=Math.max(1,Math.round(b.h)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(im,b.x,b.y,b.w,b.h,0,0,w,h);const p=x.getImageData(0,0,w,h).data,red=[];
+  for(let xx=0;xx<w;xx++){let n=0;for(let y=0;y<h;y++){const i=(y*w+xx)*4;if(p[i]>60&&p[i]>p[i+1]*1.8&&p[i]>p[i+2]*1.6&&p[i]-p[i+1]>35)n++}red.push(n/h)}
+  let r=w-1;while(r>0&&red[r]<0.25)r--;if(r<w*0.5)return Object.assign({},b);
+  let l=r;for(;;){while(l>0&&red[l]>=0.25)l--;let g=l;while(g>0&&red[g]<0.25&&l-g<w*0.04)g--;if(g>0&&red[g]>=0.25){l=g;continue}break}
+  return l>w*0.3?Object.assign({},b,{w:l*b.w/w}):Object.assign({},b)}
+// the digits of a cut-out (a counter window, or a box drawn on the photo): lines as for an LCD, the first line read by the
+// seven-segment and the ordinary model on grey and black-and-white pictures; the number read most often (three times or more) wins
+let OCR_E=null;
+const lineWorker=()=>OCR_E=OCR_E||ocrLib().then(T=>T.createWorker('eng')).then(w=>w.setParameters({tessedit_char_whitelist:'0123456789.',tessedit_pageseg_mode:'7'}).then(()=>w))
+  .catch(e=>{OCR_E=null;throw e});
+function cutPic(im,r,H,inv,bin){const sc=H/r.h,w=Math.round(r.w*sc),h=Math.round(r.h*sc),c=document.createElement('canvas');c.width=w+40;c.height=h+40;const x=c.getContext('2d');
+  x.fillStyle=inv?'#000':'#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,r.x,r.y,r.w,r.h,20,20,w,h);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data;let lo=255,hi=0;for(let i=0;i<p.length;i+=4){let v=.299*p[i]+.587*p[i+1]+.114*p[i+2];if(inv)v=255-v;p[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+  for(let i=0;i<p.length;i+=4){let v=(p[i]-lo)*255/Math.max(1,hi-lo);if(bin)v=v<128?0:255;p[i]=p[i+1]=p[i+2]=v}x.putImageData(d,0,0);c.dp=-1;return c}
+function cutRead(im,b0){const b=cutRed(im,b0);b.inv=cutDark(im,b);const pics=[];
+  [60,100].forEach(H=>[b.inv,!b.inv].forEach(inv=>[false,true].forEach(bin=>pics.push(cutPic(im,b,H,inv,bin)))));
+  [[120,15,1],[200,15,0]].forEach(v=>{const c=lcdLines(im,b,v[0],v[1],v[2])[0];if(c)pics.push(c)});
+  return Promise.all([segWorker(),lineWorker()]).then(ws=>{const votes={};let q=Promise.resolve();
+    pics.forEach(c=>{q=q.then(()=>{
+      return ws.reduce((p,w)=>p.then(()=>w.recognize(c).then(r=>{const mm=(r.data&&r.data.text||'').replace(/\s+/g,'').match(/(\d{3,})(?:\.(\d+))?/);if(!mm)return;
+        const o=votes[mm[1]]=votes[mm[1]]||{int:mm[1],n:0,geo:{}};o.n++;if(!mm[2]&&c.dp>0&&c.dp<mm[1].length&&mm[1].length===c.nd)o.geo[c.dp]=(o.geo[c.dp]||0)+1})),Promise.resolve())})});
+    return q.then(()=>{const all=Object.values(votes).sort((a,b2)=>b2.n-a.n||b2.int.length-a.int.length),o=all[0];if(!o||o.n<3||(all[1]&&all[1].n>=o.n))return null;
+      const g=Object.entries(o.geo).sort((a,b2)=>b2[1]-a[1])[0];return Number(g&&g[1]>=2?o.int.slice(0,+g[0])+'.'+o.int.slice(+g[0]):o.int)})})}
+// a mechanical counter on the photo, found from its red fraction wheel: the window to its left (about seven wheels) holds the digits
+function counterBox(im){const k=Math.min(1,800/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const p=x.getImageData(0,0,w,h).data,m=new Uint8Array(w*h),sn=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++){const R=p[i*4],G=p[i*4+1],B=p[i*4+2];if(R>60&&R>G*1.8&&R>B*1.6&&R-G>35)m[i]=1}
+  let best=null;for(let i0=0;i0<w*h;i0++){if(!m[i0]||sn[i0])continue;const st=[i0];sn[i0]=1;let a0=w,a1=0,b0=h,b1=0,n=0;
+    while(st.length){const i=st.pop(),px=i%w,py=(i-px)/w;n++;a0=Math.min(a0,px);a1=Math.max(a1,px);b0=Math.min(b0,py);b1=Math.max(b1,py);
+      [i-1,i+1,i-w,i+w].forEach(j=>{if(j>=0&&j<w*h&&!sn[j]&&m[j]&&Math.abs((j%w)-px)<=1){sn[j]=1;st.push(j)}})}
+    const cw=a1-a0+1,ch=b1-b0+1;if(ch<cw*0.9||ch>cw*3||cw*ch<w*h*0.0003||cw*ch>w*h*0.03||n<cw*ch*0.35)continue;
+    if(!best||cw*ch>best.cw*best.ch)best={x0:a0,y0:b0,cw,ch}}
+  if(!best)return null;const left=Math.max(0,best.x0-best.cw*7),top=Math.max(0,best.y0-best.ch*0.15),bottom=Math.min(h,best.y0+best.ch*1.15);
+  return {x:left/k,y:top/k,w:(best.x0+best.cw-left)/k,h:(bottom-top)/k}}
+// the reading on a meter photo: LCD / LED lines first (seven-segment model), then a mechanical counter found by its red wheel,
+// else every number on the photo (ordinary model);
+// with a previous reading, the number at or above it and nearest to the usual draw is taken
+function ocrMeter(f,prev,avg,deep){return ocrLoad(f).then(im=>lcdRead(im,deep).catch(()=>[]).then(L=>{
+  if(L.length){const ok=prev!=null?L.filter(o=>o.val>=prev).sort((a,b2)=>Math.abs(a.val-prev-(avg||0))-Math.abs(b2.val-prev-(avg||0))):[];return (ok[0]||L[0]).val}
+  // a counter read that does not fit the previous reading and the usual draw gives way to the whole-photo read when that one fits
+  const fits=v=>v!=null&&(prev==null||(v>=prev&&!(avg>0&&v>prev+avg*5))),cb=counterBox(im);
+  return (cb?cutRead(im,cb).catch(()=>null):Promise.resolve(null)).then(v=>fits(v)?v:
+    ocrWorker().then(w=>(deep?[1600,1200,800,600]:[1600,800]).map(n=>ocrCanvas(im,n)).reduce((p,c)=>p.then(t=>w.recognize(c).then(r=>t+' '+(r.data&&r.data.text||''))),Promise.resolve('')))
+    .then(t=>{const e=ocrPick(t,prev,avg);return fits(e)||v==null?e:v}))}))}
+// the meter reading among the numbers on the photo: at or above the previous reading and nearest to the usual draw.
+// Analog meters also show red wheels (fractions) after the counter, so each number is tried with its last 1–3 digits dropped too.
+function ocrPick(text,prev,avg){const raw=(text.match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(x=>x.replace(/,/g,'')).filter(x=>x.replace('.','').length>=3),c=[];
+  raw.forEach(x=>{const i=x.split('.')[0];c.push(Number(x));for(let d=1;d<=3&&i.length-d>=3;d++)c.push(Number(i.slice(0,-d)))});
+  if(prev!=null){const ok=c.filter(n=>n>=prev).sort((a,b)=>Math.abs(a-prev-(avg||0))-Math.abs(b-prev-(avg||0)));if(ok.length)return ok[0]}
+  return raw.length?Number(raw.slice().sort((a,b)=>b.replace('.','').length-a.replace('.','').length)[0]):null}
+
+start();
+})();
+</script>
+</body>
+</html>

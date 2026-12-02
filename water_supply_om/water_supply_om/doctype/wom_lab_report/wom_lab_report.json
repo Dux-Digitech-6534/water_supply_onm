@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-16 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "report_date",
+  "sb_head",
+  "ref_no",
+  "register_page",
+  "cb_h1",
+  "chemist",
+  "plant_incharge",
+  "recorded_by",
+  "sb_samples",
+  "raw_from",
+  "settled_from",
+  "cb_s1",
+  "filtered_from",
+  "treated_from",
+  "sb_results",
+  "results",
+  "sb_sign",
+  "note",
+  "lab_incharge_chemist",
+  "cb_g1",
+  "sqc",
+  "counter_signed"
+ ],
+ "fields": [
+  {
+   "fieldname": "report_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sb_head",
+   "fieldtype": "Section Break",
+   "label": "Form details"
+  },
+  {
+   "fieldname": "ref_no",
+   "fieldtype": "Data",
+   "label": "Ref No.",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "register_page",
+   "fieldtype": "Data",
+   "label": "Register page"
+  },
+  {
+   "fieldname": "cb_h1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "chemist",
+   "fieldtype": "Data",
+   "label": "Name of Chemist",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "plant_incharge",
+   "fieldtype": "Data",
+   "label": "Plant Incharge"
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Data",
+   "label": "Recorded by",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_samples",
+   "fieldtype": "Section Break",
+   "label": "Particulars of sample"
+  },
+  {
+   "fieldname": "raw_from",
+   "fieldtype": "Data",
+   "label": "A. Raw water from"
+  },
+  {
+   "fieldname": "settled_from",
+   "fieldtype": "Data",
+   "label": "B. Settled water from"
+  },
+  {
+   "fieldname": "cb_s1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "filtered_from",
+   "fieldtype": "Data",
+   "label": "C. Filtered water from"
+  },
+  {
+   "fieldname": "treated_from",
+   "fieldtype": "Data",
+   "label": "D. Treated / chlorinated water from"
+  },
+  {
+   "fieldname": "sb_results",
+   "fieldtype": "Section Break",
+   "label": "Analysis"
+  },
+  {
+   "fieldname": "results",
+   "fieldtype": "Table",
+   "label": "Results",
+   "options": "WOM Lab Report Result"
+  },
+  {
+   "fieldname": "sb_sign",
+   "fieldtype": "Section Break",
+   "label": "Note & signatures"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note"
+  },
+  {
+   "fieldname": "lab_incharge_chemist",
+   "fieldtype": "Data",
+   "label": "Laboratory Incharge Chemist"
+  },
+  {
+   "fieldname": "cb_g1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "sqc",
+   "fieldtype": "Data",
+   "label": "SQC"
+  },
+  {
+   "fieldname": "counter_signed",
+   "fieldtype": "Data",
+   "label": "Counter Signed Plant Incharge"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-16 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Lab Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "report_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "LAB-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)"
+}

@@ -1,0 +1,162 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "test_date",
+  "test_time",
+  "recorded_by",
+  "sb_raw",
+  "raw_ph",
+  "raw_turbidity",
+  "raw_chlorine",
+  "cb_t1",
+  "clear_ph",
+  "clear_turbidity",
+  "clear_chlorine",
+  "sb_rem",
+  "remarks",
+  "client_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "test_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "test_time",
+   "fieldtype": "Data",
+   "label": "Time",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Data",
+   "label": "Recorded by"
+  },
+  {
+   "fieldname": "sb_raw",
+   "fieldtype": "Section Break",
+   "label": "Raw water"
+  },
+  {
+   "fieldname": "raw_ph",
+   "fieldtype": "Float",
+   "label": "pH"
+  },
+  {
+   "fieldname": "raw_turbidity",
+   "fieldtype": "Float",
+   "label": "Turbidity (NTU)"
+  },
+  {
+   "fieldname": "raw_chlorine",
+   "fieldtype": "Float",
+   "label": "Chlorine (ppm)"
+  },
+  {
+   "fieldname": "cb_t1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "clear_ph",
+   "fieldtype": "Float",
+   "label": "Clear water pH",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "clear_turbidity",
+   "fieldtype": "Float",
+   "label": "Clear water turbidity (NTU)"
+  },
+  {
+   "fieldname": "clear_chlorine",
+   "fieldtype": "Float",
+   "label": "Clear water chlorine (ppm)",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sb_rem",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "client_ref",
+   "fieldtype": "Data",
+   "label": "Client ref",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1,
+   "description": "Set by the mobile app: the same entry sent twice (offline sync) is saved once"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Water Quality Test",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "WOM WTP Operator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "test_date",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "WQT-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)"
+}

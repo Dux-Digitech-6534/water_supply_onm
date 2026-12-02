@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-10-23 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bill_month",
+  "bill_kwh",
+  "unit_rate",
+  "fixed_kwh",
+  "cb_b1",
+  "surcharge_outstanding",
+  "pf_surcharge",
+  "other_deductions",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "bill_month",
+   "fieldtype": "Data",
+   "label": "Month (YYYY-MM)",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "bill_kwh",
+   "fieldtype": "Float",
+   "label": "Monthly KWH @ Actual bill",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unit_rate",
+   "fieldtype": "Float",
+   "label": "Per unit charges as per actual bill (₹/kWh)"
+  },
+  {
+   "fieldname": "fixed_kwh",
+   "fieldtype": "Float",
+   "label": "Monthly KWH for fixed components (submeter)"
+  },
+  {
+   "fieldname": "cb_b1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "surcharge_outstanding",
+   "fieldtype": "Currency",
+   "label": "Deduction of surcharge on Outstanding Payment (₹)"
+  },
+  {
+   "fieldname": "pf_surcharge",
+   "fieldtype": "Currency",
+   "label": "Deduction of PF surcharge (₹)"
+  },
+  {
+   "fieldname": "other_deductions",
+   "fieldtype": "Currency",
+   "label": "Any other deductions (₹)"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-10-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Power Bill",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Water Supply OM User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "bill_month",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:bill_month",
+ "naming_rule": "By fieldname"
+}
