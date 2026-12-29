@@ -43,15 +43,40 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fld{display:flex;flex-direction:column;gap:5px;margin:0 0 12px}.fld label{font-size:12.5px;font-weight:600;color:var(--mute)}
 .in{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 12px;font-size:16px;outline:none}
 textarea.in{height:auto;min-height:70px;padding:10px 12px}
+/* A date or time box was drawing itself in the WebView's own colours on the phone, so it looked grey
+   while every other box was white. Paint it ourselves, like the rest (user, 09-12-2026). */
+.in[type="date"],.in[type="time"]{-webkit-appearance:none;appearance:none;background:var(--panel);color:var(--ink);color-scheme:light}
+:root[data-theme="dark"] .in[type="date"],:root[data-theme="dark"] .in[type="time"]{color-scheme:dark}
+.in[type="date"]::-webkit-date-and-time-value,.in[type="time"]::-webkit-date-and-time-value{text-align:left;margin:0}
+.in[type="date"]::-webkit-calendar-picker-indicator,.in[type="time"]::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
 .in:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
 .in.big{height:56px;font-size:22px;font-weight:650;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+/* a password box with the Show/Hide button inside it, on its right (user, 03-12-2026) */
+.pw{position:relative}.pw .in{padding-right:48px}
+.pw .eyeb{position:absolute;right:2px;top:0;width:44px;height:46px;padding:0;border:0;border-radius:12px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.pw .eyeb:active{color:var(--brand)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.card.day{padding:10px 12px}.card.day .hint{margin:8px 0 0}
+/* the chemical's unit, after its quantity box: read only, from that chemical's own master row */
+.uom{font-size:14px;color:var(--mute);white-space:nowrap;flex:0 0 auto;min-width:26px}
+/* one chemical: its name on a line of its own so a long name is never cut short */
+.dose{margin:0 0 12px}.dose+.dose{padding-top:12px;border-top:1px solid var(--line)}
+.card.day.back{border-color:var(--warn)}
+/* a heading that takes two lines ("Turbidity (NTU)") no longer pushes its box below the others in the row */
+.two>.fld,.three>.fld{justify-content:space-between}
+/* A long choice ("D \u2014 Demand not as per agreement") was making its column wider than the screen:
+   a grid cell does not shrink below its own content unless it is told to (user, 15-12-2026) */
+.two>*,.three>*{min-width:0}.three>.fld>label{line-height:1.25}
 .btn{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.full{width:100%}.btn.sm{height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
 .btn.bad{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
 .hint{font-size:13px;border-radius:10px;padding:9px 11px;margin:0 0 12px;background:var(--soft);color:var(--mute)}
 .hint.ok{background:var(--ok-bg);color:var(--ok)}.hint.bad{background:var(--bad-bg);color:var(--bad)}.hint.warn{background:var(--warn-bg);color:var(--warn)}
 .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}.kv:last-child{border:0}.kv b{font-variant-numeric:tabular-nums}
+/* a value with the day it belongs to: the day on its own line above the number, so the two do not read
+   as one long figure (user, 04-12-2026) */
+.kv b.kv2{display:flex;flex-direction:column;align-items:flex-end;gap:1px;line-height:1.3;text-align:right}
+.kv b.kv2 i{font-style:normal;font-weight:500;font-size:11.5px;color:var(--mute);font-variant-numeric:normal}
 .mute{color:var(--mute)}.small{font-size:12.5px}.mono{font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
 .tile{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 4px;text-align:center;cursor:pointer;font-weight:700}
@@ -65,6 +90,11 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .photo img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .meter{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--panel)}
 .meter .nm{font-weight:650}.meter.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+/* WTP lab report: one block per characteristic, its sample boxes under it (user, 03-12-2026) */
+.lp{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px}
+.lpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.lpg.one{grid-template-columns:1fr}
+.lpi{display:flex;flex-direction:column;gap:3px}.lpi>span{font-size:11px;font-weight:600;color:var(--mute)}
+.lpi .in{height:40px;font-size:15px}
 .list{display:flex;flex-direction:column;gap:8px}
 .li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);font-size:13.5px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#1A2030;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
@@ -72,6 +102,10 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .layer{position:fixed;inset:0;z-index:30;background:rgba(10,13,19,.55);display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--panel);width:100%;max-width:560px;max-height:88vh;border-radius:18px 18px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
 .sheet h3{margin:0 0 12px;font-size:16px}
+/* a sheet says how it is closed, rather than leaving it to be guessed (user, 23-12-2026) */
+.shtop{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}.shtop h3{margin:0;flex:1;min-width:0}
+.xbtn{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--mute);padding:0;cursor:pointer}
+.xbtn:active{background:var(--soft)}
 .cam{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column}
 .cam video{flex:1;width:100%;object-fit:cover;min-height:0}
 .cam .bar{display:flex;align-items:center;justify-content:space-around;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);background:#000}
@@ -82,6 +116,13 @@ textarea.in{height:auto;min-height:70px;padding:10px 12px}
 .login{padding:calc(env(safe-area-inset-top) + 60px) 20px 20px}
 .logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--brand),#2db7d8);display:grid;place-items:center;color:#fff;margin:0 0 14px}
 .empty{text-align:center;color:var(--mute);padding:20px 10px;font-size:14px}
+/* a list row that opens something of its own (user, 23-12-2026) */
+.li.tap{cursor:pointer}.li.tap:active{background:var(--soft)}
+/* a row that carries a photo: the picture on the left, the words beside it (user, 29-12-2026) */
+.li.hasph{display:flex;gap:10px;align-items:flex-start}
+.li.hasph>.lic{flex:1;min-width:0}
+.lith{width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:var(--soft);flex:none;cursor:pointer;display:block}
+.chev{display:inline-flex;color:var(--mute);transform:rotate(180deg);flex:none}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:sp .8s linear infinite;margin:40px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .bar-off{background:var(--warn-bg);color:var(--warn);font-size:13px;padding:8px 16px;text-align:center}
@@ -112,9 +153,37 @@ button.srow{cursor:pointer}
 :root[data-theme="dark"] .tg button.on{background:#262d3f}
 .btn.out{background:var(--bad-bg);color:var(--bad);border-color:transparent;height:52px;margin-top:4px}
 /* dropdowns in the app's colours (Android draws a <select> list in the phone's own colours) */
-.in.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer}
+.in.sel{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;min-width:0;max-width:100%}
 .in.sel>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .in.sel svg{transform:rotate(90deg);color:var(--mute);flex:none}
+.tbox{display:flex;align-items:center;gap:8px}
+.tbox>.in{flex:1;min-width:0}
+.tbox>b{color:var(--mute);font-weight:700;flex:none}
+/* the time box: a clock face of our own (user, 26-12-2026). The phone's own picker is am/pm on most
+   phones and a page cannot change that; this one is 24-hour everywhere and the hand follows the finger.
+   Twelve numbers to a ring, as far apart as on a real clock, and a switch under the face for the other
+   twelve -- twenty-four of them on one face were too close together to read (user, 26-12-2026). */
+.tbb{justify-content:space-between}
+.tbb svg{transform:none;color:var(--mute)}
+.tbb .tbv{font-size:17px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.tbb .tbv.mute{font-size:16px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.dhead{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 4px}
+.dhead .dnum{min-width:78px;height:60px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--mute);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;padding:0 6px;cursor:pointer}
+.dhead .dnum.on{background:color-mix(in srgb,var(--brand) 12%,transparent);border-color:transparent;color:var(--brand)}
+.dhead .dsep{font-size:28px;font-weight:700;color:var(--mute)}
+.dwords{text-align:center;font-size:14px;color:var(--mute);min-height:20px;margin:0 0 10px}
+.dface{position:relative;width:280px;height:280px;margin:0 auto 12px;border-radius:50%;background:var(--soft);touch-action:none;-webkit-user-select:none;user-select:none}
+.dhand{position:absolute;left:50%;bottom:50%;width:2px;background:var(--brand);transform-origin:50% 100%;pointer-events:none;z-index:1}
+.dhand i{position:absolute;left:50%;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--brand)}
+.dhand i.sm{width:12px;height:12px;margin:-6px 0 0 -6px}
+.dpin{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--brand);z-index:2;pointer-events:none}
+.dtick{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;display:grid;place-items:center;padding:0;z-index:3;pointer-events:none}
+.dtick.on{color:#fff}
+.dhalf{max-width:260px;margin:0 auto 12px}
+.dhalf button{height:40px;font-size:14.5px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dfoot{display:flex;gap:8px}
+.dfoot .btn{flex:1;padding:0 8px}
+@media (max-width:344px){.dface{width:248px;height:248px}}
 .opt.rad{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-radius:10px}
 .opt.rad i{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
 .opt.rad.on{color:var(--brand);font-weight:600;background:color-mix(in srgb,var(--brand) 7%,transparent)}
@@ -160,6 +229,15 @@ html.drw-on,html.drw-on body{overflow:hidden}
 .dn svg{color:var(--mute);flex:none}.dn span{min-width:0}.dn .cnt{margin-left:auto}
 .dn.on{background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);font-weight:600}.dn.on svg{color:var(--brand)}
 .dsec{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mute);padding:18px 22px 6px}
+/* a sub-head (Intake Details, WTP) and the screens under it, as on the desk sidebar */
+.dn.dsub{font-weight:600}.dn.dsub .cv{margin-left:auto;font-style:normal;font-size:17px;line-height:1;color:var(--mute)}
+.dkids{margin:0 8px 2px 30px;padding-left:14px;border-left:1px solid var(--line)}
+.dkids.shut{display:none}
+.dkids .dn{width:100%;margin:1px 0;padding:10px 12px;font-size:15px;gap:0}
+.dkids .dn svg{display:none}
+.dkids .dn span{position:relative;padding-left:18px}
+.dkids .dn span::before{content:'';position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--mute)}
+.dkids .dn.on span::before{background:var(--brand)}
 .dft{margin-top:auto;padding:18px 22px 0;font-size:11.5px;color:var(--mute)}
 .kp,.kpc{cursor:pointer}.kp:active,.kpc:active{transform:scale(.985)}
 </style>
@@ -173,8 +251,12 @@ html.drw-on,html.drw-on body{overflow:hidden}
 'use strict';
 /* Water Supply O&M mobile app: daily site entries with photo + GPS, saved straight away or queued on the phone while
    there is no network. Who may enter what comes from the server (DocType permissions), never from this page. */
-const VERSION = '1.4.0';
-const M = 'water_supply_om.mobile_v1.';
+const VERSION = '1.8.17';
+// mobile_v5 = mobile_v1's own save methods and boot, with the WTP lab report, the Water Quality
+// headings and the back-date window from WOM Settings (below zero there = no limit).
+// lab_v5 = lab_v3 with the same back-date window.
+const M = 'water_supply_om.mobile_v12.';   // the save methods (mobile_v7: a typed water quality test clears the lab report copy of that day; mobile_v6: the pump house a man was given, and no other)
+const M4 = 'water_supply_om.mobile_v12.'; // boot
 const QKEY = 'wom.queue', BKEY = 'wom.boot';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -183,6 +265,17 @@ const pad = (n) => String(n).padStart(2, '0');
 const isoOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const today = () => isoOf(new Date());
 const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+// a time as the page keeps it: "7:05", "07:05" and "07:05:00" all come back as "07:05", anything else as ''
+const tbVal = (v) => { const m = /^(\d{1,2}):([0-5]\d)(?::[0-5]\d)?$/.exec(String(v == null ? '' : v).trim());
+  return m && +m[1] < 24 ? pad(+m[1]) + ':' + m[2] : ''; };
+// Android draws <input type="time"> in the phone's own format, am/pm and all, and a page cannot change
+// that, and its ring is a small target. One button of ours opens the clock face in timeDial instead.
+// The hidden input holds the "HH:MM" and fires change, so a screen reads and binds it as it always did.
+const tbShow = (t) => (t ? t.replace(':', ' : ') : 'Set the time');
+const timeBox = (id, v) => { const t = tbVal(v);
+  return `<span class="tbox"><button class="in sel tbb" type="button" data-tbopen>`
+    + `<span class="tbv${t ? '' : ' mute'}">${esc(tbShow(t))}</span>${ic('clock', 18)}</button>`
+    + `<input type="hidden" id="${esc(id)}" value="${esc(t)}"></span>`; };
 const dmy = (s) => (s ? String(s).slice(0, 10).split('-').reverse().join('-') : '');
 const has = (v) => v !== '' && v != null && isFinite(parseFloat(v));
 const N = (v) => (has(v) ? parseFloat(v) : null);
@@ -195,7 +288,8 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* nothing */ } }
 };
 const IC = {
-  back: '<path d="m15 18-6-6 6-6"/>', drop: '<path d="M12 3c3.6 4.3 6 7.2 6 10.4a6 6 0 0 1-12 0C6 10.2 8.4 7.3 12 3z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  back: '<path d="m15 18-6-6 6-6"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', drop: '<path d="M12 3c3.6 4.3 6 7.2 6 10.4a6 6 0 0 1-12 0C6 10.2 8.4 7.3 12 3z"/>',
   pump: '<circle cx="9" cy="13" r="5"/><path d="M14 13h6v-3h-6M9 8V4h4M9 13l2-2"/>', filter: '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
   flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>', gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-5"/>',
   press: '<circle cx="12" cy="13" r="7"/><path d="M12 13V9M9 3h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', zap: '<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
@@ -209,7 +303,10 @@ const IC = {
   rocket: '<path d="M5.5 15.5c-1.5 1.2-2 4.5-2 4.5s3.3-.5 4.5-2"/><path d="m9 15-3-3c1-4.5 5-8.5 13-9-.5 8-4.5 12-10 12z"/><circle cx="14.5" cy="9.5" r="1.6"/>',
   out: '<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="m16 16 4-4-4-4M20 12H10"/>', inbox: '<path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L21 13v6H3v-6z"/>',
   dots: '<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
-  home: '<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>'
+  home: '<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+  doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/>',
+  eyeoff: '<path d="m3 3 18 18"/><path d="M10.6 6.2A9.6 9.6 0 0 1 12 6c6.4 0 10 6 10 6a17.6 17.6 0 0 1-3.3 3.9"/><path d="M6.6 7.6A17.4 17.4 0 0 0 2 12s3.6 6 10 6a9.6 9.6 0 0 0 3.6-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'
 };
 const LOGO = { d: 'data:image/png;base64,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', w: 'data:image/png;base64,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' };
 const logoMark = () => `<div class="mk"><img class="th-l" src="${LOGO.d}" alt="DUX"><img class="th-d" src="${LOGO.w}" alt="DUX"></div>`;
@@ -292,7 +389,7 @@ const IDB = (() => {
 })();
 
 /* ---------------------------------------------------------------- state */
-const S = { user: '', boot: null, screen: 'home', f: {}, queue: store.get(QKEY, []), busy: false, online: navigator.onLine, cached: false };
+const S = { user: '', boot: null, screen: 'home', f: {}, queue: store.get(QKEY, []), busy: false, online: navigator.onLine, cached: false, day: '' };
 const B = () => S.boot || {};
 const mods = () => B().modules || {};
 const saveQueue = () => store.set(QKEY, S.queue);
@@ -350,9 +447,11 @@ const waiting = (kind) => S.queue.filter((x) => !kind || x.kind === kind);
 const errors = () => S.queue.filter((x) => x.err);
 
 /* ---------------------------------------------------------------- start */
-async function loadBoot(quiet) {
-  const b = await api(M + 'boot', {}, true);
-  S.boot = b; S.user = b.user; S.cached = false; store.set(BKEY, b);
+async function loadBoot(quiet, date) {
+  const d = date || S.day || '';
+  const b = await api(M4 + 'boot', d && d !== today() ? { date: d } : {}, true);
+  S.boot = b; S.user = b.user; S.cached = false;
+  if (!d || d === today()) store.set(BKEY, b); // a back-dated day is not the phone's offline copy
   return b;
 }
 async function start() {
@@ -443,9 +542,10 @@ function readNumber(raw, prev, inp, hintEl) {
 /* ---------------------------------------------------------------- pickers and sheets */
 function sheet(title, html, bind) {
   const L = document.createElement('div'); L.className = 'layer';
-  L.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><h3>${esc(title)}</h3>${html}</div>`;
+  L.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="shtop"><h3>${esc(title)}</h3><button class="xbtn" type="button" data-x aria-label="Close">${ic('x', 18)}</button></div>${html}</div>`;
   document.body.appendChild(L);
   const close = () => L.remove();
+  $('[data-x]', L).addEventListener('click', close);
   L.addEventListener('click', (e) => { if (e.target === L) close(); });
   if (bind) bind($('.sheet', L), close);
   return close;
@@ -475,7 +575,8 @@ function dressSelect(s) {
   s.addEventListener('change', paint);
   b.addEventListener('click', () => {
     const f = s.closest('.fld'), lab = f && $('label', f), first = s.options[0];
-    const title = (lab && lab.textContent) || (first && first.value === '' && first.textContent.replace(/…$/, '')) || 'Choose';
+    // data-pick names the list where the field's own label would not say which one it is (hour, minute)
+    const title = s.dataset.pick || (lab && lab.textContent) || (first && first.value === '' && first.textContent.replace(/…$/, '')) || 'Choose';
     // a blank choice ("Chemical…", an empty point) is offered as None only when something is picked now
     const opts = Array.from(s.options).filter((o) => !o.disabled && (o.value !== '' || s.value !== '')).map((o) => ({ v: o.value, t: o.value === '' ? 'None' : o.textContent }));
     const list = (q) => opts.filter((o) => !q || o.t.toLowerCase().includes(q)).map((o) => `<button class="opt rad${o.v === s.value ? ' on' : ''}" data-v="${esc(o.v)}" type="button"><span>${esc(o.t)}</span><i></i></button>`).join('') || '<div class="empty">Nothing matches</div>';
@@ -498,6 +599,105 @@ new MutationObserver((ms) => {
     if (n.matches('select.in')) dressSelect(n); else $$('select.in', n).forEach(dressSelect);
   }
 }).observe(document.body, { childList: true, subtree: true });
+/* The clock face (user, 26-12-2026). One ring of twelve at a time -- 00-11, or 12-23 from the switch
+   under the face -- so the numbers stand as far apart as on a real clock; minutes are the ring of fives,
+   and the finger may stop anywhere between them. Picking the hour moves it on to the minutes by itself.
+   Under the big 24-hour number the same hour is written in words, which is what catches a wrong ring at
+   a glance -- and it is the reason no part of this says am or pm: that is what sent 11:37 in as 23:00.
+   done(v) is called with "HH:MM", or with '' when the box is cleared; Close leaves the time as it was. */
+const DAY_WORDS = [[0, 3, 'raat'], [4, 11, 'subah'], [12, 15, 'dopahar'], [16, 18, 'shaam'], [19, 23, 'raat']];
+const hourWords = (h) => {
+  if (h == null) return '';
+  const b = DAY_WORDS.find((x) => h >= x[0] && h <= x[1]);
+  return (b ? b[2] + ' ' : '') + (h % 12 || 12) + ' baje';
+};
+function timeDial(title, cur, done) {
+  const t0 = tbVal(cur);
+  let mode = 'h', h = t0 ? +t0.slice(0, 2) : null, mi = t0 ? +t0.slice(3) : null;
+  let half = h != null && h >= 12 ? 1 : 0; // which twelve the face is showing: 0 is 00-11, 1 is 12-23
+  const body = '<div class="dhead"><button class="dnum" type="button" data-dm="h">--</button>'
+    + '<span class="dsep">:</span><button class="dnum" type="button" data-dm="m">--</button></div>'
+    + '<div class="dwords"></div>'
+    + '<div class="dface"><div class="dhand"><i></i></div><div class="dpin"></div></div>'
+    + '<div class="tg dhalf"><button type="button" data-half="0">00&ndash;11</button>'
+    + '<button type="button" data-half="1">12&ndash;23</button></div>'
+    + '<div class="dfoot"><button class="btn" type="button" data-dnow>Now</button>'
+    + '<button class="btn" type="button" data-dclear>Clear</button>'
+    + '<button class="btn pri" type="button" data-dok>OK</button></div>';
+  sheet(title, body, (el, close) => {
+    const face = $('.dface', el), hand = $('.dhand', el), knob = $('i', hand), pin = $('.dpin', el);
+    const hb = $('[data-dm="h"]', el), mb = $('[data-dm="m"]', el), words = $('.dwords', el);
+    const RAD = () => face.offsetWidth / 2, RING = () => RAD() - 26;
+    const place = (deg, lab, val) => {
+      const a = (deg * Math.PI) / 180, r = RAD(), rad = RING(), b = document.createElement('button');
+      b.type = 'button'; b.className = 'dtick'; b.textContent = lab; b.dataset.v = val;
+      b.style.left = (r + rad * Math.sin(a)) + 'px';
+      b.style.top = (r - rad * Math.cos(a)) + 'px';
+      face.appendChild(b);
+    };
+    const numbers = () => {
+      $$('.dtick', face).forEach((n) => n.remove());
+      if (mode === 'h') for (let i = 0; i < 12; i++) place(i * 30, pad(half * 12 + i), half * 12 + i);
+      else for (let i = 0; i < 60; i += 5) place(i * 6, pad(i), i);
+    };
+    const paint = () => {
+      hb.textContent = h == null ? '--' : pad(h); mb.textContent = mi == null ? '--' : pad(mi);
+      hb.classList.toggle('on', mode === 'h'); mb.classList.toggle('on', mode === 'm');
+      words.textContent = hourWords(h);
+      $$('[data-half]', el).forEach((b) => b.classList.toggle('on', +b.dataset.half === half));
+      const sel = mode === 'h' ? h : mi;
+      // the hand is drawn only where the face can honestly show it: the hour, on the ring it belongs to
+      const show = sel != null && (mode === 'm' || (sel >= 12) === (half === 1));
+      const deg = !show ? null : mode === 'h' ? (sel % 12) * 30 : sel * 6;
+      hand.style.display = deg == null ? 'none' : 'block';
+      pin.style.display = deg == null ? 'none' : 'block';
+      if (deg != null) { hand.style.height = RING() + 'px'; hand.style.transform = 'translateX(-50%) rotate(' + deg + 'deg)'; }
+      knob.classList.toggle('sm', mode === 'm' && sel != null && sel % 5 !== 0);
+      $$('.dtick', face).forEach((n) => n.classList.toggle('on', show && +n.dataset.v === sel));
+    };
+    const at = (ev) => {
+      const r = face.getBoundingClientRect(), p = ev.touches ? ev.touches[0] : ev;
+      const dx = p.clientX - (r.left + r.width / 2), dy = p.clientY - (r.top + r.height / 2);
+      let deg = (Math.atan2(dx, -dy) * 180) / Math.PI; if (deg < 0) deg += 360;
+      if (mode === 'h') { h = half * 12 + (Math.round(deg / 30) % 12); if (mi == null) mi = 0; }
+      else { mi = Math.round(deg / 6) % 60; if (h == null) h = half * 12; }
+      paint();
+    };
+    let dragging = false;
+    face.addEventListener('pointerdown', (e) => { dragging = true; try { face.setPointerCapture(e.pointerId); } catch (x) { /* older view */ } at(e); });
+    face.addEventListener('pointermove', (e) => { if (dragging) at(e); });
+    face.addEventListener('pointerup', () => { if (!dragging) return; dragging = false; if (mode === 'h') { mode = 'm'; numbers(); paint(); } });
+    face.addEventListener('pointercancel', () => { dragging = false; });
+    hb.onclick = () => { if (mode === 'h') return; mode = 'h'; if (h != null) half = h >= 12 ? 1 : 0; numbers(); paint(); };
+    mb.onclick = () => { if (mode === 'm') return; mode = 'm'; numbers(); paint(); };
+    // the switch carries the hour with it, so the big number never says one thing while the ring shows
+    // another: 11 on the 00-11 ring becomes 23 on the 12-23 ring. The minute is not touched.
+    $$('[data-half]', el).forEach((b) => { b.onclick = () => {
+      const want = +b.dataset.half; if (want === half) return;
+      half = want; if (h != null) h = (h + 12) % 24;
+      numbers(); paint();
+    }; });
+    $('[data-dnow]', el).onclick = () => { const n = nowHM(); h = +n.slice(0, 2); mi = +n.slice(3); half = h >= 12 ? 1 : 0; numbers(); paint(); };
+    $('[data-dclear]', el).onclick = () => { close(); done(''); };
+    $('[data-dok]', el).onclick = () => { close(); done(h == null || mi == null ? '' : pad(h) + ':' + pad(mi)); };
+    numbers(); paint();
+  });
+}
+// the time box's button opens the clock face; what comes back is written into the hidden input of that
+// box and told, so the screen's own handler runs just as it did with the time input it replaced.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest ? e.target.closest('[data-tbopen]') : null; if (!b) return;
+  const box = b.closest('.tbox'), hid = box && $('input[type="hidden"]', box); if (!hid) return;
+  const f = b.closest('.fld'), lab = f && $('label', f);
+  timeDial((lab && lab.textContent) || 'Time', hid.value, (v) => {
+    const lbl = $('.tbv', box);
+    if (lbl) { lbl.textContent = tbShow(v); lbl.classList.toggle('mute', !v); }
+    if (hid.value === v) return;
+    hid.value = v;
+    hid.dispatchEvent(new Event('input', { bubbles: true }));
+    hid.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+});
 
 /* ---------------------------------------------------------------- screens */
 const SCREENS = {};
@@ -509,55 +709,111 @@ const queuedNote = (kind) => { const n = waiting(kind).length; return n ? `<div 
 // photo buttons switched off for now on these screens (01-12-2026); take a name out of the list to bring its button back
 const PHOTO_OFF = ['intake', 'wtp', 'power'];
 const photoOn = (screen) => !PHOTO_OFF.includes(screen);
+// a saved file's address may carry spaces ("WhatsApp Image ... .jpeg"), which have to be written out
+const fileUrl = (u) => (/\s/.test(String(u || '')) ? encodeURI(u) : String(u || ''));
 const photoBox = (ph) =>`<div class="photo">${ph ? `<img src="${esc(ph.url)}" alt="Photo">` : ''}<button class="btn sm" data-a="photo" type="button">${ic('cam', 18)} ${ph ? 'Retake photo' : 'Take photo'}</button>${ph ? `<span class="small mute">${ph.lat ? 'GPS saved' : 'No GPS'}</span>` : ''}</div>`;
 
+/* The day an entry is saved for. Today unless a day is picked in the Entry date box every daily-entry
+   screen carries; how far back a site man may go is "Back-dated entry allowed (days)" in WOM Settings
+   (a Water Supply O&M manager has no limit), and no day that has not come yet (user, 03-12-2026). */
+const DAY_SCREENS = ['intake', 'pump', 'wtp', 'wq', 'flow', 'pressure', 'power', 'lab'];
+// a screen may carry a name after a colon - "pump:Intake pump house" is the pump screen of that station
+const sBase = (k) => String(k || '').split(':')[0];
+const sArg = (k) => String(k || '').split(':').slice(1).join(':');
+const eday = () => S.day || today();
+// the time the entry screens open with: WOM Settings holds it (11:00 as it stands), never the page.
+// Nothing set there, or something that is not a time, and the clock is used as before.
+const defHM = () => { const v = String((B() || {}).def_time || '').trim();
+  return /^([01]?\d|2[0-3]):[0-5]\d$/.test(v) ? (v.length === 4 ? '0' + v : v) : nowHM(); };
+// an entry for another day must not take the clock of the moment it is typed:
+// the day's own saved time if there is one, else the time the office set
+const entryHM = (saved) => (saved ? String(saved).slice(0, 5) : defHM());
+// no earliest day for a manager, nor when WOM Settings says there is no limit (a number below zero)
+const dayMin = () => { const n = B().back_days; return B().can_manage || n < 0 ? '' : addD(today(), -(n || 1)); };
+const dayCard = () => { const d = eday(), back = d !== today(), mn = dayMin();
+  return `<div class="card day${back ? ' back' : ''}"><div class="row"><div class="fld sp" style="margin:0"><label>Entry date</label>
+    <input class="in" id="eday" type="date" value="${d}" max="${today()}"${mn ? ` min="${mn}"` : ''}></div>
+    ${back ? '<button class="btn sm" data-a="dtoday" type="button">Today</button>' : ''}</div>
+    ${back ? `<div class="hint warn">Back date &mdash; this entry is saved for ${dmy(d)}, not for today.</div>` : ''}</div>`; };
+async function setDay(d) {
+  const t = today(), mn = dayMin();
+  if (!d || d > t || (mn && d < mn)) { toast(mn ? 'An entry can be made from ' + dmy(mn) + ' to today.' : 'An entry cannot be made for a day that has not come yet.', true); render(); return; }
+  if (d === eday()) return;
+  if (d !== t && (!navigator.onLine || S.cached)) { toast('A back date needs the network.', true); render(); return; }
+  const was = S.day; S.day = d === t ? '' : d;
+  S.f[S.screen] = null;
+  const g = S.rng[rangeKind()]; if (g) { g.from = d; g.to = d; g.rows = null; } // the Entries card opens on that day too
+  try { await loadBoot(true, d); } catch (e) { S.day = was; toast(e.message || 'That day could not be opened.', true); }
+  render();
+  if (S.screen === 'lab') loadLab();
+}
+
 function render() {
-  const sc = SCREENS[S.screen] || SCREENS.home;
+  const sc = SCREENS[sBase(S.screen)] || SCREENS.home;
   const y = window.scrollY;
   // a new container each time, so the listeners of the screen drawn before go with it
   const root = document.createElement('div');
-  root.innerHTML = sc.html();
+  root.innerHTML = sc.html(sArg(S.screen));
   // every entry screen (and the dashboard's drill-down) ends with its Entries card: a From / To date range, back dates too
   const rk = rangeKind(), w = rk && $('.wrap', root);
   if (w) w.insertAdjacentHTML('beforeend', rangeCard(rk));
+  // every daily-entry screen opens with the day it is being entered for
+  const dw = DAY_SCREENS.includes(sBase(S.screen)) ? $('.wrap', root) : null;
+  if (dw) dw.insertAdjacentHTML('afterbegin', dayCard());
   app.replaceChildren(root);
-  if (sc.bind) sc.bind(root);
+  if (sc.bind) sc.bind(root, sArg(S.screen));
   if (w) bindRange(root, rk);
+  if (dw) { const de = $('#eday', root); if (de) de.onchange = (e) => setDay(e.target.value);
+    root.addEventListener('click', (e) => { if (e.target.closest('[data-a="dtoday"]')) setDay(today()); }); }
   if (S.keepScroll) window.scrollTo(0, y);
   S.keepScroll = false;
 }
 function go(screen) {
-  const k = screen === 'hist' ? S.hk : screen;
+  const k = screen === 'hist' ? S.hk : sBase(screen);
   if (S.rng[k]) S.rng[k].rows = null; // fresh entries each time a screen is opened (its dates stay)
+  if (S.day && !DAY_SCREENS.includes(sBase(screen))) { S.day = ''; S.boot = store.get(BKEY, S.boot); } // back to today
+  // an entry screen opens with its Entries card on the day the entry is for
+  if (S.rng[k] && DAY_SCREENS.includes(sBase(screen))) { const d = S.day || today(); S.rng[k].from = d; S.rng[k].to = d; }
+  if (sBase(screen) !== 'complaint') S.cq = ''; // the Complaints search does not follow you out
   S.screen = screen; window.scrollTo(0, 0); render();
+  if (screen === 'lab') loadLab(); // the lab report is not in the boot data — it comes from the server
+  if (screen === 'home') refreshHome(); // Back always brings the day's figures again (user, 03-12-2026)
 }
 
 /* ---------------------------------------------------------------- entries for a date range (back dates too)
    The Entries card at the end of each entry screen, and the drill-down screen of a dashboard card: From / To dates
    (today by default) and that kind's entries from the server (mobile_v2.history), newest first. Read only. */
-const M2 = 'water_supply_om.mobile_v2.';
+const M2 = 'water_supply_om.mobile_v12.';
 const HK = { intake: 'Intake Water', pump: 'Pump Running', wtp: 'WTP clear water', wq: 'Water Quality', flow: 'Flow Meters', pressure: 'Pressure & Chlorine', complaint: 'Complaints', power: 'Power' };
 S.rng = {};
-const rangeKind = () => (S.screen === 'hist' ? S.hk : HK[S.screen] ? S.screen : null);
-const rngOf = (k) => (S.rng[k] = S.rng[k] || { from: today(), to: today(), rows: null });
+const rangeKind = () => (S.screen === 'hist' ? S.hk : HK[sBase(S.screen)] ? sBase(S.screen) : null);
+// Complaints open on the last thirty days, not on today alone: a complaint is looked for,
+// not entered, and the dashboard's complaint card has always opened on the same thirty.
+const rngOf = (k) => (S.rng[k] = S.rng[k] || { from: k === 'complaint' ? addD(today(), -29) : today(), to: today(), rows: null });
 const tot = (rows, f) => rows.reduce((a, x) => a + (+f(x) || 0), 0);
 const join = (a) => a.filter((x) => x !== '' && x != null).join(' · ');
 const qv = (v) => (v == null ? '—' : plain(v));
-const li = (t, right, sub) => `<div class="li"><div class="row"><b class="sp">${esc(t)}</b>${right ? `<span class="small mono">${esc(right)}</span>` : ''}</div>${sub ? `<div class="small mute">${esc(sub)}</div>` : ''}</div>`;
+// photo: the picture kept with that entry, shown on the row and opened big by a tap. A file the
+// user may not read answers with no picture, and the row then reads as it did before.
+const li = (t, right, sub, open, photo) => `<div class="li${open ? ' tap' : ''}${photo ? ' hasph' : ''}"${open ? ` data-open="${esc(open)}" role="button" tabindex="0"` : ''}>${photo ? `<img class="lith" src="${esc(fileUrl(photo))}" data-big="${esc(fileUrl(photo))}" alt="Photo of this reading" loading="lazy" onerror="this.closest('.li').classList.remove('hasph');this.remove()">` : ''}<div class="lic"><div class="row"><b class="sp">${esc(t)}</b>${right ? `<span class="small mono">${esc(right)}</span>` : ''}${open ? `<span class="chev">${ic('back', 15)}</span>` : ''}</div>${sub ? `<div class="small mute">${esc(sub)}</div>` : ''}</div></div>`;
 const RANGE = {
-  intake: { row: (x) => li(dmy(x.date) + (x.time ? ' · ' + x.time : ''), fmt(x.kl) + ' KL', join([x.meter, plain(x.prev) + ' → ' + plain(x.curr), x.by, x.remarks])), sum: (r) => 'Total ' + fmt(tot(r, (x) => x.kl)) + ' KL' },
+  intake: { row: (x) => li(dmy(x.date) + (x.time ? ' · ' + x.time : ''), fmt(x.kl) + ' KL', join([x.meter, plain(x.prev) + ' → ' + plain(x.curr), x.by, x.remarks]), null, x.photo), sum: (r) => 'Total ' + fmt(tot(r, (x) => x.kl)) + ' KL' },
   pump: { row: (x) => li((x.running || []).join(' + ') || 'All stopped', dmy(x.entry_date) + ' · ' + x.entry_time + ' – ' + (x.stop_time || 'running'),
-      join([x.station, fmt(x.running_kw, 1) + ' kW', x.hours != null ? fmt(x.hours, 2) + ' h' : '', x.kwh != null ? 'KWH ' + plain(x.kwh) : '', x.recorded_by, x.remarks])),
+      join([x.station, fmt(x.running_kw, 1) + ' kW', x.hours != null ? fmt(x.hours, 2) + ' h' : '', x.kwh != null ? 'KWH ' + plain(x.kwh) : '', x.recorded_by, x.remarks]), x.name),
     sum: (r) => 'Total ' + fmt(tot(r, (x) => x.hours), 2) + ' h run' },
   wtp: { row: (x) => li(dmy(x.date), fmt(x.kl) + ' KL', join([plain(x.start) + ' → ' + plain(x.end), (x.dosing || []).map((d) => d.chem + ' ' + plain(d.qty)).join(', '), x.remarks])), sum: (r) => 'Total ' + fmt(tot(r, (x) => x.kl)) + ' KL' },
   wq: { row: (x) => li(dmy(x.date) + (x.time ? ' · ' + x.time : ''), '', join(['Raw pH ' + qv(x.r.ph) + ', turbidity ' + qv(x.r.tu), 'Clear pH ' + qv(x.c.ph) + ', turbidity ' + qv(x.c.tu) + ', chlorine ' + qv(x.c.cl), x.by])) },
-  flow: { row: (x) => li(dmy(x.date), x.n + ' / ' + x.of + ' meters', join([fmt(x.kl) + ' KL', x.off ? x.off + ' not working' : ''])), sum: (r) => 'Total ' + fmt(tot(r, (x) => x.kl)) + ' KL' },
+  flow: { row: (x) => li(dmy(x.date), x.n + ' / ' + x.of + ' meters', join([fmt(x.kl) + ' KL', x.off ? x.off + ' not working' : '']), x.date), sum: (r) => 'Total ' + fmt(tot(r, (x) => x.kl)) + ' KL' },
   pressure: { row: (x) => li(x.village || '—', dmy(x.date) + (x.time ? ' · ' + x.time : ''), join([x.n + ' house' + (x.n === 1 ? '' : 's'), x.pmin != null ? 'lowest ' + plain(x.pmin) + ' m' : '', x.clmin != null ? 'chlorine from ' + plain(x.clmin) + ' ppm' : '', x.by])) },
-  complaint: { row: (x) => li(x.id + (x.cat ? ' · ' + x.cat : ''), x.status, join([x.village, x.name, 'received ' + dmy(x.recv), x.res ? 'resolved ' + dmy(x.res) : ''])) },
+  complaint: { row: (x) => li(x.id + (x.cat ? ' · ' + x.cat : ''), x.status, join([x.village, x.name, x.mobile, 'received ' + dmy(x.recv), x.res ? 'resolved ' + dmy(x.res) : '']), x.id) },
   power: { row: (x) => li(x.site, dmy(x.date), join([plain(x.start) + ' → ' + plain(x.end), fmt(x.kwh, 2) + ' kWh', x.fail ? plain(x.fail) + ' h failure' : '', x.func])), sum: (r) => 'Total ' + fmt(tot(r, (x) => x.kwh), 2) + ' kWh' }
 };
 // on the Pump Running screen the Entries are those of the station picked there
-const rowsOf = (k) => { const g = rngOf(k); return g.rows && k === 'pump' && S.screen === 'pump' && S.f.pump && S.f.pump.st ? g.rows.filter((x) => x.station === S.f.pump.st) : g.rows; };
+const rowsOf = (k) => { const g = rngOf(k); if (!g.rows) return g.rows;
+  let rows = g.rows;
+  if (k === 'pump' && sArg(S.screen)) rows = rows.filter((x) => x.station === sArg(S.screen));
+  if (k === 'complaint') rows = rows.filter(cHit); // the one search box of the Complaints screen
+  return rows; };
 function rangeBody(k) {
   const g = rngOf(k), R = RANGE[k], rows = rowsOf(k);
   if (g.busy) return '<div class="spin" style="margin:18px auto"></div>';
@@ -567,7 +823,7 @@ function rangeBody(k) {
   return (R.sum ? `<div class="hint">${esc(R.sum(rows))}${g.more ? ' (first 500 entries)' : ''}</div>` : '') + `<div class="list">${rows.map(R.row).join('')}</div>`;
 }
 const rangeCard = (k) => { const g = rngOf(k); return `<div class="card" data-rk="${k}"><h3 class="row"><span class="sp">Entries</span><span class="pill" data-rc>${g.rows ? rowsOf(k).length : ''}</span></h3>
-  <div class="two">${fld('From', `<input class="in" type="date" data-rf="from" value="${g.from}" max="${today()}">`)}${fld('To', `<input class="in" type="date" data-rf="to" value="${g.to}" max="${today()}">`)}</div>
+  <div class="two">${fld('From', `<input class="in" type="date" data-rf="from" value="${g.from}" max="${g.to}">`)}${fld('To', `<input class="in" type="date" data-rf="to" value="${g.to}" min="${g.from}" max="${today()}">`)}</div>
   <div class="rk-body">${rangeBody(k)}</div></div>`; };
 function paintRange(k) {
   const c = $(`[data-rk="${k}"]`); if (!c) return;
@@ -584,11 +840,128 @@ function bindRange(r, k) {
   const c = $(`[data-rk="${k}"]`, r); if (!c) return;
   c.addEventListener('change', (e) => {
     const f = e.target.dataset.rf; if (!f) return;
-    const g = rngOf(k); g.from = $('[data-rf="from"]', c).value || today(); g.to = $('[data-rf="to"]', c).value || today();
-    if (g.from > g.to) { const t = g.from; g.from = g.to; g.to = t; $('[data-rf="from"]', c).value = g.from; $('[data-rf="to"]', c).value = g.to; }
+    const g = rngOf(k), F = $('[data-rf="from"]', c), T = $('[data-rf="to"]', c);
+    g.from = F.value || today(); g.to = T.value || today();
+    // From is never after To: the box just set keeps its date and pulls the other one with it (user, 03-12-2026)
+    if (g.from > g.to) { if (f === 'from') g.to = g.from; else g.from = g.to; }
+    F.value = g.from; T.value = g.to; F.max = g.to; T.min = g.from;
     loadRange(k);
   });
+  // the photo on a row, opened big. The screen behind this card listens for [data-big] too, so the
+  // click stops here: otherwise the Intake screen would open a second sheet over this one.
+  c.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-big]'); if (!b) return;
+    e.stopPropagation();
+    sheet('Meter photo', `<img src="${esc(b.dataset.big)}" alt="Photo of this reading" style="width:100%;border-radius:12px;display:block">`);
+  });
+  if (k === 'flow' || k === 'pump' || k === 'complaint') c.addEventListener('click', (e) => {
+    const d = e.target.closest('[data-open]'); if (!d) return;
+    if (k === 'flow') flowDay(d.dataset.open);
+    else if (k === 'pump') pumpRun(d.dataset.open);
+    // a complaint of the Entries list opens the same sheet the open list opens (user, 29-12-2026)
+    else { const x = (rowsOf('complaint') || []).find((y) => y.id === d.dataset.open); if (x) complaintSheet(x); }
+  });
   const g = rngOf(k); if (!g.rows && !g.busy) loadRange(k);
+}
+/* Opening a pump run of the list. The entries already carry every reading of the run; only the labels
+   come from the boot, so they stay the doctype's own (user, 23-12-2026).
+   A Water Supply O&M manager also gets Edit here, the same door the desk page opens (user, 29-12-2026).
+   It corrects the time, the stop time, the readings and the remarks -- not the date, not the pump house
+   and not which pumps ran: those decide the whole chain and the kW ceiling, and pump_v13 refuses them. */
+const MPU = 'water_supply_om.pump_v13.';
+function pumpRun(name) {
+  const x = (rowsOf('pump') || []).find((r) => r.name === name); if (!x) return;
+  const P = B().pump || { nums: [], labels: {} };
+  const kv = (a, v) => `<div class="kv"><span>${esc(a)}</span><b>${esc(v)}</b></div>`;
+  sheet('Pump run \u00b7 ' + dmy(x.entry_date), '<div class="card" style="margin:0">'
+    + kv('Pump house', x.station || '\u2014')
+    + kv('Pumps running', (x.running || []).join(' + ') || 'All stopped')
+    + kv('Started', x.entry_time || '\u2014')
+    + kv('Stopped', x.stop_time || 'still running')
+    + (x.hours != null ? kv('Run time', fmt(x.hours, 2) + ' h') : '')
+    + (x.running_kw != null ? kv('Load', fmt(x.running_kw, 1) + ' kW') : '')
+    + (P.nums || []).filter((k) => x[k] != null).map((k) => kv(P.labels[k] || k, plain(x[k]))).join('')
+    + kv('Entered by', x.recorded_by || '\u2014')
+    + (x.remarks ? kv('Remarks', x.remarks) : '')
+    + '</div>'
+    + (B().can_manage ? '<button class="btn full" type="button" data-pedit style="margin:12px 0 0">Edit this entry</button>' : '')
+    + (x.stop_time ? '' : `<div class="card" style="margin:12px 0 0">${fld('Stop time', timeBox('pstopt', nowHM()))}<button class="btn pri full" type="button" data-pstop="${esc(x.name)}">Save stop time</button><div class="hint" style="margin:10px 0 0">This run has no stop time yet. Saving one closes it; the pumps are not changed.</div></div>`),
+    (el, close) => {
+      const ed = $('[data-pedit]', el);
+      if (ed) ed.addEventListener('click', () => pumpEdit(x, close));
+      const b = $('[data-pstop]', el); if (!b) return;
+      b.addEventListener('click', () => {
+        const t = ($('#pstopt', el) || {}).value || '';
+        if (!/^\d{2}:\d{2}$/.test(t)) { toast('Enter the time.', true); return; }
+        if (S.rng.pump) S.rng.pump.rows = null;
+        close();
+        enqueue('pump', 'pump_stop', (x.station || 'Pump') + ': stopped at ' + t, { name: x.name, stop_time: t }, []);
+      });
+    });
+}
+/* The manager's correction sheet. A correction is not queued like an entry: the server weighs it
+   against every other run of that pump house, so it goes now or not at all, and what it refuses is
+   said here in its own words. An empty reading box means the figure was never taken. */
+function pumpEdit(x, closeParent) {
+  const P = B().pump || { nums: [], labels: {} };
+  const close = sheet('Correct the entry \u00b7 ' + dmy(x.entry_date),
+    `<div class="card" style="margin:0"><div class="small mute" style="margin-bottom:10px">${esc([x.station, (x.running || []).join(' + ') || 'no pump', x.recorded_by].filter(Boolean).join(' \u00b7 '))}</div>`
+    + fld('Time of the change', timeBox('pet', x.entry_time || ''))
+    + fld('Stop time', timeBox('pes', x.stop_time || ''))
+    + '<div class="hint">Leave the stop time empty while the pumps are still running.</div>'
+    + `<div class="two">${(P.nums || []).map((k) => fld(P.labels[k] || k, numIn('pe_' + k, x[k] == null ? '' : plain(x[k]), 'not entered'))).join('')}</div>`
+    + fld('Remarks', `<input class="in" id="per" value="${esc(x.remarks || '')}">`)
+    + '<div id="pee"></div><button class="btn pri full" id="pesave" type="button">Save the change</button>'
+    + '<div class="hint" style="margin:10px 0 0">The date, the pump house and the pumps that ran stay as they are.</div></div>',
+    (el) => {
+      $('#pesave', el).onclick = async () => {
+        const b = $('#pesave', el), t = ($('#pet', el) || {}).value || '';
+        if (!/^\d{2}:\d{2}$/.test(t)) { toast('Enter the time.', true); return; }
+        const d = { entry_time: t, stop_time: ($('#pes', el) || {}).value || '', remarks: $('#per', el).value };
+        (P.nums || []).forEach((k) => { d[k] = ($('#pe_' + k, el) || {}).value || ''; });
+        b.disabled = true; $('#pee', el).innerHTML = '';
+        try {
+          await api(MPU + 'update_entry', { name: x.name, data: JSON.stringify(d) });
+          if (S.rng.pump) S.rng.pump.rows = null;
+          close(); if (closeParent) closeParent();
+          toast('Entry corrected');
+          render();
+        } catch (e) {
+          b.disabled = false;
+          $('#pee', el).innerHTML = `<div class="hint bad">${esc(e.status === 0 ? 'No network \u2014 a correction needs the network.' : e.message)}</div>`;
+        }
+      };
+    });
+}
+/* Opening a day of the Flow Meters list: the day's own boot already carries every meter with its zone
+   and that day's reading, so the sheet is filled from it and the server is left as it is (user, 23-12-2026). */
+async function flowDay(date) {
+  sheet('Flow meters \u00b7 ' + dmy(date), '<div data-fsheet><div class="spin" style="margin:18px auto"></div></div>');
+  const box = document.querySelector('[data-fsheet]');
+  let b;
+  try { b = await api(M4 + 'boot', { date: date }, true); }
+  catch (e) {
+    if (box && box.isConnected) box.innerHTML = `<div class="hint bad">${esc(e.status === 0 ? 'No network \u2014 this day\u2019s meters come with the network.' : e.message)}</div>`;
+    return;
+  }
+  if (!box || !box.isConnected) return;   // he closed it while it was loading
+  const F = b.flow || {}, t = F.today || {}, ms = (F.meters || []).filter((m) => t[m.key]);
+  if (!ms.length) { box.innerHTML = `<div class="empty">No meter was read on ${esc(dmy(date))}</div>`; return; }
+  const zn = {}; (F.zones || []).forEach((z) => { zn[z.id] = z; });
+  const groups = [];
+  ms.forEach((m) => {
+    const z = zn[m.zone];
+    let g = groups.find((x) => x.key === (m.zone || ''));
+    if (!g) groups.push(g = { key: m.zone || '', no: z ? z.no : 9999, name: z ? 'Zone ' + z.no + ' \u2014 ' + z.name : 'No zone', rows: [] });
+    g.rows.push(m);
+  });
+  groups.sort((x, y) => x.no - y.no);
+  const klOf = (m) => (t[m.key].e - t[m.key].s) * (m.mf || 1);
+  box.innerHTML = `<div class="hint">${esc(fmt(ms.reduce((a, m) => a + klOf(m), 0)) + ' KL \u00b7 ' + ms.length + ' meter' + (ms.length === 1 ? '' : 's') + ' read')}</div>`
+    + groups.map((g) => `<div class="small mute" style="margin:12px 0 6px">${esc(g.name)}</div><div class="list">`
+      + g.rows.map((m) => { const r = t[m.key];
+          return li(m.label, fmt(klOf(m)) + ' KL', join([plain(r.s) + ' \u2192 ' + plain(r.e), r.st !== 'Working' ? r.st : '', m.loc])); }).join('')
+      + '</div>').join('');
 }
 // a dashboard card's drill-down: that kind's entries for the dates the card is about
 function showRange(k, from, to) { S.hk = k; const g = rngOf(k); g.from = from; g.to = to; go('hist'); }
@@ -602,7 +975,7 @@ SCREENS.login = {
   html: () => `<div class="login"><div class="logo">${ic('drop', 34)}</div><h1 style="margin:0 0 4px;font-size:22px">Water Supply O&amp;M</h1>
     <div class="mute" style="margin-bottom:22px">${esc((B().project || {}).name || 'Site entries')}</div>
     ${fld('User ID or email', '<input class="in" id="lu" autocomplete="username" autocapitalize="off">')}
-    ${fld('Password', '<input class="in" id="lp" type="password" autocomplete="current-password">')}
+    ${fld('Password', `<div class="pw"><input class="in" id="lp" type="password" autocomplete="current-password"><button class="eyeb" id="lpe" type="button" tabindex="-1" aria-label="Show the password">${ic('eye')}</button></div>`)}
     <div id="le"></div><button class="btn pri full" id="lb" type="button">Sign in</button></div>`,
   bind(r) {
     const go2 = async () => {
@@ -616,6 +989,14 @@ SCREENS.login = {
       } catch (e) { $('#le').innerHTML = `<div class="hint bad">${esc(e.message === 'Failed to fetch' ? 'No network.' : e.message)}</div>`; $('#lb').disabled = false; }
     };
     $('#lb').onclick = go2; $('#lp').onkeydown = (e) => { if (e.key === 'Enter') go2(); };
+    const eye = $('#lpe'); // shows the password so a wrong letter can be seen on a phone keyboard (user, 03-12-2026)
+    eye.onclick = () => {
+      const b = $('#lp'), show = b.type === 'password';
+      b.type = show ? 'text' : 'password';
+      eye.innerHTML = ic(show ? 'eyeoff' : 'eye');
+      eye.setAttribute('aria-label', show ? 'Hide the password' : 'Show the password');
+      b.focus(); try { b.setSelectionRange(b.value.length, b.value.length); } catch (e) { /* some WebViews */ }
+    };
   }
 };
 SCREENS.offline = { html: () => `<div class="login"><div class="logo">${ic('cloud', 34)}</div><h2>No network</h2><p class="mute">Connect once to sign in; after that the app also works without network.</p><button class="btn pri full" type="button" onclick="location.reload()">Try again</button></div>` };
@@ -634,9 +1015,58 @@ function modStatus(k) {
   if (k === 'power') { const p = b.power || {}; return `${Object.keys(p.today || {}).length} of ${(p.meters || []).length} meters today` + qs; }
   return '';
 }
-const MODS = [['intake', 'Intake Water', 'drop'], ['pump', 'Pump Running', 'pump'], ['wtp', 'WTP clear water', 'filter'], ['wq', 'Water Quality', 'flask'],
-  ['flow', 'Flow Meters', 'gauge'], ['pressure', 'Pressure & Chlorine', 'press'], ['complaint', 'Complaints', 'chat'], ['power', 'Power', 'zap']];
-const myMods = () => { const b = B(), m = mods(); return MODS.filter(([k]) => m[k] && (k !== 'pump' || b.pump)); };
+const MODS = [['intake', 'Intake Water', 'drop'], ['pump', 'Pump Running', 'pump'], ['wtp', 'Clear Water & Dosing', 'filter'], ['wq', 'Water Quality', 'flask'],
+  ['flow', 'Flow Meters', 'gauge'], ['pressure', 'Pressure & Chlorine', 'press'], ['complaint', 'Complaints', 'chat'], ['power', 'Power', 'zap'],
+  ['lab', 'Lab Report', 'doc']];
+const MOD = (k) => MODS.find((m) => m[0] === k) || [k, k, 'drop'];
+// Power is not shown in the app (user, 04-12-2026); take it out of this list to bring it back
+const HIDDEN_MODS = ['power'];
+/* "Waiting entries" is not shown in the app for now (user, 04-12-2026): no card on the home screen, no
+   line in the menu, no row in Profile. The screen and the queue behind it are untouched - set this to
+   true and all three come back. An entry the server refuses still says so in a toast when it happens,
+   and each entry screen still carries the "waiting on this phone" note. */
+const SHOW_OUTBOX = false;
+/* The menu follows the desk's own sidebar (user, 04-12-2026): a heading, then a sub-head that opens and
+   closes, then the screens under it. MODS holds each screen's name and icon; MENU says where it sits.
+   A sub-head carries the pump station site that belongs to it, so each station from the masters falls
+   under its own sub-head by itself - nothing about a station is written here. */
+const MENU = [
+  ['Site daily entry', [
+    { head: 'Intake Details', icon: 'drop', site: 'Intake', keys: ['intake'] },
+    { head: 'WTP', icon: 'filter', site: 'WTP', keys: ['wq', 'wtp', 'lab'] },
+    { keys: ['flow', 'pressure'] },
+  ]],
+  ['Office entry', [{ keys: ['complaint', 'power'] }]],
+];
+const pumpStations = () => ((B().pump || {}).stations || []);
+/* This user's menu: [heading, [{head, icon, items: [[screen, name, icon]]}]] - only what he may use. */
+function menuTree() {
+  const m = mods(), ok = (k) => m[k] && !HIDDEN_MODS.includes(k), seen = {};
+  const sited = (p) => MENU.some(([, subs]) => subs.some((x) => x.site && x.site === p.site));
+  const groups = MENU.map(([g, subs]) => [g, subs.map((sub) => {
+    const items = sub.keys.filter(ok).map((k) => { seen[k] = 1; const d = MOD(k); return [k, d[1], d[2]]; });
+    if (ok('pump') && sub.site) pumpStations().filter((p) => p.site === sub.site)
+      .forEach((p) => { seen.pump = 1; items.push(['pump:' + p.name, MOD('pump')[1], MOD('pump')[2]]); });
+    return { head: sub.head, icon: sub.icon, items: items };
+  }).filter((sub) => sub.items.length)]).filter(([, subs]) => subs.length);
+  // whatever the lists above do not place: a pump station of a site no sub-head names, or a screen added later
+  const left = [];
+  if (ok('pump')) pumpStations().filter((p) => !sited(p)).forEach((p) => left.push(['pump:' + p.name, MOD('pump')[1] + ' \u00b7 ' + (p.site || p.name), MOD('pump')[2]]));
+  MODS.forEach(([k, t, i]) => { if (k !== 'pump' && ok(k) && !seen[k]) left.push([k, t, i]); });
+  if (left.length) { if (groups.length) groups[0][1].push({ items: left }); else groups.push(['Site daily entry', [{ items: left }]]); }
+  return groups;
+}
+const myMods = () => { const out = []; menuTree().forEach(([, subs]) => subs.forEach((sub) => sub.items.forEach((x) => out.push(x)))); return out; };
+// the sub-heads this man has closed; the one holding the screen he is on is always drawn open
+const MSHUT = {};
+function menuHTML(item) {
+  return menuTree().map(([g, subs]) => `<div class="dsec">${esc(g)}</div>` + subs.map((sub) => {
+    const rows = sub.items.map(([k, t, i]) => item(k, i, t, S.screen === k)).join('');
+    if (!sub.head) return rows;
+    const shut = !!MSHUT[sub.head] && !sub.items.some((x) => x[0] === S.screen);
+    return `<button class="dn dsub" data-sub="${esc(sub.head)}" type="button">${ic(sub.icon, 20)}<span>${esc(sub.head)}</span><i class="cv">${shut ? '›' : '⌄'}</i></button><div class="dkids${shut ? ' shut' : ''}">${rows}</div>`;
+  }).join('')).join('');
+}
 
 /* Home = the dashboard. The entry screens are in the menu on the left (and in Today's site entries). */
 SCREENS.home = {
@@ -644,7 +1074,7 @@ SCREENS.home = {
     const b = B(), qn = S.queue.length, en = errors().length;
     return head('Water Supply O&M', (b.full_name || '') + ' · ' + dmy(today()), 'menu',
       `<button class="av" data-go="profile" type="button" aria-label="Profile">${esc(INI(b.full_name || S.user))}</button>`) +
-      `<div class="wrap">${qn ?`<button class="card" data-go="outbox" type="button" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer"><span class="pill ${en ? 'bad' : 'warn'}">${S.busy ? 'Sending…' : qn + ' waiting'}</span><span class="small">${en ? en + ' could not be saved — open to see why' : 'Entries kept on this phone, sent when the network is back'}</span></button>` : ''}
+      `<div class="wrap">${SHOW_OUTBOX && qn ?`<button class="card" data-go="outbox" type="button" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer"><span class="pill ${en ? 'bad' : 'warn'}">${S.busy ? 'Sending…' : qn + ' waiting'}</span><span class="small">${en ? en + ' could not be saved — open to see why' : 'Entries kept on this phone, sent when the network is back'}</span></button>` : ''}
       ${dashHTML()}${todayHTML()}${openHTML()}
       ${!myMods().length && !b.desk ? '<div class="empty">No entry is given to your user.</div>' : ''}</div>`;
   },
@@ -664,15 +1094,19 @@ function openMenu() {
   const b = B(), n = S.queue.length, nm = b.full_name || S.user;
   const item = (m, icon, t, on, extra) => `<button class="dn${on ? ' on' : ''}" data-m="${m}" type="button">${ic(icon, 20)}<span>${esc(t)}</span>${extra || ''}</button>`;
   const D = document.createElement('div'); D.className = 'drw';
-  D.innerHTML = `<div class="scrim" data-m=""></div><nav class="pane" aria-label="Menu">
+  // the pane is drawn afresh whenever a sub-head is opened or closed
+  const pane = () => `<nav class="pane" aria-label="Menu">
     <div class="dh"><div class="avq">${esc(INI(nm))}</div><div class="dt"><b>${esc(nm)}</b><small>${esc(S.user)}</small></div></div>
-    ${item('home', 'home', 'Dashboard', S.screen === 'home')}${myMods().map(([k, t, i]) => item(k, i, t, S.screen === k)).join('')}
+    ${item('home', 'home', 'Dashboard', S.screen === 'home')}${menuHTML(item)}
     <div class="dsec">Account</div>
-    ${item('profile', 'user', 'Profile', S.screen === 'profile')}${n ? item('outbox', 'inbox', 'Waiting entries', S.screen === 'outbox', `<span class="pill warn cnt">${n}</span>`) : ''}${item('logout', 'out', 'Log out', false)}
+    ${item('profile', 'user', 'Profile', S.screen === 'profile')}${SHOW_OUTBOX && n ? item('outbox', 'inbox', 'Waiting entries', S.screen === 'outbox', `<span class="pill warn cnt">${n}</span>`) : ''}${item('logout', 'out', 'Log out', false)}
     <div class="dft">${esc((b.project || {}).name || 'Water Supply O&M')} · ${esc(VERSION)}</div></nav>`;
+  D.innerHTML = '<div class="scrim" data-m=""></div>' + pane();
   document.body.appendChild(D); document.documentElement.classList.add('drw-on');
   requestAnimationFrame(() => requestAnimationFrame(() => D.classList.add('on')));
   D.addEventListener('click', (e) => {
+    const sb = e.target.closest('[data-sub]');  // a sub-head opens and closes in place
+    if (sb) { MSHUT[sb.dataset.sub] = !MSHUT[sb.dataset.sub]; D.querySelector('.pane').outerHTML = pane(); return; }
     const m = e.target.closest('[data-m]'); if (!m) return;
     const to = m.dataset.m;
     closeMenu(() => { if (to === 'logout') logout(); else if (to) go(to); });
@@ -691,8 +1125,8 @@ function todayHTML() {
   if (m.wtp) { const t = (b.wtp || {}).today; it.push(['wtp', 'WTP · clear water reading', !!(t && t.end != null)]); it.push(['wtp', 'WTP · chemical dosing', !!(t && t.dosing && t.dosing.length)]); }
   if (m.flow) { const F = b.flow || {}, n = cnt(F.today), t = (F.meters || []).length; it.push(['flow', `Flow meter readings (${n}/${t})`, t > 0 && n >= t]); }
   if (m.pressure) { const n = ((b.pressure || {}).today || []).length; it.push(['pressure', `Pressure & chlorine (${n} village${n === 1 ? '' : 's'})`, n > 0]); }
-  if (m.power) { const P = b.power || {}, n = cnt(P.today), t = (P.meters || []).length; it.push(['power', `Power meter readings (${n}/${t})`, t > 0 && n >= t]); }
-  if (m.pump && b.pump) it.push(['pump', 'Pumps · ' + modStatus('pump'), true, 'i']);
+  if (m.power && !HIDDEN_MODS.includes('power')) { const P = b.power || {}, n = cnt(P.today), t = (P.meters || []).length; it.push(['power', `Power meter readings (${n}/${t})`, t > 0 && n >= t]); }
+  if (m.pump && b.pump) pumpStations().forEach((p) => it.push(['pump:' + p.name, (p.site || p.name) + ' pumps · ' + (p.running ? p.running.running.join(' + ') + ' since ' + p.running.entry_time : 'all stopped'), true, 'i']));
   if (!it.length) return '';
   return `<div class="card"><h3 class="row"><span class="sp">Today’s site entries</span><span class="small mute">${dmy(today())}</span></h3>${it.map(([k, t, ok, i]) =>
     `<button class="chk" data-go="${k}" type="button"><span class="dot ${i ? 'info' : ok ? 'ok' : 'pend'}">${i ? '•' : ok ? '✓' : '!'}</span><span class="sp">${esc(t)}</span><span class="go">${i ? 'Open' : ok ? 'View' : 'Enter'} ›</span></button>`).join('')}</div>`;
@@ -709,6 +1143,17 @@ function openHTML() {
    The desk Dashboard's figures, worked out the same way as the desk page does (pDash and its helpers in
    page/water_supply_om/water_supply_om.js) from the same data (the desk's bootstrap), so both show the same numbers.
    A change to a formula there must be made here too. Shown to users with access to the desk page (boot.desk). */
+/* Back to the Dashboard asks the server again — the day's entries (boot) and, for a user who has the desk
+   figures, the dashboard — so nothing older than this moment is shown (user, 03-12-2026). */
+let homeBusy = false;
+async function refreshHome() {
+  if (homeBusy || !S.user || !navigator.onLine) return;
+  homeBusy = true;
+  try { await loadBoot(true); if (S.screen === 'home') { S.keepScroll = true; render(); } }
+  catch (e) { /* no network or signed out: what is on the phone stays */ }
+  homeBusy = false;
+  if (B().desk && !S.dashBusy && S.screen === 'home') loadDash();
+}
 const DESK_API = 'water_supply_om.service_v10.', DKEY = 'wom.dash';
 S.dash = store.get(DKEY, null);
 async function loadDash() {
@@ -776,6 +1221,10 @@ function dashCalc(BT) {
 const fx = (v, d) => (isFinite(v) ? Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—'); // the desk's fmt()
 function dashHTML() {
   if (!B().desk) return '';
+  /* Only the figures this user may enter himself: a card is shown when he may create every kind it is worked out
+     from. A manager (System Manager / Water Supply OM Manager) sees them all (user, 03-12-2026). */
+  const MD = mods(), full = B().can_manage, see = (...ks) => !!full || ks.every((k) => MD[k]);
+  if (!['intake', 'wtp', 'flow', 'power', 'complaint'].some((k) => see(k))) return '';
   const D = S.dash;
   const top = `<div class="sec"><h2>Dashboard</h2><span class="small mute">${D ? 'as of ' + esc(new Date(D.at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })) : ''}</span>
     <button class="ib round sm" data-a="refresh" type="button" aria-label="Refresh"${S.dashBusy ? ' disabled' : ''}>${ic('refresh', 17)}</button></div>`;
@@ -790,17 +1239,17 @@ function dashHTML() {
   svg += '</svg>';
   const node = (l, v, s) => `<div class="cnode"><div class="nl">${esc(l)}</div><div class="nv">${v}</div><div class="ns">${esc(s)}</div></div>`;
   return top + (D.today !== today() ? '<div class="hint warn">Figures from an earlier day — tap refresh.</div>' : '') + `<div class="kgrid">
-    ${k('Intake water (' + D.nraw + ' meter' + (D.nraw === 1 ? '' : 's') + ')', fx(D.raw, 0), 'KL', dmy(D.rd), 'intake')}
-    ${k('Clear water (WTP)', fx(D.wtp, 0), 'KL', D.raw ? 'Treatment loss ' + (D.loss > D.treatAllow ? R + fx(D.loss, 1) + '%' + E : fx(D.loss, 1) + '%') + ' · allowed ' + esc(D.treatAllow) + '%' : '', 'wtp')}
-    ${k('Supply per head (MTD)', fx(D.lpcd, 0), 'LPCD', 'Benchmark ' + esc(D.ufwBase) + ' LPCD · minimum ' + esc(D.lpcdMin), 'lpcd')}
-    ${k('Power vs guaranteed', fx(D.kwh, 0), 'kWh', 'Guaranteed ' + fx(D.guar, 0) + ' kWh → ' + (D.kwh > D.guar ? R + 'excess ' + fx(D.kwh - D.guar, 0) + E : G + 'within limit' + E), 'power')}
-    ${k('Villages supplied', D.served + '<small>/ ' + D.nv + '</small>', '', dmy(D.rd), 'vill')}
-    ${k('Water to villages', fx(D.vtot, 0), 'KL', dmy(D.rd), 'vill')}
-    ${k('Open complaints', String(D.open), '', D.late ? R + D.late + ' beyond ' + D.sla * 24 + ' hours' + E : 'none overdue', 'cmp')}
-    ${k('Alerts · last 7 days', String(D.clLow + D.lossDays + D.reo), '', D.clLow + ' chlorine &lt; ' + esc(D.clMin) + ' ppm · ' + D.lossDays + ' loss &gt; ' + esc(D.treatAllow) + '% · ' + D.reo + ' stock to re-order', 'alert')}</div>
-    <div class="card kpc" data-kp="flow" role="button" tabindex="0"><h3>Water chain — ${dmy(D.rd)}</h3><div class="chain">${node('Intake water', fx(D.raw, 0), 'KL')}<span class="carr">›</span>${node('WTP', fx(D.wtp, 0), 'KL')}<span class="carr">›</span>${node(D.zones + ' zones', D.zin == null ? '—' : fx(D.zin, 0), 'KL')}<span class="carr">›</span>${node(D.nv + ' villages', fx(D.vtot, 0), D.served + ' got water')}</div>
-      ${D.zin && D.wtp ? `<div class="hint" style="margin:10px 0 0">Clear water sent to the zones: <b>${fx(D.zin, 0)} of ${fx(D.wtp, 0)} KL</b> — transmission loss ${fx(D.wtp - D.zin, 0)} KL (${fx((D.wtp - D.zin) / D.wtp * 100, 1)}%).</div>` : ''}</div>
-    <div class="card"><h3>Intake vs clear water — last 14 days</h3>${svg}<div class="lg"><span><i class="b1"></i>Intake water</span><span><i class="b2"></i>Clear water (WTP)</span></div></div>`;
+    ${see('intake') ? k('Intake water', fx(D.raw, 0), 'KL', dmy(D.rd), 'intake') : ''}
+    ${see('wtp') ? k('Clear water (WTP)', fx(D.wtp, 0), 'KL', D.raw ? 'Treatment loss ' + (D.loss > D.treatAllow ? R + fx(D.loss, 1) + '%' + E : fx(D.loss, 1) + '%') + ' · allowed ' + esc(D.treatAllow) + '%' : '', 'wtp') : ''}
+    ${see('flow') ? k('Supply per head (MTD)', fx(D.lpcd, 0), 'LPCD', 'Benchmark ' + esc(D.ufwBase) + ' LPCD · minimum ' + esc(D.lpcdMin), 'lpcd') : ''}
+    ${see('power') ? k('Power vs guaranteed', fx(D.kwh, 0), 'kWh', 'Guaranteed ' + fx(D.guar, 0) + ' kWh → ' + (D.kwh > D.guar ? R + 'excess ' + fx(D.kwh - D.guar, 0) + E : G + 'within limit' + E), 'power') : ''}
+    ${see('flow') ? k('Villages supplied', D.served + '<small>/ ' + D.nv + '</small>', '', dmy(D.rd), 'vill') : ''}
+    ${see('flow') ? k('Water to villages', fx(D.vtot, 0), 'KL', dmy(D.rd), 'vill') : ''}
+    ${see('complaint') ? k('Open complaints', String(D.open), '', D.late ? R + D.late + ' beyond ' + D.sla * 24 + ' hours' + E : 'none overdue', 'cmp') : ''}
+    ${see('wtp', 'wq') ? k('Alerts · last 7 days', String(D.clLow + D.lossDays + D.reo), '', D.clLow + ' chlorine &lt; ' + esc(D.clMin) + ' ppm · ' + D.lossDays + ' loss &gt; ' + esc(D.treatAllow) + '% · ' + D.reo + ' stock to re-order', 'alert') : ''}</div>
+    ${see('intake', 'wtp', 'flow') ? `<div class="card kpc" data-kp="flow" role="button" tabindex="0"><h3>Water chain — ${dmy(D.rd)}</h3><div class="chain">${node('Intake water', fx(D.raw, 0), 'KL')}<span class="carr">›</span>${node('WTP', fx(D.wtp, 0), 'KL')}<span class="carr">›</span>${node(D.zones + ' zones', D.zin == null ? '—' : fx(D.zin, 0), 'KL')}<span class="carr">›</span>${node(D.nv + ' villages', fx(D.vtot, 0), D.served + ' got water')}</div>
+      ${D.zin && D.wtp ? `<div class="hint" style="margin:10px 0 0">Clear water sent to the zones: <b>${fx(D.zin, 0)} of ${fx(D.wtp, 0)} KL</b> — transmission loss ${fx(D.wtp - D.zin, 0)} KL (${fx((D.wtp - D.zin) / D.wtp * 100, 1)}%).</div>` : ''}</div>` : ''}
+    ${see('intake', 'wtp') ? `<div class="card"><h3>Intake vs clear water — last 14 days</h3>${svg}<div class="lg"><span><i class="b1"></i>Intake water</span><span><i class="b2"></i>Clear water (WTP)</span></div></div>` : ''}`;
 }
 // a dashboard card opens its data: the entries behind it (for the days it is about), or a list worked out with it
 const addD = (s, k) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + k); return isoOf(d); };
@@ -816,10 +1265,11 @@ function dashOpen(kp) {
   const old = '<div class="hint warn">Tap refresh on the dashboard to see this list.</div>';
   if (kp === 'vill') {
     const v = D.vlist; if (!v) { sheet('Villages · ' + dmy(D.rd), old); return; }
-    const got = v.filter((x) => x[1] != null && x[1] > 0).sort((a, b) => b[1] - a[1]), zero = v.filter((x) => x[1] != null && !(x[1] > 0)), none = v.filter((x) => x[1] == null);
+    const got = v.filter((x) => x[1] != null && x[1] > 0).sort((a, b) => b[1] - a[1]), bad = v.filter((x) => x[1] != null && x[1] < 0).sort((a, b) => a[1] - b[1]), zero = v.filter((x) => x[1] != null && !(x[1] > 0) && !(x[1] < 0)), none = v.filter((x) => x[1] == null);
     const rows = (a, f) => a.map((x) => `<div class="kv"><span>${esc(x[0])}</span><b>${f(x)}</b></div>`).join('');
     sheet('Villages · ' + dmy(D.rd), `<div class="hint">${got.length} of ${v.length} villages got water · ${fx(D.vtot, 0)} KL in all</div>
       ${got.length ? `<h3 style="margin:6px 0">Got water</h3>${rows(got, (x) => fx(x[1], 0) + ' KL')}` : ''}
+      ${bad.length ? `<h3 style="margin:14px 0 6px">Check meters</h3><div class="hint warn">Yahan neeche wale meter upar wale se zyada padh rahe hain, isliye minus aa raha hai — chain ya us din ki reading dekhiye.</div>${rows(bad, (x) => fx(x[1], 0) + ' KL')}` : ''}
       ${zero.length ? `<h3 style="margin:14px 0 6px">0 KL</h3>${rows(zero, () => '0 KL')}` : ''}
       ${none.length ? `<h3 style="margin:14px 0 6px">No meter reading</h3>${rows(none, () => '—')}` : ''}`);
     return;
@@ -885,7 +1335,7 @@ SCREENS.profile = {
           <div class="tg">${t('light', 'Light', 'sun')}${t('dark', 'Dark', 'moon')}${t('system', 'Auto', '')}</div></div>
       </div>
       <div class="card set">
-        <button class="srow" data-go="outbox" type="button"><span class="si am">${ic('inbox', 18)}</span><b>Waiting entries</b><span class="sv">${n ? `<span class="pill warn">${n}</span>` : 'None'}${ic('chev', 16)}</span></button>
+        ${SHOW_OUTBOX ? `<button class="srow" data-go="outbox" type="button"><span class="si am">${ic('inbox', 18)}</span><b>Waiting entries</b><span class="sv">${n ? `<span class="pill warn">${n}</span>` : 'None'}${ic('chev', 16)}</span></button>` : ''}
         <div class="srow"><span class="si">${ic('server', 18)}</span><b>Server</b><span class="sv mono">${esc(location.host)}</span></div>
         <div class="srow"><span class="si cy">${ic('shield', 18)}</span><b>Camera &amp; location</b><span class="sv"><span class="pill" id="permPill">Checking</span></span></div>
         <div class="srow"><span class="si am">${ic('rocket', 18)}</span><b>Version</b><span class="sv mono">${esc(VERSION)}</span></div>
@@ -937,13 +1387,16 @@ SCREENS.intake = {
   html() {
     const I = B().intake || { meters: [] }, f = S.f.intake = S.f.intake || { meter: (I.meters[0] || {}).id, curr: '', remarks: '' };
     const m = I.meters.find((x) => x.id === f.meter) || I.meters[0] || {}, last = m.last, t = (I.today || []).find((x) => x.meter === m.id);
-    return head('Intake Water', dmy(today())) + `<div class="wrap">${queuedNote('intake')}<div class="card">
+    if (f.tFor !== m.id) { f.time = entryHM(t && t.time); f.tFor = m.id; } // another meter picked: that meter's own saved time
+    return head('Intake Water', dmy(eday())) + `<div class="wrap">${queuedNote('intake')}<div class="card">
       ${I.meters.length > 1 ? fld('Meter', `<select class="in" id="im">${I.meters.map((x) => `<option value="${esc(x.id)}"${x.id === m.id ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : `<div class="kv"><span>Meter</span><b>${esc(m.name || '—')}</b></div>`}
-      <div class="kv"><span>Last reading</span><b>${last ? fmt(last.v) + ' · ' + dmy(last.date) : 'none yet'}</b></div>
-      ${t ? `<div class="kv"><span>Already entered today</span><b>${fmt(t.curr)} (${fmt(t.kl)} KL)</b></div>` : ''}</div>
+      <div class="kv"><span>Last reading</span><b class="kv2">${last ? `<i>${dmy(last.date)}</i>${fmt(last.v)}` : 'none yet'}</b></div>
+      ${t ? `<div class="kv"><span>Already entered${eday() === today() ? ' today' : ' on ' + dmy(eday())}</span><b>${fmt(t.curr)} (${fmt(t.kl)} KL)</b></div>` : ''}
+      ${t && t.photo ? `<div class="photo" style="margin:10px 0 0"><img src="${esc(fileUrl(t.photo))}" alt="Meter photo" data-big="${esc(fileUrl(t.photo))}" style="cursor:pointer"><span class="small mute">Photo of this reading &middot; tap to see it bigger</span></div>` : ''}</div>
       <div class="card">${photoOn('intake') ? photoBox(f.photo) + '<div id="ocr"></div>' : ''}
       ${last ? '' : fld('Start reading (the meter has no reading yet)', numIn('is', f.prev || '', 'First reading'))}
-      ${fld('Meter reading now', numIn('ic', f.curr, 'Type the number on the meter', true))}<div id="kl"></div>
+      ${fld('Reading time', timeBox('it', f.time))}
+      ${fld('Meter reading now', numIn('ic', f.curr, '', true))}<div id="kl"></div>
       ${fld('Remarks', `<textarea class="in" id="ir" rows="2">${esc(f.remarks)}</textarea>`)}
       <button class="btn pri full" data-a="save" type="button">${t ? 'Update reading' : 'Save reading'}</button></div></div>`;
   },
@@ -954,16 +1407,19 @@ SCREENS.intake = {
     if ($('#im')) $('#im').onchange = (e) => { f.meter = e.target.value; render(); };
     if ($('#is')) $('#is').oninput = (e) => { f.prev = e.target.value; kl(); };
     $('#ic').oninput = (e) => { f.curr = e.target.value; kl(); }; $('#ir').oninput = (e) => { f.remarks = e.target.value; }; kl();
+    if ($('#it')) $('#it').onchange = (e) => { f.time = e.target.value; };
     r.addEventListener('click', async (e) => {
+      const big = e.target.closest('[data-big]');
+      if (big) { sheet('Meter photo', `<img src="${esc(big.dataset.big)}" alt="Meter photo" style="width:100%;border-radius:12px;display:block">`); return; }
       const a = e.target.closest('[data-a]'); if (!a) return;
       if (a.dataset.a === 'photo') { const p = await takePhoto('Intake · ' + (m().name || '')); if (!p) return; f.photo = await keepPhoto(p); S.keepScroll = true; render(); readNumber(p.raw, (m().last || {}).v, $('#ic'), $('#ocr')); }
       if (a.dataset.a === 'save') {
         const c = N(f.curr); if (c == null) { toast('Type the meter reading.', true); return; }
         if (!m().last && !has(f.prev)) { toast('Type the start reading (the meter has no reading yet).', true); return; }
         if (base() != null && c < base() && !confirm('The reading is lower than the last reading. Save anyway?')) return;
-        const ph = f.photo;
+        const ph = f.photo, ed = eday(); // the day before leaving the screen: go('home') puts it back to today
         S.f.intake = null; go('home');
-        enqueue('intake', 'save_intake', 'Intake reading ' + plain(c), { date: today(), time: nowHM(), meter: m().id, curr: c, prev: m().last ? null : N(f.prev), remarks: f.remarks, lat: ph ? ph.lat : 0, lng: ph ? ph.lng : 0, photo: '' }, ph ? [{ path: 'photo', key: ph.key }] : []);
+        enqueue('intake', 'save_intake', 'Intake reading ' + plain(c), { date: ed, time: f.time || defHM(), meter: m().id, curr: c, prev: m().last ? null : N(f.prev), remarks: f.remarks, lat: ph ? ph.lat : 0, lng: ph ? ph.lng : 0, photo: '' }, ph ? [{ path: 'photo', key: ph.key }] : []);
       }
     });
   }
@@ -971,46 +1427,59 @@ SCREENS.intake = {
 
 /* pumps */
 SCREENS.pump = {
-  html() {
+  html(stn) {
     const P = B().pump || { stations: [], nums: [], labels: {} };
-    const f = S.f.pump = S.f.pump || { st: (P.stations[0] || {}).name, sel: null, time: nowHM(), nums: {}, remarks: '' };
-    const st = P.stations.find((x) => x.name === f.st) || P.stations[0];
+    const st = P.stations.find((x) => x.name === stn) || P.stations[0];
     if (!st) return head('Pump Running') + '<div class="wrap"><div class="empty">No pump station is given to your user.</div></div>';
+    const f = S.f['pump:' + st.name] = S.f['pump:' + st.name] || { sel: null, time: nowHM(), nums: {}, remarks: '' };
     if (f.sel == null) f.sel = st.running ? st.running.running.slice() : [];
     const kwOf = (l) => (st.pumps.find((p) => p.label === l) || {}).kw || 0, kw = f.sel.reduce((a, l) => a + kwOf(l), 0);
     const tiles = st.pumps.map((p) => { const on = f.sel.includes(p.label), dis = !on && kw + p.kw > st.max_kw; return `<button class="tile${on ? ' on' : ''}${dis ? ' dis' : ''}" data-p="${esc(p.label)}" type="button"${dis ? ' title="Would cross ' + st.max_kw + ' kW"' : ''}>${esc(p.label)}<small>${fmt(p.kw, 1)} kW</small></button>`; }).join('');
     const changed = JSON.stringify(f.sel.slice().sort()) !== JSON.stringify((st.running ? st.running.running : []).slice().sort());
-    return head('Pump Running', st.name) + `<div class="wrap">${queuedNote('pump')}
-      ${P.stations.length > 1 ? `<div class="seg">${P.stations.map((s) => `<button class="${s.name === st.name ? 'on' : ''}" data-st="${esc(s.name)}" type="button">${esc(s.site || s.name)}</button>`).join('')}</div>` : ''}
-      <div class="card"><div class="row" style="margin-bottom:10px"><span class="sp small">${st.running ? `Running now: <b>${esc(st.running.running.join(' + '))}</b> since ${esc(st.running.entry_time)}${st.running.entry_date !== today() ? ' (' + dmy(st.running.entry_date) + ')' : ''}` : 'All pumps stopped'}</span>
+    // pumps left as they are and something is running: the numbers alone can be saved, as on the desk page (user, 25-12-2026)
+    const reading = !changed && !!st.running && f.sel.length > 0;
+    return head('Pump Running \u00b7 ' + (st.site || st.name), st.name) + `<div class="wrap">${queuedNote('pump')}
+      <div class="card"><div class="row" style="margin-bottom:10px"><span class="sp small">${st.running ? `Running now: <b>${esc(st.running.running.join(' + '))}</b> since ${esc(st.running.entry_time)}${st.running.entry_date !== eday() ? ' (' + dmy(st.running.entry_date) + ')' : ''}` : 'All pumps stopped'}</span>
       <span class="pill ${kw > st.max_kw ? 'bad' : 'brand'}">${fmt(kw, 1)} / ${fmt(st.max_kw, 1)} kW</span></div>
       <div class="tiles" style="grid-template-columns:repeat(${Math.min(4, st.pumps.length) || 1},1fr)">${tiles}</div>
-      ${fld('Time of the change', `<input class="in" id="pt" type="time" value="${esc(f.time)}">`)}
+      ${fld('Time of the change', timeBox('pt', f.time))}
       ${f.sel.length ? `<div class="two">${P.nums.map((k) => fld(P.labels[k] || k, numIn('pn_' + k, f.nums[k] || '', k === 'pf' ? '0 – 1' : ''))).join('')}</div>` : ''}
       ${fld('Remarks', `<input class="in" id="prm" value="${esc(f.remarks)}">`)}
-      <button class="btn pri full" data-a="save" type="button"${changed ? '' : ' disabled'}>${f.sel.length ? (st.running ? 'Save change' : 'Start pumps') : 'Stop all pumps'}</button></div>
+      <button class="btn pri full" data-a="save" type="button"${changed || reading ? '' : ' disabled'}>${changed ? (f.sel.length ? (st.running ? 'Save change' : 'Start pumps') : 'Stop all pumps') : 'Save reading'}</button>${reading ? `<div class="hint" style="margin:10px 0 0">The same pumps keep running \u2014 a reading closes the entry that is going and starts a new one at this time, with the same pumps.</div>` : ''}</div>
       </div>`; // today's and earlier entries: the Entries card render() adds (From / To dates)
   },
-  bind(r) {
-    const P = B().pump || { stations: [], nums: [] }, f = S.f.pump, st = () => P.stations.find((x) => x.name === f.st) || P.stations[0];
+  bind(r, stn) {
+    const P = B().pump || { stations: [], nums: [] }, st = () => P.stations.find((x) => x.name === stn) || P.stations[0];
     if (!st()) return;
+    const f = S.f['pump:' + st().name];
     if ($('#pt')) $('#pt').onchange = (e) => { f.time = e.target.value; };
     if ($('#prm')) $('#prm').oninput = (e) => { f.remarks = e.target.value; };
     P.nums.forEach((k) => { const el = $('#pn_' + k); if (el) el.oninput = (e) => { f.nums[k] = e.target.value; }; });
     r.addEventListener('click', (e) => {
-      const s = e.target.closest('[data-st]'); if (s) { S.f.pump = { st: s.dataset.st, sel: null, time: nowHM(), nums: {}, remarks: '' }; render(); return; }
       const p = e.target.closest('[data-p]');
       if (p && !p.classList.contains('dis')) { const l = p.dataset.p; f.sel = f.sel.includes(l) ? f.sel.filter((x) => x !== l) : f.sel.concat(l); S.keepScroll = true; render(); return; }
       const a = e.target.closest('[data-a="save"]'); if (!a) return;
       if (!/^\d{2}:\d{2}$/.test(f.time || '')) { toast('Enter the time.', true); return; }
       const pf = N(f.nums.pf); if (pf != null && !(pf > 0 && pf <= 1)) { toast('PF must be more than 0 and at most 1.', true); return; }
-      const S0 = st(), run = S0.pumps.map((x) => x.label).filter((l) => f.sel.includes(l)), data = { date: today(), time: f.time, station: S0.name, running: run, remarks: f.remarks };
+      const S0 = st(), run = S0.pumps.map((x) => x.label).filter((l) => f.sel.includes(l)), data = { date: eday(), time: f.time, station: S0.name, running: run, remarks: f.remarks };
       if (run.length) P.nums.forEach((k) => { if (has(f.nums[k])) data[k] = N(f.nums[k]); });
+      const same = JSON.stringify(run.slice().sort()) === JSON.stringify(((S0.running || {}).running || []).slice().sort()) && !!S0.running && run.length > 0;
+      if (same) {
+        if (!P.nums.some((k) => has(f.nums[k]))) { toast('Put in the flow meter reading.', true); return; }
+        delete data.running;   // the run is not being touched; the server keeps its pumps and its kW
+        S0.running = { running: run, entry_time: f.time, entry_date: eday() };
+        S0.today = (S0.today || []).concat([{ running: run, entry_time: f.time, stop_time: '', running_kw: run.reduce((a2, l) => a2 + ((S0.pumps.find((x) => x.label === l) || {}).kw || 0), 0) }]);
+        if (eday() === today()) store.set(BKEY, S.boot);
+        if (S.rng.pump) S.rng.pump.rows = null;   // the list is a reading older than the one just made
+        S.f['pump:' + S0.name] = null; go('home');
+        enqueue('pump', 'pump_reading', (S0.site || S0.name) + ': reading at ' + f.time, data, []);
+        return;
+      }
       // shown at once on the phone; the server keeps the same order when the queue is sent
-      S0.running = run.length ? { running: run, entry_time: f.time, entry_date: today() } : null;
+      S0.running = run.length ? { running: run, entry_time: f.time, entry_date: eday() } : null;
       S0.today = (S0.today || []).concat(run.length ? [{ running: run, entry_time: f.time, stop_time: '', running_kw: run.reduce((a2, l) => a2 + ((S0.pumps.find((x) => x.label === l) || {}).kw || 0), 0) }] : []);
-      store.set(BKEY, S.boot);
-      S.f.pump = null; go('home');
+      if (eday() === today()) store.set(BKEY, S.boot); // a back-dated day is not the phone's offline copy
+      S.f['pump:' + S0.name] = null; go('home');
       enqueue('pump', 'pump_switch', (S0.site || S0.name) + ': ' + (run.length ? run.join(' + ') + ' from ' + f.time : 'all stopped at ' + f.time), data, []);
     });
   }
@@ -1020,16 +1489,19 @@ SCREENS.pump = {
 SCREENS.wtp = {
   html() {
     const W = B().wtp || { meters: [], chems: [] }, t = W.today || {};
+    // the unit comes from the chemical's own master row (WOM Chemical), so gram shows as gram (user, 03-12-2026)
+    const uomOf = (id) => (id ? ((W.chems || []).find((c) => c.id === id) || {}).uom || '' : '');
     const f = S.f.wtp = S.f.wtp || { meter: (W.last && W.last.meter) || (W.meters[0] || {}).id, end: t.end != null ? plain(t.end) : '', dosing: (t.dosing || []).map((x) => ({ chem: x.chem, qty: plain(x.qty) })) };
     if (!f.dosing.length) f.dosing.push({ chem: '', qty: '' });
-    return head('WTP clear water', dmy(today())) + `<div class="wrap">${queuedNote('wtp')}<div class="card"><h3>Clear-water meter</h3>
+    return head('WTP clear water', dmy(eday())) + `<div class="wrap">${queuedNote('wtp')}${mods().lab ? `<button class="card" data-go="lab" type="button" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;cursor:pointer"><span class="sp"><b>Lab Report</b><br><span class="small mute">The lab&rsquo;s daily Analysis Report &middot; PDF</span></span><span class="small" style="color:var(--brand);font-weight:600;white-space:nowrap">Open &rsaquo;</span></button>` : ''}<div class="card"><h3>Clear-water meter</h3>
       ${W.meters.length > 1 ? fld('Meter', `<select class="in" id="wm">${W.meters.map((x) => `<option value="${esc(x.id)}"${x.id === f.meter ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : ''}
-      <div class="kv"><span>Last reading</span><b>${W.last ? fmt(W.last.v) + ' · ' + dmy(W.last.date) : 'none yet'}</b></div>
+      <div class="kv"><span>Last reading</span><b class="kv2">${W.last ? `<i>${dmy(W.last.date)}</i>${fmt(W.last.v)}` : 'none yet'}</b></div>
       ${photoOn('wtp') ? `<div class="photo"><button class="btn sm" data-a="read" type="button">${ic('cam', 18)} Read from a photo</button></div><div id="ocr"></div>` : ''}
       ${W.last ? '' : fld('Start reading (the meter has no reading yet)', numIn('ws', f.start || '', 'First reading'))}
-      ${fld('Meter reading now', numIn('we', f.end, 'Type the number on the meter', true))}<div id="kl"></div></div>
-      <div class="card"><h3>Chemicals dosed today</h3><div id="dos">${f.dosing.map((d, i) => `<div class="row" style="margin-bottom:8px"><select class="in" data-dc="${i}" style="flex:1.4"><option value="">Chemical…</option>${W.chems.map((c) => `<option${c.id === d.chem ? ' selected' : ''}>${esc(c.id)}</option>`).join('')}</select>
-        <input class="in" data-dq="${i}" type="text" inputmode="decimal" placeholder="kg" value="${esc(d.qty)}" style="flex:1"><button class="ib" data-dx="${i}" type="button" aria-label="Remove">✕</button></div>`).join('')}</div>
+      ${fld('Meter reading now', numIn('we', f.end, '', true))}<div id="kl"></div></div>
+      <div class="card"><h3>Chemicals dosed ${eday() === today() ? 'today' : 'on ' + dmy(eday())}</h3><div id="dos">${f.dosing.map((d, i) => `<div class="dose"><select class="in" data-dc="${i}"><option value="">Chemical…</option>${W.chems.map((c) => `<option${c.id === d.chem ? ' selected' : ''}>${esc(c.id)}</option>`).join('')}</select>
+        <div class="row" style="margin-top:8px">
+        <input class="in" data-dq="${i}" type="text" inputmode="decimal" placeholder="Qty" value="${esc(d.qty)}" style="flex:1"><span class="uom" data-du="${i}">${esc(uomOf(d.chem))}</span><button class="ib" data-dx="${i}" type="button" aria-label="Remove">✕</button></div></div>`).join('')}</div>
         <button class="btn sm" data-a="add" type="button">+ Add chemical</button></div>
       <button class="btn pri full" data-a="save" type="button">Save</button></div>`;
   },
@@ -1041,7 +1513,9 @@ SCREENS.wtp = {
     if ($('#ws')) $('#ws').oninput = (e) => { f.start = e.target.value; kl(); };
     $('#we').oninput = (e) => { f.end = e.target.value; kl(); }; kl();
     r.addEventListener('input', (e) => { const c = e.target.dataset.dc, q = e.target.dataset.dq; if (c != null) f.dosing[c].chem = e.target.value; if (q != null) f.dosing[q].qty = e.target.value; });
-    r.addEventListener('change', (e) => { const c = e.target.dataset.dc; if (c != null) f.dosing[c].chem = e.target.value; });
+    r.addEventListener('change', (e) => { const c = e.target.dataset.dc; if (c == null) return;
+      f.dosing[c].chem = e.target.value;
+      const u = $(`[data-du="${c}"]`, r); if (u) u.textContent = e.target.value ? ((W.chems || []).find((x) => x.id === e.target.value) || {}).uom || '' : ''; });
     r.addEventListener('click', async (e) => {
       const x = e.target.closest('[data-dx]'); if (x) { f.dosing.splice(+x.dataset.dx, 1); S.keepScroll = true; render(); return; }
       const a = e.target.closest('[data-a]'); if (!a) return;
@@ -1051,11 +1525,181 @@ SCREENS.wtp = {
         const end = N(f.end), dos = f.dosing.filter((d) => d.chem && has(d.qty)).map((d) => ({ chem: d.chem, qty: N(d.qty) }));
         if (end == null && !dos.length) { toast('Enter the meter reading or a chemical.', true); return; }
         if (end != null && !W.last && !has(f.start)) { toast('Type the start reading (the meter has no reading yet).', true); return; }
-        const data = { date: today(), time: nowHM(), dosing: dos };
+        const data = { date: eday(), time: nowHM(), dosing: dos };
         if (end != null) { data.meter = f.meter; data.end = end; if (!W.last) data.start = N(f.start); }
         S.f.wtp = null; go('home');
         enqueue('wtp', 'save_wtp', 'WTP' + (end != null ? ' reading ' + plain(end) : '') + (dos.length ? ' · ' + dos.length + ' chemical' + (dos.length > 1 ? 's' : '') : ''), data, []);
       }
+    });
+  }
+};
+
+/* ---------------------------------------------------------------- WTP lab report (the lab's daily Analysis Report)
+   The same form and the same printed sheet as the browser (pLab / labPdfHTML in page/water_supply_om/water_supply_om.js),
+   laid out for a phone: one card per section, a box per sample under each characteristic. The server side is the desk
+   page's own (lab_v3), so a report saved here is the record the browser shows. It needs the network — a lab report is
+   not kept in this phone's waiting queue (user, 03-12-2026). */
+const ML = 'water_supply_om.lab_v9.';  // lab_v8: the report fills the day's Water Quality only when the day has none of its own; lab_v9 offers that test back in the empty boxes of this form
+let LAB = null; // the form's characteristics and labels, loaded once
+const labLoad = () => (LAB ? Promise.resolve(LAB) : api(ML + 'meta', {}, true).then((m) => (LAB = m)));
+const labSecs = (ps) => { const o = []; (ps || []).forEach((p) => { const k = p.section_no + '|' + p.section; if (!o.length || o[o.length - 1].k !== k) o.push({ k, no: p.section_no, name: p.section, items: [] }); o[o.length - 1].items.push(p); }); return o; };
+// the letter printed against each sample on the form ("A. Raw water from" → A), in the order of the samples
+const labLetters = () => { const s = Object.keys(LAB.samples), f = Object.values(LAB.from); return s.map((k, i) => (String(f[i] || '').match(/^\s*([A-Z])\s*\./) || [])[1] || LAB.samples[k]); };
+const labKeys = () => Object.keys(LAB.head).concat(Object.keys(LAB.from)).concat(Object.keys(LAB.sign));
+
+/* the lab's Analysis Report form as a printable sheet: one A4 page per saved report — the layout the browser prints */
+function labPdfHTML(o) {
+  const SS = Object.keys(LAB.samples), L = labLetters(), PL = LAB.plabels, secs = labSecs(o.params), e = (x) => esc(x == null ? '' : String(x)),
+    fill = (v, w) => `<span class="fv" style="min-width:${w || 120}px">${e(v) || '&nbsp;'}</span>`,
+    fk = Object.keys(LAB.from), sk = Object.keys(LAB.sign),
+    page = (d) => {
+      const res = d.results || {};
+      const body = secs.map((sc) => `<tr class="sec"><td>${e(sc.no)}</td><td colspan="${SS.length + 5}">${e(sc.name)}</td></tr>` + sc.items.map((p) => { const x = res[p.name] || {};
+        return `<tr><td class="c">${e(p.code)}</td><td>${e(p.name)}</td><td class="c">${e(p.unit)}</td>`
+          + (p.one_value ? `<td class="c v" colspan="${SS.length}">${e(x.single_value)}</td>` : SS.map((s) => `<td class="c v">${e(x[s])}</td>`).join(''))
+          + `<td class="c">${e(p.acceptable)}</td><td class="c">${e(p.rejection)}</td><td class="c">${e(p.remarks)}</td></tr>`; }).join('')).join('');
+      return `<div class="pg"><div class="hd">${(o.header || []).map((x) => `<div>${e(x)}</div>`).join('')}<div class="ttl">ANALYSIS REPORT</div></div>`
+        + `<table class="kv"><tr><td>${e(LAB.head.ref_no)} ${fill(d.ref_no, 60)}</td><td class="r">${e(LAB.date)} ${fill(dmy(d.date), 110)}</td></tr>`
+        + `<tr><td>${e(LAB.head.chemist)} ${fill(d.chemist, 200)}</td><td class="r">${e(LAB.head.plant_incharge)} ${fill(d.plant_incharge, 180)}</td></tr></table>`
+        + `<div class="ps">1. ${e(LAB.sec.sb_samples)}-</div>` + fk.map((k) => `<div class="fr">${e(LAB.from[k])} ${fill(d[k], 300)}</div>`).join('')
+        + `<table class="g"><thead><tr><th rowspan="2">${e(PL.code)}</th><th rowspan="2">${e(PL.parameter_name)}</th><th rowspan="2">${e(PL.unit)}</th><th colspan="${SS.length}">Result Sample Number</th>`
+        + `<th colspan="2">Recommendations as per Drinking Water Specification IS</th><th rowspan="2">${e(PL.remarks)}</th></tr><tr>` + L.map((x) => `<th class="sm">${e(x)}</th>`).join('')
+        + `<th>${e(PL.acceptable)}</th><th>${e(PL.rejection)}</th></tr></thead><tbody>${body}</tbody></table>`
+        + `<div class="note"><b>${e(LAB.sign[sk[0]])}:-</b> ${e(d[sk[0]])}</div>`
+        + `<table class="sig"><tr>${sk.slice(1).map((k, i, a) => `<td class="${i === 0 ? 'l' : i === a.length - 1 ? 'r' : 'c'}"><div class="sv">${e(d[k]) || '&nbsp;'}</div><b>${e(LAB.sign[k])}</b></td>`).join('')}</tr></table></div>`;
+    };
+  const t = o.docs.length === 1 ? dmy(o.docs[0].date) : dmy(o.docs[0].date) + ' to ' + dmy(o.docs[o.docs.length - 1].date);
+  return '<!doctype html><html><head><meta charset="utf-8"><title>' + esc('WTP Lab Report ' + t) + '</title><style>'
+    + '@page{size:A4 portrait;margin:9mm}*{box-sizing:border-box}body{margin:0;font-family:"Times New Roman",Times,serif;font-size:11px;color:#000}'
+    + '.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}'
+    + '.hd{text-align:center;font-weight:bold;font-size:13px;line-height:1.35;text-transform:uppercase}.ttl{margin-top:3px;font-size:13px;text-decoration:underline}'
+    + '.kv{width:100%;margin:8px 0 2px;border-collapse:collapse}.kv td{padding:3px 0}.kv .r{text-align:right}'
+    + '.fv{display:inline-block;border-bottom:1px dotted #000;padding:0 4px;text-align:left;font-weight:bold}.ps{margin:4px 0 2px}.fr{padding:2px 0 2px 10px}'
+    + '.g{width:100%;border-collapse:collapse;margin-top:6px}.g th,.g td{border:1px solid #000;padding:2px 4px;font-size:10.5px}.g th{font-weight:bold;text-align:center}.g th.sm{width:46px}'
+    + '.g .c{text-align:center}.g .v{font-weight:bold}.g tr.sec td{font-weight:bold;background:#f2f2f2}.note{margin:8px 0 26px;min-height:16px}'
+    + '.sig{width:100%;border-collapse:collapse}.sig td{width:33%;vertical-align:bottom;font-size:11px}.sig .c{text-align:center}.sig .r{text-align:right}.sv{min-height:16px;margin-bottom:2px}'
+    + '</style></head><body>' + o.docs.map(page).join('') + '<script>addEventListener("load",function(){setTimeout(function(){print()},300)})<\/script></body></html>';
+}
+/* In the Android app the sheet goes to Android's own print screen (Save as PDF or a printer); in a browser it opens
+   in a new tab that prints itself, and if the browser blocks that tab, from a frame of this page. */
+function printSheet(html, title) {
+  const C = window.Capacitor, NAT = C && C.isPluginAvailable && C.isPluginAvailable('WomNative') ? C.Plugins.WomNative : null;
+  if (NAT && NAT.printHtml) return Promise.resolve(NAT.printHtml({ html, title: title || 'Lab report', page: 'a4 portrait' }));
+  let w = null; try { w = window.open('', '_blank'); } catch (e) { /* blocked */ }
+  if (w && w.document) { w.document.open(); w.document.write(html); w.document.close(); return Promise.resolve(); }
+  return new Promise((done) => {
+    const fr = document.createElement('iframe');
+    fr.setAttribute('aria-hidden', 'true');
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    fr.onload = () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { /* no printer */ } setTimeout(() => fr.remove(), 60000); done(); };
+    document.body.appendChild(fr);
+    fr.srcdoc = html.replace(/<script[\s\S]*?<\/script>/gi, '');
+  });
+}
+async function labPdf(a, z) {
+  if (!navigator.onLine) { toast('The PDF comes from the server — it needs the network.', true); return; }
+  try {
+    await labLoad();
+    const o = await api(ML + 'reports_full', { from_date: a, to_date: z || a }, true);
+    if (!o || !o.docs || !o.docs.length) { toast('No lab report is saved ' + (z && z !== a ? 'from ' + dmy(a) + ' to ' + dmy(z) : 'on ' + dmy(a)) + '.', true); return; }
+    await printSheet(labPdfHTML(o), 'WTP Lab Report ' + dmy(a));
+  } catch (e) { toast(e.message || 'The PDF could not be made.', true); }
+}
+
+/* opening the screen loads that day's report; what is typed stays until it is saved */
+async function loadLab() {
+  const d = eday(), old = S.f.lab || {};
+  const f = S.f.lab = { date: d, ready: false, err: '', v: {}, res: {}, doc: null, from: old.from || d.slice(0, 8) + '01', to: old.to || d, rows: null, busy: false, lerr: '', total: 0 };
+  if (S.screen === 'lab') render();
+  try {
+    await labLoad();
+    const r = await api(ML + 'get_report', { report_date: d }, true);
+    if (S.f.lab !== f) return;
+    f.doc = (r && r.doc) || null;
+    const base = f.doc || (r && r.base) || {};
+    labKeys().forEach((k) => { f.v[k] = base[k] || ''; });
+    const res = (f.doc && f.doc.results) || {};
+    // this day's own Water Quality reading fills the EMPTY boxes only (lab_v9 sends it as r.wq);
+    // nothing is saved until Save is pressed, and typing over it is free
+    const wq = (r && r.wq) || {}; f.npre = 0;
+    (LAB.params || []).forEach((p) => { const o = Object.assign({}, res[p.name] || {}), w = wq[p.name] || {};
+      Object.keys(w).forEach((s) => { if (!String(o[s] == null ? '' : o[s]).trim()) { o[s] = w[s]; f.npre++; } });
+      f.res[p.name] = o; });
+    f.ready = true;
+  } catch (e) { f.err = e.message || 'The lab report could not be loaded.'; }
+  if (S.screen === 'lab') render();
+  if (f.ready) labRows();
+}
+async function labRows() {
+  const f = S.f.lab; if (!f) return;
+  let a = f.from, z = f.to; if (a > z) { const t = a; a = z; z = t; }
+  f.busy = true; f.rows = null; f.lerr = '';
+  if (S.screen === 'lab') { S.keepScroll = true; render(); }
+  try { const o = await api(ML + 'list_reports', { from_date: a, to_date: z }, true); if (S.f.lab !== f) return; f.rows = (o && o.rows) || []; f.total = (o && o.total) || 0; }
+  catch (e) { f.rows = []; f.lerr = e.message || 'The list could not be loaded.'; }
+  f.busy = false;
+  if (S.screen === 'lab') { S.keepScroll = true; render(); }
+}
+SCREENS.lab = {
+  html() {
+    const f = S.f.lab || {};
+    const hd = head('Lab Report', 'WTP · ' + dmy(f.date || today()));
+    if (!f.ready) return hd + `<div class="wrap"><div class="card"><div class="${f.err ? 'hint bad' : 'empty'}">${esc(f.err || 'Loading…')}</div></div></div>`;
+    const L = labLetters(), SS = Object.keys(LAB.samples), sk = Object.keys(LAB.sign);
+    const tin = (k) => `<input class="in" data-v="${esc(k)}" value="${esc(f.v[k] || '')}" autocomplete="off">`;
+    const lin = (p, s, lbl) => `<label class="lpi"><span>${esc(lbl)}</span><input class="in" data-p="${esc(p)}" data-s="${esc(s)}" value="${esc((f.res[p] || {})[s] || '')}" autocomplete="off"></label>`;
+    const secs = labSecs(LAB.params).map((sc) => `<div class="card"><h3>${esc((sc.no ? sc.no + '. ' : '') + (sc.name || ''))}</h3>` + sc.items.map((p) => {
+      const lim = [p.acceptable ? 'Acceptable ' + p.acceptable : '', p.rejection ? 'Rejection ' + p.rejection : ''].filter(Boolean).join(' · ');
+      return `<div class="lp"><div class="row"><b class="sp">${esc((p.code ? p.code + '. ' : '') + p.name)}</b>${p.unit ? `<span class="small mute">${esc(p.unit)}</span>` : ''}</div>
+        ${lim ? `<div class="small mute">${esc(lim)}</div>` : ''}
+        <div class="lpg${p.one_value ? ' one' : ''}">${p.one_value ? lin(p.name, 'single_value', LAB.one) : SS.map((s, i) => lin(p.name, s, L[i] + ' · ' + LAB.samples[s])).join('')}</div>
+        ${p.remarks ? `<div class="small mute" style="margin-top:6px">${esc(p.remarks)}</div>` : ''}</div>`; }).join('') + '</div>').join('');
+    const row = (x) => `<button class="chk" data-pdf="${esc(x.report_date)}" type="button"><span class="sp"><b>${esc(dmy(x.report_date))}</b>${x.ref_no ? ' · ' + esc(x.ref_no) : ''}<br><span class="small mute">${esc(x.filled)} of ${esc(f.total)} values${x.chemist ? ' · ' + esc(x.chemist) : ''}</span></span><span class="go">PDF ›</span></button>`;
+    return hd + `<div class="wrap">
+      ${navigator.onLine ? '' : '<div class="hint warn">A lab report is saved only with the network — it is not kept on this phone.</div>'}
+      <div class="card"><div class="row" style="margin-bottom:10px"><b class="sp">${esc(LAB.sec.sb_head)}</b>${f.doc ? `<span class="pill ok">Saved${f.doc.recorded_by ? ' · ' + esc(f.doc.recorded_by) : ''}</span>` : '<span class="pill">Not saved yet</span>'}</div>
+        ${Object.keys(LAB.head).map((k) => fld(LAB.head[k], tin(k))).join('')}</div>
+      <div class="card"><h3>${esc(LAB.sec.sb_samples)}</h3>${Object.keys(LAB.from).map((k) => fld(LAB.from[k], tin(k))).join('')}</div>
+      ${f.npre ? `<div class="hint">${f.npre} value${f.npre === 1 ? '' : 's'} filled in from this day's Water Quality entry \u2014 change them if they are not right. Nothing is saved until you press Save.</div>` : ''}
+      ${secs}
+      <div class="card"><h3>${esc(LAB.sec.sb_sign)}</h3>
+        ${fld(LAB.sign[sk[0]], `<textarea class="in" data-v="${esc(sk[0])}" rows="3">${esc(f.v[sk[0]] || '')}</textarea>`)}
+        ${sk.slice(1).map((k) => fld(LAB.sign[k], tin(k))).join('')}</div>
+      <button class="btn pri full" data-a="save" type="button">Save lab report</button>
+      ${f.doc ? '<button class="btn full" data-a="pdf" type="button" style="margin-top:10px">Download PDF of this day</button>' : ''}
+      <div class="card" style="margin-top:14px"><h3>Saved lab reports</h3>
+        <div class="two"><div class="fld"><label>From</label><input class="in" type="date" data-lf="from" value="${esc(f.from)}" max="${esc(f.to)}"></div>
+        <div class="fld"><label>To</label><input class="in" type="date" data-lf="to" value="${esc(f.to)}" min="${esc(f.from)}" max="${esc(today())}"></div></div>
+        ${f.busy ? '<div class="empty">Loading…</div>' : f.lerr ? `<div class="hint bad">${esc(f.lerr)}</div>` : (f.rows || []).length ? (f.rows.map(row).join('') + '<button class="btn full" data-a="pdfall" type="button" style="margin-top:10px">PDF of all these days</button>') : '<div class="empty">No lab report saved in this period</div>'}</div>
+    </div>`;
+  },
+  bind(r) {
+    const f = S.f.lab; if (!f || !f.ready) return;
+    r.addEventListener('input', (e) => {
+      const k = e.target.dataset.v; if (k != null) { f.v[k] = e.target.value; return; }
+      const p = e.target.dataset.p; if (p != null) { (f.res[p] = f.res[p] || {})[e.target.dataset.s] = e.target.value; }
+    });
+    r.addEventListener('change', (e) => {
+      const d = e.target.dataset.lf; if (d == null) return;
+      f[d] = e.target.value || f[d];
+      // From is never after To: the box just set keeps its date and pulls the other one with it (user, 03-12-2026)
+      if (f.from > f.to) { if (d === 'from') f.to = f.from; else f.from = f.to; }
+      labRows();
+    });
+    r.addEventListener('click', async (e) => {
+      const pd = e.target.closest('[data-pdf]'); if (pd) { labPdf(pd.dataset.pdf); return; }
+      const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'pdf') { labPdf(f.date); return; }
+      if (a.dataset.a === 'pdfall') { let x = f.from, z = f.to; if (x > z) { const t = x; x = z; z = t; } labPdf(x, z); return; }
+      if (a.dataset.a !== 'save') return;
+      if (!navigator.onLine) { toast('A lab report is saved only with the network.', true); return; }
+      const x = Object.assign({ date: f.date }, f.v, { results: {} });
+      let any = false;
+      Object.entries(f.res).forEach(([p, o]) => { const t = {}; Object.entries(o).forEach(([s, val]) => { t[s] = String(val == null ? '' : val).trim(); if (t[s]) any = true; }); x.results[p] = t; });
+      if (!any) { toast('Enter at least one result.', true); return; }
+      a.disabled = true;
+      try { await api(ML + 'save_report', { data: JSON.stringify(x) }); toast('Lab report saved for ' + dmy(f.date)); loadLab(); }
+      catch (err) { toast(err.message || 'Not saved — try again.', true); a.disabled = false; }
     });
   }
 };
@@ -1069,22 +1713,24 @@ function wqTone(kind, k, v) {
 }
 SCREENS.wq = {
   html() {
-    const f = S.f.wq = S.f.wq || { r: {}, c: {}, remarks: '' }, T = (B().wq || {}).today || [];
-    const grp = (kind, t) => `<h3>${t}</h3><div class="three">${[['ph', 'pH'], ['tu', 'Turbidity (NTU)'], ['cl', 'Chlorine (ppm)']].map(([k, l]) => fld(l, numIn('q' + kind + k, f[kind][k] || ''))).join('')}</div>`;
-    return head('Water Quality', dmy(today())) + `<div class="wrap">${queuedNote('wq')}<div class="card">${grp('r', 'Raw water')}${grp('c', 'Clear water')}<div id="wqh"></div>
+    const f = S.f.wq = S.f.wq || { r: {}, c: {}, remarks: '', time: entryHM(null) }, T = (B().wq || {}).today || [];
+    // the three headings (and their units) are the DocType's own labels — change them there and they change here
+    const QL = B().wq_labels || {};
+    const grp = (kind, t) => `<h3>${t}</h3><div class="three">${[['ph', QL.ph || 'pH'], ['tu', QL.tu || 'Turbidity (NTU)'], ['cl', QL.cl || 'Chlorine (ppm)']].map(([k, l]) => fld(l, numIn('q' + kind + k, f[kind][k] || ''))).join('')}</div>`;
+    return head('Water Quality', dmy(eday())) + `<div class="wrap">${queuedNote('wq')}<div class="card">${fld('Test time', timeBox('qt', f.time))}${grp('r', 'Raw water')}${grp('c', 'Clear water')}<div id="wqh"></div>
       ${fld('Remarks', `<input class="in" id="qrm" value="${esc(f.remarks)}">`)}<button class="btn pri full" data-a="save" type="button">Save test</button></div>
       <div class="card"><h3>Tests today</h3>${T.length ? `<div class="list">${T.map((x) => `<div class="li"><div class="row"><b class="sp">${esc(x.time || '—')}</b><span class="small mute">${esc(x.by)}</span></div><div class="small">Raw pH ${fmt(x.r.ph, 2)} · NTU ${fmt(x.r.tu, 2)} · Cl ${fmt(x.r.cl, 2)}<br>Clear pH ${fmt(x.c.ph, 2)} · NTU ${fmt(x.c.tu, 2)} · Cl ${fmt(x.c.cl, 2)}</div></div>`).join('')}</div>` : '<div class="empty">No test today</div>'}</div></div>`;
   },
   bind(r) {
     const f = S.f.wq;
     const hint = () => { const bad = []; [['r', 'raw', 'Raw'], ['c', 'clear', 'Clear']].forEach(([g, kind, t]) => ['ph', 'tu', 'cl'].forEach((k) => { if (wqTone(kind, k, N(f[g][k])) === 'bad') bad.push(t + ' ' + ({ ph: 'pH', tu: 'turbidity', cl: 'chlorine' })[k]); })); $('#wqh').innerHTML = bad.length ? `<div class="hint warn">Outside the limit: ${esc(bad.join(', '))}</div>` : ''; };
-    r.addEventListener('input', (e) => { const m = (e.target.id || '').match(/^q([rc])(ph|tu|cl)$/); if (m) { f[m[1]][m[2]] = e.target.value; hint(); } if (e.target.id === 'qrm') f.remarks = e.target.value; });
+    r.addEventListener('input', (e) => { const m = (e.target.id || '').match(/^q([rc])(ph|tu|cl)$/); if (m) { f[m[1]][m[2]] = e.target.value; hint(); } if (e.target.id === 'qrm') f.remarks = e.target.value; if (e.target.id === 'qt') f.time = e.target.value; });
     hint();
     r.addEventListener('click', (e) => {
       if (!e.target.closest('[data-a="save"]')) return;
       const vals = ['r', 'c'].map((g) => ['ph', 'tu', 'cl'].map((k) => f[g][k]));
       if (!vals.flat().some(has)) { toast('Enter at least one value.', true); return; }
-      const d = { date: today(), time: nowHM(), r: {}, c: {}, remarks: f.remarks };
+      const d = { date: eday(), time: f.time || defHM(), r: {}, c: {}, remarks: f.remarks };
       ['r', 'c'].forEach((g) => ['ph', 'tu', 'cl'].forEach((k) => { if (has(f[g][k])) d[g][k] = N(f[g][k]); }));
       S.f.wq = null; go('home');
       enqueue('wq', 'save_wq', 'Water quality test ' + d.time, d, []);
@@ -1099,15 +1745,16 @@ SCREENS.flow = {
     const zs = F.zones.filter((z) => F.meters.some((m) => m.zone === z.id)).concat(F.meters.some((m) => !m.zone) ? [{ id: '', no: 999, name: 'Other' }] : []);
     const f = S.f.flow = S.f.flow || { zone: zs.length ? zs[0].id : '', v: {} };
     const ms = F.meters.filter((m) => m.zone === f.zone), done = ms.filter((m) => F.today[m.key]).length;
-    return head('Flow Meters', dmy(today())) + `<div class="wrap">${queuedNote('flow')}<div class="seg">${zs.map((z) => `<button class="${z.id === f.zone ? 'on' : ''}" data-z="${esc(z.id)}" type="button">${esc(z.no < 999 ? 'Zone ' + z.no : z.name)}</button>`).join('')}</div>
+    const zName = (z) => (z.no < 999 ? 'Zone ' + z.no : z.name), zN = (z) => F.meters.filter((m) => m.zone === z.id).length;
+    return head('Flow Meters', dmy(eday())) + `<div class="wrap">${queuedNote('flow')}${zs.length > 1 ? fld('Zone', `<select class="in" id="fz">${zs.map((z) => `<option value="${esc(z.id)}"${z.id === f.zone ? ' selected' : ''}>${esc(zName(z) + ' · ' + zN(z) + ' meter' + (zN(z) === 1 ? '' : 's'))}</option>`).join('')}</select>`) : ''}
       <div class="small mute" style="margin:0 0 10px">${done} of ${ms.length} meters of this zone entered today</div>
       ${ms.map((m) => { const v = f.v[m.key] || {}, t = F.today[m.key], last = m.last; const e = has(v.e) ? N(v.e) : null, base = last ? last.v : N(v.s);
         return `<div class="meter${t ? ' done' : ''}"><div class="row"><span class="sp"><span class="nm">${esc(m.label)}</span><br><span class="small mute">${esc(m.type)}${m.loc ? ' · ' + esc(m.loc) : ''}</span></span>${t ? '<span class="pill ok">Today ✓</span>' : ''}</div>
         <div class="small" style="margin:6px 0">Last: <b class="mono">${last ? fmt(last.v, 2) : '—'}</b>${last ? ' · ' + dmy(last.date) : ''}${t ? ` · Today: <b class="mono">${fmt(t.e, 2)}</b>` : ''}</div>
-        ${last ? '' : `<input class="in" data-s="${esc(m.key)}" type="text" inputmode="decimal" placeholder="Start reading (first reading of this meter)" value="${esc(v.s || '')}" style="margin-bottom:8px">`}
-        <div class="row"><input class="in" data-e="${esc(m.key)}" type="text" inputmode="decimal" placeholder="Reading now" value="${esc(v.e || '')}" style="flex:1.3">
-        <select class="in" data-st="${esc(m.key)}" style="flex:1">${['Working', 'Not working', 'Maintenance'].map((s) => `<option${(v.st || 'Working') === s ? ' selected' : ''}>${s}</option>`).join('')}</select>
+        ${last ? '' : `<input class="in" data-s="${esc(m.key)}" type="text" inputmode="decimal" placeholder="Start reading" value="${esc(v.s || '')}" style="margin-bottom:8px">`}
+        <div class="row"><input class="in" data-e="${esc(m.key)}" type="text" inputmode="decimal" placeholder="Reading now" value="${esc(v.e || '')}" style="flex:1">
         <button class="ib" data-ph="${esc(m.key)}" type="button" aria-label="Photo">${ic('cam', 18)}</button></div>
+        <select class="in" data-st="${esc(m.key)}" style="margin-top:8px" aria-label="Meter status">${['Working', 'Not working', 'Maintenance'].map((s) => `<option${(v.st || 'Working') === s ? ' selected' : ''}>${s}</option>`).join('')}</select>
         ${v.photo ? `<div class="photo" style="margin:8px 0 0"><img src="${esc(v.photo.url)}" alt="Photo"><span class="small mute">${v.photo.lat ? 'GPS saved' : 'No GPS'}</span></div>` : ''}
         <div class="small" data-kl="${esc(m.key)}" style="margin-top:6px">${e != null && base != null ? (e < base ? '<span style="color:var(--bad)">Lower than the last reading</span>' : 'Water: <b>' + fmt((e - base) * m.mf, 2) + ' KL</b>' + (m.mf !== 1 ? ' (× ' + m.mf + ')' : '')) : ''}</div><div data-ocr="${esc(m.key)}"></div></div>`; }).join('') || '<div class="empty">No meter in this zone</div>'}
       <button class="btn pri full" data-a="save" type="button">Save readings</button></div>`;
@@ -1115,12 +1762,11 @@ SCREENS.flow = {
   bind(r) {
     const F = B().flow || { meters: [] }, f = S.f.flow, meter = (k) => F.meters.find((m) => m.key === k);
     const v = (k) => (f.v[k] = f.v[k] || {});
-    const on = $('.seg button.on', r); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const zs = $('#fz', r); if (zs) zs.onchange = (e) => { f.zone = e.target.value; window.scrollTo(0, 0); render(); };
     const klFor = (k) => { const m = meter(k), el = $(`[data-kl="${CSS.escape(k)}"]`), x = N(v(k).e), b = m.last ? m.last.v : N(v(k).s); if (el) el.innerHTML = x != null && b != null ? (x < b ? '<span style="color:var(--bad)">Lower than the last reading</span>' : 'Water: <b>' + fmt((x - b) * m.mf, 2) + ' KL</b>') : ''; };
     r.addEventListener('input', (e) => { const k = e.target.dataset.e, s = e.target.dataset.s; if (k != null) { v(k).e = e.target.value; klFor(k); } if (s != null) { v(s).s = e.target.value; klFor(s); } });
     r.addEventListener('change', (e) => { const k = e.target.dataset.st; if (k != null) v(k).st = e.target.value; });
     r.addEventListener('click', async (e) => {
-      const z = e.target.closest('[data-z]'); if (z) { f.zone = z.dataset.z; window.scrollTo(0, 0); render(); return; }
       const ph = e.target.closest('[data-ph]');
       if (ph) { const k = ph.dataset.ph, m = meter(k), p = await takePhoto('Flow meter · ' + m.label); if (!p) return; v(k).photo = await keepPhoto(p); S.keepScroll = true; render();
         readNumber(p.raw, m.last ? m.last.v : null, $(`[data-e="${CSS.escape(k)}"]`), $(`[data-ocr="${CSS.escape(k)}"]`)); return; }
@@ -1137,8 +1783,9 @@ SCREENS.flow = {
       if (!rows.length) { toast('Enter at least one reading.', true); return; }
       const low = rows.filter((x) => { const m = meter(x.key), b = m.last ? m.last.v : x.s; return x.st === 'Working' && b != null && x.e < b; });
       if (low.length && !confirm(low.length + ' reading(s) are lower than the last reading. Save anyway?')) return;
+      const ed = eday(); // the day before leaving the screen: go('home') puts it back to today
       S.f.flow = null; go('home');
-      enqueue('flow', 'save_flow', 'Flow meters · ' + rows.length + ' reading' + (rows.length > 1 ? 's' : ''), { date: today(), rows }, photos);
+      enqueue('flow', 'save_flow', 'Flow meters · ' + rows.length + ' reading' + (rows.length > 1 ? 's' : ''), { date: ed, rows }, photos);
     });
   }
 };
@@ -1148,7 +1795,7 @@ const house = () => ({ name: '', mobile: '', point: '', p: '', cl: '', photo: nu
 SCREENS.pressure = {
   html() {
     const P = B().pressure || { points: [] }, f = S.f.pressure = S.f.pressure || { village: '', scheme: P.scheme || '', from: P.from || '', rows: [house()] }, pl = LIM('pl');
-    return head('Pressure & Chlorine', dmy(today())) + `<div class="wrap">${queuedNote('pressure')}<div class="card">
+    return head('Pressure & Chlorine', dmy(eday())) + `<div class="wrap">${queuedNote('pressure')}<div class="card">
       ${fld('Village', `<button class="in" data-a="village" type="button" style="text-align:left">${esc(f.village || 'Pick the village…')}</button>`)}
       <div class="two">${fld('Name of scheme', `<input class="in" id="ps" value="${esc(f.scheme)}">`)}${fld('Sample collected from', `<input class="in" id="pf" value="${esc(f.from)}">`)}</div></div>
       ${f.rows.map((h, i) => { const p = N(h.p), cl = N(h.cl), clMin = LIM('tapClMin'), clMax = LIM('tapClMax');
@@ -1179,7 +1826,7 @@ SCREENS.pressure = {
           rows.push({ name: h.name.trim(), mobile: h.mobile.trim(), point: h.point, p: N(h.p), cl: N(h.cl), photo: '', lat: h.photo ? h.photo.lat : 0, lng: h.photo ? h.photo.lng : 0 });
           if (h.photo) photos.push({ path: 'rows.' + i + '.photo', key: h.photo.key }); });
         if (!rows.length) { toast('Enter the pressure or the FRC for at least one house.', true); return; }
-        const d = { date: today(), time: nowHM(), village: f.village, scheme: f.scheme.trim(), from: f.from.trim(), rows };
+        const d = { date: eday(), time: nowHM(), village: f.village, scheme: f.scheme.trim(), from: f.from.trim(), rows };
         S.f.pressure = null; go('home');
         enqueue('pressure', 'save_pressure', 'Pressure · ' + d.village + ' · ' + rows.length + ' house' + (rows.length > 1 ? 's' : ''), d, photos);
       }
@@ -1188,49 +1835,164 @@ SCREENS.pressure = {
 };
 
 /* complaints */
-const SRC = ['CM Helpline', 'Phone', 'Village visit', 'Other'], TYPES = [['G', 'G — General'], ['D', 'D — Demand not as per agreement'], ['T', 'T — Third party damage']],
-  CATS = ['No water supply', 'Low pressure', 'Water quality', 'Leakage', 'Meter issue', 'Extension demand', 'Other'];
+const OTHER = 'Other';  // the choice that opens a box to write it out (user, 15-12-2026)
+const SRC = ['CM Helpline', 'Phone', 'Village visit', OTHER], TYPES = [['G', 'G — General'], ['D', 'D — Demand not as per agreement'], ['T', 'T — Third party damage']],
+  CATS = ['No water supply', 'Low pressure', 'Water quality', 'Leakage', 'Meter issue', 'Extension demand', OTHER];
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+/* One search box for the whole Complaints screen (user, 29-12-2026): it searches the open list above
+   and the Entries list below, over everything a complaint carries -- the man, his phone, the ticket
+   ID, the village, the trouble, how it stands, what was written, and the dates the way the page
+   prints them. Every word typed has to be found, so two words narrow it down instead of widening it. */
+const cHay = (c) => [c.id, c.src, c.name, c.mobile, c.village, c.type, c.cat, c.status, c.detail,
+  dmy(c.cdate), dmy(c.recv), dmy(c.res), dmy(c.closed)].filter(Boolean).join(' ').toLowerCase();
+const cWords = () => String(S.cq || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+const cHit = (c) => { const w = cWords(); if (!w.length) return true; const h = cHay(c); return w.every((x) => h.includes(x)); };
+const cOpenRows = () => ((B().complaint || {}).open || []).filter(cHit);
+const cFound = () => { const all = ((B().complaint || {}).open || []).length, k = cOpenRows().length;
+  return cWords().length ? `<div class="hint">${k} of ${all} open complaint${all === 1 ? '' : 's'} \u2014 the Entries list below is searched too.</div>` : ''; };
+const cOpenList = () => { const rows = cOpenRows();
+  return rows.length ? `<div class="list">${rows.map((c) => { const age = days(c.recv || c.cdate || today(), today()); return `<button class="li" data-c="${esc(c.id)}" type="button" style="text-align:left;cursor:pointer"><div class="row"><b class="sp">${esc(c.id)}</b>${c.type === 'G' && LIM('sla') != null && age > LIM('sla') ? `<span class="pill bad">Above ${LIM('sla') * 24} h</span>` : `<span class="pill">${age} day${age === 1 ? '' : 's'}</span>`}</div>
+    <div class="small">${esc(c.cat)} \u00b7 ${esc(c.village || '\u2014')}</div><div class="small mute">${esc(c.name)}${c.mobile ? ' \u00b7 ' + esc(c.mobile) : ''} \u00b7 received ${dmy(c.recv)}</div></button>`; }).join('')}</div>`
+    : `<div class="empty">${cWords().length ? 'No complaint matches what you typed' : 'No open complaint'}</div>`; };
+/* One complaint, opened from the open list above or from the Entries list below. What was always
+   here: mark it resolved, closed or assigned, with the resolution written out. New for a Water
+   Supply O&M manager (user, 29-12-2026): Edit, which corrects everything the complaint carries. */
+function complaintSheet(x) {
+  const kv = (a, v) => `<div class="kv"><span>${esc(a)}</span><b>${esc(v || '\u2014')}</b></div>`;
+  const done = x.status === 'Resolved' || x.status === 'Closed';
+  sheet('Complaint ' + x.id,
+    `<div class="small mute" style="margin-bottom:10px">${esc([x.cat, x.village, x.name, x.mobile].filter(Boolean).join(' \u00b7 '))}</div>`
+    + (B().can_manage ? '<button class="btn full" type="button" data-cedit style="margin-bottom:12px">Edit this complaint</button>' : '')
+    + (done ? `<div class="card" style="margin:0">${kv('Status', x.status)}${kv('Complaint date', dmy(x.cdate))}${kv('Received', dmy(x.recv))}${kv('Resolved', dmy(x.res))}${x.closed ? kv('Closed', dmy(x.closed)) : ''}`
+        + (x.detail ? `<div class="kv"><span>Details</span><b style="white-space:pre-wrap">${esc(x.detail)}</b></div>` : '') + '</div>'
+      : fld('Status', '<select class="in" id="rs"><option>Resolved</option><option>Closed</option><option>Assigned</option></select>')
+        + fld('Resolved on', `<input class="in" id="rd" type="date" value="${today()}" max="${today()}">`)
+        + fld('Resolution details', `<textarea class="in" id="rde">${esc(x.detail || '')}</textarea>`)
+        + '<button class="btn pri full" id="rb" type="button">Save</button>'),
+    (el, close) => {
+      const ce = $('[data-cedit]', el); if (ce) ce.onclick = () => complaintEdit(x, close);
+      const rb = $('#rb', el); if (!rb) return;
+      rb.onclick = () => {
+        const st = $('#rs', el).value, d = { id: x.id, status: st, detail: $('#rde', el).value };
+        if (st !== 'Assigned') { if (!$('#rd', el).value) { toast('Enter the resolved date.', true); return; } d.res = $('#rd', el).value; }
+        close(); const C = B().complaint; if (C && st !== 'Assigned') C.open = C.open.filter((y) => y.id !== x.id); store.set(BKEY, S.boot); render();
+        enqueue('complaint', 'save_complaint', 'Complaint ' + x.id + ' \u00b7 ' + st, d, []);
+      };
+    });
+}
+/* The manager's correction sheet. A correction is not queued like an entry: an empty box is meant to
+   clear what is there, and only the server can be trusted to weigh the dates against each other, so
+   it goes now or not at all, and what it refuses is said here in its own words. */
+function complaintEdit(x, closeParent) {
+  const opt = (list, v) => list.map((o) => { const [val, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(l)}</option>`; }).join('');
+  const close = sheet('Correct complaint ' + x.id, '<div class="card" style="margin:0">'
+    + `<div class="two">${fld('Complainant', `<input class="in" id="ce_name" value="${esc(x.name || '')}">`)}${fld('Mobile', `<input class="in" id="ce_mobile" type="tel" inputmode="numeric" value="${esc(x.mobile || '')}">`)}</div>`
+    + fld('Source', `<input class="in" id="ce_src" value="${esc(x.src || '')}">`)
+    + fld('Village', `<select class="in" id="ce_village"><option value="">Village\u2026</option>${opt(B().villages || [], x.village || '')}</select>`)
+    + `<div class="two">${fld('Type', `<select class="in" id="ce_type">${opt(TYPES, x.type || 'G')}</select>`)}${fld('Problem', `<input class="in" id="ce_cat" value="${esc(x.cat || '')}">`)}</div>`
+    + `<div class="two">${fld('Complaint date', `<input class="in" id="ce_cdate" type="date" value="${esc(x.cdate || '')}" max="${today()}">`)}${fld('Received', `<input class="in" id="ce_recv" type="date" value="${esc(x.recv || '')}" max="${today()}">`)}</div>`
+    + fld('Status', `<select class="in" id="ce_status">${opt(['Open', 'Assigned', 'Resolved', 'Closed'], x.status || 'Open')}</select>`)
+    + `<div class="two">${fld('Resolved on', `<input class="in" id="ce_res" type="date" value="${esc(x.res || '')}" max="${today()}">`)}${fld('Closed on', `<input class="in" id="ce_closed" type="date" value="${esc(x.closed || '')}" max="${today()}">`)}</div>`
+    + fld('Details', `<textarea class="in" id="ce_detail" rows="3">${esc(x.detail || '')}</textarea>`)
+    + '<div id="ce_err"></div><button class="btn pri full" id="ce_save" type="button">Save the change</button>'
+    + '<div class="hint" style="margin:10px 0 0">A box left empty is cleared. Open or Assigned keeps no resolved or closed date.</div></div>',
+    (el) => {
+      $('#ce_save', el).onclick = async () => {
+        const b = $('#ce_save', el), g = (k) => ($('#ce_' + k, el) || {}).value || '';
+        const d = { id: x.id, name: g('name'), mobile: g('mobile'), src: g('src'), village: g('village'), type: g('type'),
+          cat: g('cat'), cdate: g('cdate'), recv: g('recv'), status: g('status'), res: g('res'), closed: g('closed'), detail: g('detail') };
+        b.disabled = true; $('#ce_err', el).innerHTML = '';
+        try {
+          const o = await api(M + 'update_complaint', { data: JSON.stringify(d) });
+          Object.assign(x, o);
+          const C = B().complaint;
+          if (C) { C.open = C.open.filter((y) => y.id !== o.id).concat(o.status === 'Open' || o.status === 'Assigned' ? [o] : []); store.set(BKEY, S.boot); }
+          if (S.rng.complaint) S.rng.complaint.rows = null;
+          close(); if (closeParent) closeParent();
+          toast('Complaint ' + o.id + ' corrected');
+          render();
+        } catch (e) {
+          b.disabled = false;
+          $('#ce_err', el).innerHTML = `<div class="hint bad">${esc(e.status === 0 ? 'No network \u2014 a correction needs the network.' : e.message)}</div>`;
+        }
+      };
+    });
+}
 SCREENS.complaint = {
   html() {
     const C = B().complaint || { open: [] }, f = S.f.complaint = S.f.complaint || { tab: 'open', n: { id: '', src: 'CM Helpline', name: '', mobile: '', village: '', type: 'G', cat: CATS[0], cdate: today(), recv: today(), detail: '' } }, n = f.n;
     const sel = (id, opts, v) => `<select class="in" id="${id}">${opts.map((o) => { const [val, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
     return head('Complaints') + `<div class="wrap">${queuedNote('complaint')}<div class="seg"><button class="${f.tab === 'open' ? 'on' : ''}" data-t="open" type="button">Open (${C.open.length})</button><button class="${f.tab === 'new' ? 'on' : ''}" data-t="new" type="button">New complaint</button></div>
-      ${f.tab === 'open' ? (C.open.length ? `<div class="list">${C.open.map((c) => { const age = days(c.recv || c.cdate || today(), today()); return `<button class="li" data-c="${esc(c.id)}" type="button" style="text-align:left;cursor:pointer"><div class="row"><b class="sp">${esc(c.id)}</b>${c.type === 'G' && LIM('sla') != null && age > LIM('sla') ? `<span class="pill bad">Above ${LIM('sla') * 24} h</span>` : `<span class="pill">${age} day${age === 1 ? '' : 's'}</span>`}</div>
-        <div class="small">${esc(c.cat)} · ${esc(c.village || '—')}</div><div class="small mute">${esc(c.name)}${c.mobile ? ' · ' + esc(c.mobile) : ''} · received ${dmy(c.recv)}</div></button>`; }).join('')}</div>` : '<div class="empty">No open complaint</div>')
+      ${f.tab === 'new' && B().complaint_excel ? `<button class="btn full" data-a="xls" type="button" style="margin-bottom:10px">${ic('cloud', 18)} Upload an Excel sheet</button>` : ''}
+      ${f.tab === 'open' ? fld('Search', `<input class="in" id="cq" type="search" value="${esc(S.cq || '')}" placeholder="Name, phone, ID, village\u2026" autocomplete="off">`) + `<div id="chint">${cFound()}</div><div id="copen">${cOpenList()}</div>`
       : `<div class="card">${fld('Complaint / ticket ID', `<input class="in" id="cid" value="${esc(n.id)}">`)}<div class="two">${fld('Source', sel('csrc', SRC, n.src))}${fld('Type', sel('ctype', TYPES, n.type))}</div>
-        ${fld('Problem', sel('ccat', CATS, n.cat))}${fld('Village', `<button class="in" data-a="village" type="button" style="text-align:left">${esc(n.village || 'Pick the village…')}</button>`)}
+        ${n.src === OTHER ? fld('Which source?', `<input class="in" id="csrco" value="${esc(n.srcOther || '')}" placeholder="Write it here">`) : ''}
+        ${fld('Problem', sel('ccat', CATS, n.cat))}${n.cat === OTHER ? fld('What is the problem?', `<input class="in" id="ccato" value="${esc(n.catOther || '')}" placeholder="Write it here">`) : ''}${fld('Village', `<button class="in" data-a="village" type="button" style="text-align:left">${esc(n.village || 'Pick the village\u2026')}</button>`)}
         <div class="two">${fld('Complainant', `<input class="in" id="cnm" value="${esc(n.name)}">`)}${fld('Mobile', `<input class="in" id="cmo" type="tel" inputmode="numeric" value="${esc(n.mobile)}">`)}</div>
         <div class="two">${fld('Complaint date', `<input class="in" id="cdt" type="date" value="${esc(n.cdate)}" max="${today()}">`)}${fld('Received', `<input class="in" id="crc" type="date" value="${esc(n.recv)}" max="${today()}">`)}</div>
         ${fld('Details', `<textarea class="in" id="cde">${esc(n.detail)}</textarea>`)}<button class="btn pri full" data-a="save" type="button">Register complaint</button></div>`}</div>`;
   },
   bind(r) {
-    const f = S.f.complaint, n = f.n, map = { cid: 'id', csrc: 'src', ctype: 'type', ccat: 'cat', cnm: 'name', cmo: 'mobile', cdt: 'cdate', crc: 'recv', cde: 'detail' };
+    const f = S.f.complaint, n = f.n, map = { cid: 'id', csrc: 'src', ctype: 'type', ccat: 'cat', cnm: 'name', cmo: 'mobile', cdt: 'cdate', crc: 'recv', cde: 'detail', csrco: 'srcOther', ccato: 'catOther' };
     const upd = (e) => { const k = map[e.target.id]; if (k) n[k] = e.target.value; };
-    r.addEventListener('input', upd); r.addEventListener('change', upd);
+    r.addEventListener('input', upd);
+    // the box is not redrawn while it is being typed in, or the letter would take the keyboard with it
+    const cq = $('#cq', r);
+    if (cq) cq.oninput = () => { S.cq = cq.value;
+      const h = $('#chint', r), o = $('#copen', r);
+      if (h) h.innerHTML = cFound();
+      if (o) o.innerHTML = cOpenList();
+      paintRange('complaint'); };
+    // choosing Other - or moving away from it - opens or closes the box under that list
+    r.addEventListener('change', (e) => { upd(e); if (e.target.id === 'csrc' || e.target.id === 'ccat') { S.keepScroll = true; render(); } });
     r.addEventListener('click', async (e) => {
-      const t = e.target.closest('[data-t]'); if (t) { f.tab = t.dataset.t; render(); return; }
+      const t = e.target.closest('[data-t]'); if (t) { f.tab = t.dataset.t; S.cq = ''; render(); return; }
       const c = e.target.closest('[data-c]');
       if (c) {
         const x = ((B().complaint || {}).open || []).find((y) => y.id === c.dataset.c);
-        sheet('Complaint ' + x.id, `<div class="small mute" style="margin-bottom:10px">${esc(x.cat)} · ${esc(x.village || '')} · ${esc(x.name)}</div>
-          ${fld('Status', '<select class="in" id="rs"><option>Resolved</option><option>Closed</option><option>Assigned</option></select>')}${fld('Resolved on', `<input class="in" id="rd" type="date" value="${today()}" max="${today()}">`)}
-          ${fld('Resolution details', `<textarea class="in" id="rde">${esc(x.detail)}</textarea>`)}<button class="btn pri full" id="rb" type="button">Save</button>`, (el, close) => {
-          $('#rb', el).onclick = () => {
-            const st = $('#rs', el).value, d = { id: x.id, status: st, detail: $('#rde', el).value };
-            if (st !== 'Assigned') { if (!$('#rd', el).value) { toast('Enter the resolved date.', true); return; } d.res = $('#rd', el).value; }
-            close(); const C = B().complaint; if (C && st !== 'Assigned') C.open = C.open.filter((y) => y.id !== x.id); store.set(BKEY, S.boot); render();
-            enqueue('complaint', 'save_complaint', 'Complaint ' + x.id + ' · ' + st, d, []);
-          };
-        });
+        if (x) complaintSheet(x);
         return;
       }
       const a = e.target.closest('[data-a]'); if (!a) return;
+      if (a.dataset.a === 'xls') {
+        // the same reader the desk page uses: the sheet is read on the server and shown back first,
+        // and nothing is written until Import is pressed, so a wrong file costs nothing
+        const file = await new Promise((ok) => { const i = document.createElement('input'); i.type = 'file';
+          i.accept = '.xlsx,.xls,.csv'; i.onchange = () => ok(i.files[0] || null); i.click(); });
+        if (!file) return;
+        const was = a.innerHTML; a.disabled = true; a.textContent = 'Reading\u2026';
+        try {
+          const url = await uploadBlob(file, file.name);
+          const o = await api('water_supply_om.complaint_import_v3.read', { file_url: url });
+          const bad = (o.rows || []).filter((x) => !x.ok);
+          sheet(file.name, `<div class="small" style="margin-bottom:10px"><b>${o.ok}</b> complaint${o.ok === 1 ? '' : 's'} ready to import${o.skip ? ` \u00b7 <b>${o.skip}</b> row${o.skip === 1 ? '' : 's'} will be left out` : ''}. Nothing is saved until you press Import.</div>
+            ${bad.length ? `<div class="list">${bad.map((x) => `<div class="li"><div class="row"><b class="sp">${esc(x.id || '\u2014')}</b><span class="pill bad">left out</span></div><div class="small mute">${esc(x.why)}</div></div>`).join('')}</div>` : ''}
+            ${o.ok ? `<button class="btn pri full" id="xgo" type="button" style="margin-top:10px">Import ${o.ok} complaint${o.ok === 1 ? '' : 's'}</button>` : ''}`, (el, close) => {
+            const g = $('#xgo', el); if (!g) return;
+            g.onclick = async () => {
+              g.disabled = true; g.textContent = 'Importing\u2026';
+              try {
+                const r = await api('water_supply_om.complaint_import_v3.save', { rows: JSON.stringify(o.rows.filter((x) => x.ok)) });
+                close(); toast(`${r.saved} complaint${r.saved === 1 ? '' : 's'} imported${r.skipped ? ` \u00b7 ${r.skipped} left out` : ''}`, !r.saved);
+                await loadBoot(true).catch(() => {}); render();
+              } catch (err) { g.disabled = false; g.textContent = 'Import'; toast(err.message || 'Not imported.', true); }
+            };
+          });
+        } catch (err) { toast(err.message || 'The sheet could not be read.', true); }
+        a.disabled = false; a.innerHTML = was;
+        return;
+      }
       if (a.dataset.a === 'village') { const v = await pick('Village', B().villages || [], n.village); if (v) { n.village = v; render(); } }
       if (a.dataset.a === 'save') {
         if (!n.id.trim()) { toast('Enter the complaint / ticket ID.', true); return; }
+        if (n.src === OTHER && !String(n.srcOther || '').trim()) { toast('Write the other source.', true); return; }
+        if (n.cat === OTHER && !String(n.catOther || '').trim()) { toast('Write the other problem.', true); return; }
         if (!n.village) { toast('Pick the village.', true); return; }
-        const d = Object.assign({}, n, { id: n.id.trim(), status: 'Open' });
+        // the complaint keeps what was written in the Other box, not the word Other
+        const d = Object.assign({}, n, { id: n.id.trim(), status: 'Open',
+          src: n.src === OTHER ? String(n.srcOther).trim() : n.src,
+          cat: n.cat === OTHER ? String(n.catOther).trim() : n.cat });
+        delete d.srcOther; delete d.catOther;
         const C = B().complaint; if (C) C.open = C.open.concat([{ id: d.id, name: d.name, mobile: d.mobile, village: d.village, type: d.type, cat: d.cat, cdate: d.cdate, recv: d.recv, status: 'Open', detail: d.detail }]);
         store.set(BKEY, S.boot); S.f.complaint = null; go('home');
         enqueue('complaint', 'save_complaint', 'Complaint ' + d.id, d, []);
@@ -1244,9 +2006,9 @@ SCREENS.power = {
   html() {
     const P = B().power || { meters: [], today: {} }, f = S.f.power = S.f.power || { site: (P.meters[0] || {}).name, end: '', fail: '', func: 'Yes', remarks: '' };
     const m = P.meters.find((x) => x.name === f.site) || {}, t = (P.today || {})[m.name];
-    return head('Power', dmy(today())) + `<div class="wrap">${queuedNote('power')}<div class="card">
+    return head('Power', dmy(eday())) + `<div class="wrap">${queuedNote('power')}<div class="card">
       ${P.meters.length > 1 ? fld('Power meter', `<select class="in" id="pws">${P.meters.map((x) => `<option${x.name === m.name ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`) : `<div class="kv"><span>Meter</span><b>${esc(m.name || '—')}</b></div>`}
-      <div class="kv"><span>Last reading</span><b>${m.last ? fmt(m.last.v, 2) + ' · ' + dmy(m.last.date) : 'none yet'}</b></div>${t ? `<div class="kv"><span>Already entered today</span><b>${fmt(t.end, 2)} (${fmt(t.kwh, 2)} kWh)</b></div>` : ''}</div>
+      <div class="kv"><span>Last reading</span><b class="kv2">${m.last ? `<i>${dmy(m.last.date)}</i>${fmt(m.last.v, 2)}` : 'none yet'}</b></div>${t ? `<div class="kv"><span>Already entered today</span><b>${fmt(t.end, 2)} (${fmt(t.kwh, 2)} kWh)</b></div>` : ''}</div>
       <div class="card">${photoOn('power') ? `<div class="photo"><button class="btn sm" data-a="read" type="button">${ic('cam', 18)} Read from a photo</button></div><div id="ocr"></div>` : ''}
       ${m.last ? '' : fld('Start reading (the meter has no reading yet)', numIn('pw0', f.start || '', 'First reading'))}
       ${fld('Meter reading now (kWh)', numIn('pwe', f.end, '', true))}<div id="kwh"></div>
@@ -1268,7 +2030,7 @@ SCREENS.power = {
         const end = N(f.end); if (end == null) { toast('Type the meter reading.', true); return; }
         if (has(f.fail) && N(f.fail) < 0) { toast('Power failure hours cannot be negative.', true); return; }
         if (!m().last && !has(f.start)) { toast('Type the start reading (the meter has no reading yet).', true); return; }
-        const d = { date: today(), site: m().name, end, start: m().last ? null : N(f.start), fail: N(f.fail) || 0, func: f.func, remarks: f.remarks };
+        const d = { date: eday(), site: m().name, end, start: m().last ? null : N(f.start), fail: N(f.fail) || 0, func: f.func, remarks: f.remarks };
         S.f.power = null; go('home');
         enqueue('power', 'save_power', 'Power · ' + d.site + ' ' + plain(end), d, []);
       }

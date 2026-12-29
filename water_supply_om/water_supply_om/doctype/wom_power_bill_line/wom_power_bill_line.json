@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-07 16:42:01.163154",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "connection",
+  "consumer_no",
+  "kwh",
+  "surcharge",
+  "pf_surcharge",
+  "other_deductions",
+  "bill_file",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "connection",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Connection / meter",
+   "options": "WOM Power Meter"
+  },
+  {
+   "columns": 2,
+   "fieldname": "consumer_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Consumer no."
+  },
+  {
+   "columns": 2,
+   "fieldname": "kwh",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Units as per bill",
+   "precision": "3"
+  },
+  {
+   "columns": 2,
+   "fieldname": "surcharge",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Surcharge on outstanding (Rs)"
+  },
+  {
+   "fieldname": "pf_surcharge",
+   "fieldtype": "Currency",
+   "label": "PF surcharge (Rs)"
+  },
+  {
+   "fieldname": "other_deductions",
+   "fieldtype": "Currency",
+   "label": "Other deductions (Rs)"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  },
+  {
+   "columns": 1,
+   "fieldname": "bill_file",
+   "fieldtype": "Attach",
+   "in_list_view": 1,
+   "label": "Bill document"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 09:43:18.784540",
+ "modified_by": "Administrator",
+ "module": "Water Supply OM",
+ "name": "WOM Power Bill Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -12,7 +12,14 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate
 
-ALLOWED_ROLES = {"System Manager", "Water Supply OM Manager", "Water Supply OM User"}
+from water_supply_om.wom_roles import PageRoles
+
+ALLOWED_ROLES = PageRoles()
+# Who may use Water Supply O&M is read from the Page itself - its own roles and any Custom Role made
+# for it - instead of a list of names written here, so a role made later (WOM Intake / Pump / WTP
+# Operator, 04-12-2026) is not refused by the backend. Operators may open the page and see the data;
+# sync() saves with the user's own permissions, so each one can only write the DocTypes his role
+# allows (user, 02-12-2026).
 METER_KIND = {"Bulk Water Meter": "bwm", "OHT Meter": "oht", "Village Meter": "vm"}
 MINUS_TYPE = {"Meter KL": "kl", "Supplied of node": "sup"}
 SETTINGS_TO_C = {

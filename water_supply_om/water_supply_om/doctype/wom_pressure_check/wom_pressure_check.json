@@ -114,6 +114,15 @@
    "report": 1,
    "export": 1,
    "print": 1
+  },
+  {
+   "role": "WOM Plant Operator",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
   }
  ],
  "sort_field": "check_date",

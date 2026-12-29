@@ -3,7 +3,8 @@
 // Data comes from water_supply_om.service.bootstrap(); every change is sent back through service.sync().
 
 (function () {
-const API_BASE = "water_supply_om.service_v10."; // v10: a complaint of a village outside the list carries its name
+const API_BASE = "water_supply_om.service_v14."; // v14: a typed water quality test clears the lab report copy of that day. v12: v11, and every row carries its own record id so any list can offer Delete. v11: the backend check read from the page's own roles
+// (so an operator role made later is not refused - user, 04-12-2026); the lab, pump and Excel modules below go the same way
 const WOM_CSS = `/* Frappe's own chrome is hidden only while this page is open (body.wom-active) and its markup exists. */
 body.wom-active:has(.wom-app) .navbar,body.wom-active:has(.wom-app) .page-head,body.wom-active:has(.wom-app) .layout-side-section,
 body.wom-active:has(.wom-app) .body-sidebar-container{display:none!important}
@@ -104,6 +105,9 @@ html[data-theme="dark"] .wom-app{
 .wom-app .fld label{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:4px}
 .wom-app .fld .req{color:var(--bad);font-style:normal}
 .wom-app .fld .auto{font-size:10px;background:var(--brand-soft);color:var(--brand);border-radius:5px;padding:0 5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.wom-app .tbox{display:inline-flex;align-items:center;gap:6px}
+.wom-app .tbox select{min-width:76px;text-align:center}
+.wom-app .tbox b{opacity:.55;font-weight:700}
 .wom-app input,.wom-app select,.wom-app textarea{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:38px}
 .wom-app textarea{min-height:68px;resize:vertical}
 .wom-app input:focus,.wom-app select:focus,.wom-app textarea:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent);border-color:var(--brand)}
@@ -123,6 +127,12 @@ html[data-theme="dark"] .wom-app{
 .wom-app .btn.ghost{background:transparent}
 .wom-app .btn:disabled{opacity:.45;cursor:not-allowed}
 .wom-app .btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+/* the two buttons at the end of a register row: side by side, with air between them */
+.wom-app .cact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.wom-app .nw{white-space:nowrap}
+/* a row you can click to read the whole complaint */
+.wom-app tr.clk{cursor:pointer}
+.wom-app tr.clk:hover>td{background:rgba(127,127,127,.09)}
 .wom-app .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .wom-app .actions .note{margin-left:auto;font-size:12px;color:var(--muted)}
 /* badges */
@@ -139,6 +149,10 @@ html[data-theme="dark"] .wom-app{
 .wom-app .t th,.wom-app .t td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
 .wom-app .t tr:last-child td{border-bottom:0}
 .wom-app .t td.n,.wom-app .t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wom-app .rowact{display:inline-flex;gap:6px;align-items:center}
+.wom-app .t th.so{cursor:pointer;user-select:none}
+.wom-app .t th.so:hover{color:var(--ink)}
+.wom-app .t th.so .ar{margin-left:4px;opacity:.6;font-size:12px}
 .wom-app .t.rc th,.wom-app .t.rc td,.wom-app .t.rc td.n,.wom-app .t.rc th.n{text-align:center}
 .wom-app .pager select.pg-size{width:auto;height:32px;min-height:0;padding:0 8px;margin-left:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:12.5px}
 .wom-app .t tr.tot td{font-weight:700;background:var(--soft)}
@@ -425,8 +439,8 @@ html[data-theme="dark"] .wom-app{--bg:#0A0D13;--panel:#161A25;--ink:#E8EAF1;--in
 .wom-app .pu-tile.on{border-color:transparent;background:var(--ok);background:color-mix(in srgb,var(--ok) 85%,#000);box-shadow:0 6px 16px rgba(21,145,106,.30)}
 .wom-app .pu-tile.on b,.wom-app .pu-tile.on span,.wom-app .pu-tile.on i{color:var(--panel)}
 .wom-app .pu-tile.on span{opacity:.9}
-.wom-app .pu-tile.chg.on{outline:2px dashed var(--ok);outline-offset:3px}
-.wom-app .pu-tile.chg:not(.on){border-color:transparent;background:var(--bad);background:color-mix(in srgb,var(--bad) 85%,#000);box-shadow:0 6px 16px rgba(200,71,94,.30);outline:2px dashed var(--bad);outline-offset:3px}
+
+.wom-app .pu-tile.chg:not(.on){border-color:transparent;background:var(--bad);background:color-mix(in srgb,var(--bad) 85%,#000);box-shadow:0 6px 16px rgba(200,71,94,.30)}
 .wom-app .pu-tile.chg:not(.on) b,.wom-app .pu-tile.chg:not(.on) span,.wom-app .pu-tile.chg:not(.on) i{color:var(--panel)}
 .wom-app .pu-tile:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:2px}
 .wom-app .pu-tile.dis{opacity:.4;cursor:not-allowed}
@@ -471,6 +485,17 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const N=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
 const has=v=>v!==''&&v!=null&&isFinite(parseFloat(v));
 const fmt=(n,d=0)=>isFinite(n)?Number(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+/* A figure in a box reads the way it reads in the list: 1,36,17,801. The box keeps the commas, the
+   save takes them out, so only digits ever reach the server. The decimals a figure already has are
+   kept as they are - 0.992 stays 0.992, 11170.87 stays 11,170.87 - nothing is rounded away. */
+const numTxt=v=>{const t=String(v==null?'':v).replace(/,/g,'').trim();
+  if(t===''||!isFinite(t))return t;
+  return fmt(Number(t),Math.min((t.split('.')[1]||'').length,6))};
+const numRaw=v=>String(v==null?'':v).replace(/,/g,'').trim();
+/* Tidy the commas when he leaves the box, never while he is still typing in it. */
+function numBind(root,keys){(keys||[]).forEach(k=>{const e=$('[data-k="'+k+'"]',root);
+  if(e)e.addEventListener('blur',()=>{e.value=numTxt(e.value)})})}
+const numOut=(vals,keys)=>{const o=Object.assign({},vals);(keys||[]).forEach(k=>{if(k in o)o[k]=numRaw(o[k])});return o};
 const inr=(n,d=0)=>'₹'+fmt(n,d);
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -479,8 +504,12 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 const diffDays=(a,b)=>Math.round((parse(b)-parse(a))/86400000);
 const TODAY=iso(new Date());
 let ENTRY_DATE=TODAY;
-const canBackDate=()=>!!BOOT.can_manage;
-const dateInput=id=>'<input type="date" class="wom-entry-date"'+(id?' id="'+id+'"':'')+' value="'+ENTRY_DATE+'" max="'+TODAY+'"'+(canBackDate()?'':' readonly')+' aria-label="Entry date">';
+// back-dating follows WOM Settings “Back-dated entry allowed (days)”, the same rule the phone app uses:
+// below zero means no limit, 0 means today only, and a manager is never limited
+const backDays=()=>{const v=SET_F.back_entry_days;return has(v)?N(v):-1};
+const backMin=()=>{const d=backDays();return BOOT.can_manage||d<0?'':addDays(TODAY,-d)};
+const canBackDate=()=>!!BOOT.can_manage||backDays()!==0;
+const dateInput=id=>'<input type="date" class="wom-entry-date"'+(id?' id="'+id+'"':'')+' value="'+ENTRY_DATE+'" max="'+TODAY+'"'+(backMin()?' min="'+backMin()+'"':'')+(canBackDate()?'':' readonly')+' aria-label="Entry date">';
 const dateChip=()=>canBackDate()?'<label class="b '+(ENTRY_DATE===TODAY?'ok':'warn')+' wom-date-chip">'+(ENTRY_DATE===TODAY?'Date':'Back date')+' '+dateInput()+'</label>':'<span class="b ok">Current date · '+dmy(TODAY)+'</span>';
 const dayWord=d=>d===TODAY?'today':dmy(d);
 const dmy=s=>{if(!s)return '—';const a=s.split('-');return a[2]+'-'+a[1]+'-'+a[0]};
@@ -679,6 +708,15 @@ function useAvg(chem){const ds=Array.from(new Set(db.wtp.map(w=>w.date))).sort()
 
 /* ============ UI primitives ============ */
 const badge=(t,c)=>'<span class="b '+(c||'mute')+'">'+esc(t)+'</span>';
+/* The source shown under a complaint ID, squeezed onto one line: a source of two or more words
+   becomes its letters - CM Helpline -> CMHL, Village visit -> VLVS - while a one-word source
+   (Phone) is left as it is. The full wording stays in the tooltip. Nothing is listed here: the
+   short form is worked out from whatever the source says. */
+const srcShort=v=>{const t=String(v||'').trim();if(!t||t.indexOf(' ')<0)return t;
+  return t.split(/\s+/).map(w=>{const c=w.replace(/[^A-Za-z]/g,'');if(!c)return '';
+    if(c===c.toUpperCase())return c;                                  // CM, PHED - kept whole
+    const rest=c.slice(1).replace(/[aeiou]/gi,'');                    // first letter, then the first consonant after it
+    return (c[0]+(rest[0]||'')).toUpperCase()}).join('')};
 // rows a page in every list (10 / 25 / 50 / 100, chosen under a list and remembered); page:0 = not paged
 const PG_SIZES=[10,25,50,100];let PG=(()=>{try{const n=+localStorage.getItem('wom.pg');return PG_SIZES.indexOf(n)>=0?n:10}catch(e){return 10}})();
 const pgSticky=r=>!!r&&(r._tot||r.tot||/\btot\b/.test(r._cls||''));  // total rows stay on every page
@@ -687,20 +725,45 @@ function pgRows(rows,rowHTML,on){const body=rows.map(r=>rowHTML(r,'')),size=on&&
   const html=rows.map((r,i)=>{if(!size||pgSticky(r))return body[i];const j=k++;return rowHTML(r,' data-pg="'+Math.floor(j/size)+'"'+(j>=size?' hidden':''))}).join('');
   return {html,pager:size&&k>PG_SIZES[0]?pagerHTML(0,Math.ceil(k/size),k,size):''}}
 function table(cols,rows,opt){opt=opt||{};
+  // opt.ord names the filter bar above this list. The first column's heading is the switch:
+  // one click turns the rows round, and the small arrow says which way they are running.
+  const ordDesc=!opt.ord||rfDesc(opt.ord);
+  if(opt.ord&&!ordDesc)rows=rows.slice().reverse();
+  // the serial number always runs 1, 2, 3 down the page, whichever way the rows are turned
+  if(opt.ord)rows.forEach((r,i)=>{if(r&&r._n!=null)r._n=i+1});
   if(!rows.length)return '<div class="empty">'+(opt.empty||'No records yet')+'</div>';
-  const b=pgRows(rows,(r,a)=>'<tr class="'+(r._cls||'')+'"'+a+'>'+cols.map(c=>'<td class="'+(c.n?'n':'')+(c.cls?' '+c.cls(r):'')+'">'+c.f(r)+'</td>').join('')+'</tr>',opt.page!==0);
-  return '<div class="tw'+(opt.max?' maxh':'')+'"><table class="t"><thead><tr>'+cols.map(c=>'<th class="'+(c.n?'n':'')+'">'+(c.hh||esc(c.h))+'</th>').join('')+'</tr></thead><tbody>'+b.html+'</tbody></table></div>'+b.pager}
+  // c.w sets that column's width; r._attr hangs attributes on the row (a row you can click)
+  const b=pgRows(rows,(r,a)=>'<tr class="'+(r._cls||'')+'"'+a+(r._attr||'')+'>'+cols.map(c=>'<td class="'+(c.n?'n':'')+(c.cls?' '+c.cls(r):'')+'">'+c.f(r)+'</td>').join('')+'</tr>',opt.page!==0);
+  return '<div class="tw'+(opt.max?' maxh':'')+'"><table class="t"><thead><tr>'+cols.map((c,ci)=>{const so=!!opt.ord&&ci===0;
+    return '<th class="'+(c.n?'n':'')+(so?' so':'')+'"'+(c.w?' style="width:'+c.w+'"':'')+(so?' data-ord="'+opt.ord+'" title="Click to turn the list round"':'')+'>'+(c.hh||esc(c.h))+(so?' <span class="ar">'+(ordDesc?'\u2193':'\u2191')+'</span>':'')+'</th>'}).join('')+'</tr></thead><tbody>'+b.html+'</tbody></table></div>'+b.pager}
 // pager under a paged table: first, last and the pages around the current one
 // filters above the recent lists: date from / to (by default the 1st of this month to today) and up to two list-specific selects (x, y); a change redraws the list
-function rfBar(id,sels){return '<div class="toolbar rf" id="'+id+'"><div class="fld"><label>From</label><input type="date" data-rf="from" max="'+TODAY+'" value="'+TODAY.slice(0,8)+'01"></div><div class="fld"><label>To</label><input type="date" data-rf="to" max="'+TODAY+'" value="'+TODAY+'"></div>'+
+function rfBar(id,sels,q){return '<div class="toolbar rf" id="'+id+'"><div class="fld"><label>From</label><input type="date" data-rf="from" max="'+TODAY+'" value="'+TODAY.slice(0,8)+'01"></div><div class="fld"><label>To</label><input type="date" data-rf="to" max="'+TODAY+'" value="'+TODAY+'"></div>'+
   (sels||[]).map((x,i)=>'<div class="fld"><label>'+esc(x.l)+'</label><select data-rf="'+(i?'y':'x')+'"><option value="">All</option>'+x.o.map(o=>'<option value="'+esc(o.v)+'">'+esc(o.l)+'</option>').join('')+'</select></div>').join('')+
+  (q?'<div class="fld" style="min-width:230px;flex:1 1 230px"><label for="'+id+'Q">Search</label><input type="search" id="'+id+'Q" data-rf="q" placeholder="'+esc(typeof q==='string'?q:'Name, phone, ID, village\u2026')+'" autocomplete="off"></div>':'')+
   '<div class="fld"><button class="btn sm" type="button" data-rf="clear">Clear</button></div></div>'}
+/* One box that looks through the whole row. Every word typed must turn up somewhere in it, in any
+   order, so "ram simra" finds Ram of Simra Bhata. Case and spacing do not matter. */
+const rfQ=id=>String(rfv(id,'q')||'').toLowerCase().split(/\s+/).filter(Boolean);
+const rfHit=(words,hay)=>{if(!words.length)return true;hay=String(hay).toLowerCase();return words.every(w=>hay.indexOf(w)>=0)};
 const rfv=(id,k)=>{const e=$('#'+id+' [data-rf="'+k+'"]');return e?e.value:''};
+// Which way every list runs. Newest first until the man clicks a first column's heading, and
+// the choice is kept for his next visit. RUNS holds each list's own redraw, so a click on one
+// heading asks that one list to paint itself again and leaves the rest alone.
+let ORD=(function(){try{return localStorage.getItem('wom.ord')==='asc'?'asc':'desc'}catch(e){return 'desc'}})();
+const RUNS={};
+const rfDesc=()=>ORD!=='asc';
+function ordFlip(id){ORD=ORD==='asc'?'desc':'asc';try{localStorage.setItem('wom.ord',ORD)}catch(e){}
+  const r=RUNS[id];if(r)r()}
 // no From / To date = no data
 const rfNoDates=id=>!rfv(id,'from')||!rfv(id,'to');
 const rfEmpty=id=>rfNoDates(id)?'Pick the From and To dates':'Nothing matches the filter';
 function rfRows(id,arr,dateOf,pred){if(rfNoDates(id))return [];let f=rfv(id,'from'),t=rfv(id,'to');if(f>t)[f,t]=[t,f];return arr.filter(e=>{const d=dateOf(e);return d>=f&&d<=t&&(!pred||pred(e))})}
-function rfBind(id,run){const el=$('#'+id);if(!el)return;el.addEventListener('change',()=>run());
+function rfBind(id,run){const el=$('#'+id);if(!el)return;RUNS[id]=run;
+  el.addEventListener('change',()=>run());
+  // the search box filters while he types, a breath after the last letter
+  let qt=null;el.addEventListener('input',e=>{if(!e.target.dataset||e.target.dataset.rf!=='q')return;
+    clearTimeout(qt);qt=setTimeout(run,180)});
   el.addEventListener('click',e=>{if(e.target.dataset.rf!=='clear')return;$$('input[data-rf],select[data-rf]',el).forEach(x=>x.value='');run()})}
 function pagerHTML(p,n,total,size){const nums=[];for(let i=0;i<n;i++){if(i===0||i===n-1||Math.abs(i-p)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
   return '<div class="pager" data-n="'+n+'" data-total="'+total+'" data-size="'+size+'"><span class="pg-info">'+(p*size+1)+'–'+Math.min(total,(p+1)*size)+' of '+total+'</span>'+
@@ -719,18 +782,52 @@ function arrTable(head,rows,opt){opt=opt||{};
   const isNum=s=>typeof s==='number'||/^[\d,.\-₹% ]+$/.test(String(s));
   const b=pgRows(rows,(r,a)=>'<tr class="'+(r._tot?'tot':'')+'"'+a+'>'+r.map(c=>'<td class="'+(isNum(c)?'n':'')+'">'+(c&&c.html?c.html:esc(c))+'</td>').join('')+'</tr>',opt.page!==0);
   return '<div class="tw maxh"><table class="t"><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+b.html+'</tbody></table></div>'+b.pager}
+// A time box: two dropdowns instead of the browser's clock picker. On a phone the wheel is a far
+// bigger target for a finger, and because the hours run 00-23 there is no AM/PM half to leave on
+// the wrong side - 11 in the morning can no longer be saved as 11 at night (user, 26-12-2026).
+// The hidden input holds "HH:MM" and is what the rest of the page reads and writes, so nothing
+// that used the old input had to change.
+const TB_H=[],TB_M=[];
+for(let i=0;i<24;i++)TB_H.push(('0'+i).slice(-2));
+for(let i=0;i<60;i++)TB_M.push(('0'+i).slice(-2));
+// "7:05", "07:05" and "07:05:00" all mean the same moment; a stored Time can arrive in any
+// of those shapes, so take them all and hand back "HH:MM". Anything else gives an empty box.
+const tbVal=v=>{const m=String(v==null?'':v).trim().match(/^(\d{1,2}):([0-5]\d)(?::[0-5]\d)?$/);
+  return m&&+m[1]<24?('0'+m[1]).slice(-2)+':'+m[2]:''};
+function timeBox(attr,v,labelId,aria){v=tbVal(v);
+  const o=(a,sel)=>'<option value=""'+(sel?'':' selected')+'>--</option>'+a.map(x=>'<option value="'+x+'"'+(x===sel?' selected':'')+'>'+x+'</option>').join('');
+  const lab=aria?esc(aria)+' \u2014 ':'';
+  return '<span class="tbox"><select class="tb-h"'+(labelId?' id="'+labelId+'"':'')+' aria-label="'+lab+'Hour">'+o(TB_H,v.slice(0,2))+'</select>'+
+    '<b>:</b><select class="tb-m" aria-label="'+lab+'Minute">'+o(TB_M,v.slice(3,5))+'</select>'+
+    '<input type="hidden" '+attr+' value="'+v+'"></span>'}
+// a dropdown moved: write the hidden input, then tell whatever is listening that it changed
+ROOT.addEventListener('change',e=>{const el=e.target;
+  if(!el.classList||!(el.classList.contains('tb-h')||el.classList.contains('tb-m')))return;
+  const b=el.closest('.tbox');if(!b)return;
+  const hid=b.querySelector('input'),h=b.querySelector('.tb-h').value,m=b.querySelector('.tb-m').value;
+  hid.value=h&&m?h+':'+m:'';
+  hid.dispatchEvent(new Event('change',{bubbles:true}))});
+// putting a time into a box from the code; the dropdowns follow
+function tbSet(hid,v){if(!hid)return;v=tbVal(v);hid.value=v;
+  const b=hid.closest&&hid.closest('.tbox');if(!b)return;
+  b.querySelector('.tb-h').value=v.slice(0,2);b.querySelector('.tb-m').value=v.slice(3,5)}
+// a click on a sortable heading turns that one list round
+ROOT.addEventListener('click',e=>{const th=e.target&&e.target.closest&&e.target.closest('th[data-ord]');
+  if(th)ordFlip(th.dataset.ord)});
 function fieldHTML(f,val){
   if(f.sec)return '<div class="sec">'+esc(f.sec)+'</div>';
   const id='f_'+f.k,v=val==null?'':val;let c;
   if(f.t==='select')c='<select id="'+id+'" data-k="'+f.k+'">'+(f.blank===false?'':'<option value="">Select…</option>')+f.o.map(o=>{const ov=typeof o==='object'?o.v:o,ol=typeof o==='object'?o.l:o;return '<option value="'+esc(ov)+'"'+(String(ov)===String(v)?' selected':'')+'>'+esc(ol)+'</option>'}).join('')+'</select>';
   else if(f.t==='textarea')c='<textarea id="'+id+'" data-k="'+f.k+'" placeholder="'+esc(f.ph||'')+'">'+esc(v)+'</textarea>';
   else if(f.t==='calc')c='<input id="'+id+'" data-k="'+f.k+'" class="calc" readonly tabindex="-1" value="'+esc(v)+'" placeholder="Auto">';
+  else if(f.t==='time')c=timeBox('data-k="'+f.k+'"',v,id,f.l);
   else c='<input id="'+id+'" data-k="'+f.k+'" type="'+(f.t||'text')+'"'+(f.step?' step="'+f.step+'"':'')+(f.min!=null?' min="'+f.min+'"':'')+(f.ro||f.lock?' readonly':'')+' value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'"'+(f.list?' list="'+f.list+'"':'')+'>';
   return '<div class="fld '+(f.w||'')+'"><label for="'+id+'">'+esc(f.l)+(f.req?' <i class="req">*</i>':'')+(f.t==='calc'?'<span class="auto">auto</span>':'')+(f.ro?'<span class="auto">fetched</span>':'')+(f.lock?'<span class="auto today">today only</span>':'')+'</label>'+c+(f.help?'<div class="help">'+f.help+'</div>':'')+'</div>'}
 function mountForm(root,fields,init,hook){
   root.innerHTML='<div class="fgrid">'+fields.map(f=>fieldHTML(f,init&&init[f.k])).join('')+'</div>';
   const el=k=>$('[data-k="'+k+'"]',root);
-  const api={refresh:()=>{if(hook)hook(api,null)},get:k=>el(k)?el(k).value:'',set:(k,v)=>{if(el(k))el(k).value=v==null?'':v},
+  const api={refresh:()=>{if(hook)hook(api,null)},get:k=>el(k)?el(k).value:'',
+    set:(k,v)=>{const e=el(k);if(!e)return;if(e.closest&&e.closest('.tbox'))tbSet(e,v);else e.value=v==null?'':v},
     vals:()=>{const o={};$$('[data-k]',root).forEach(e=>o[e.dataset.k]=e.value);return o},
     check:()=>{let ok=true;fields.forEach(f=>{if(f.req){const e=el(f.k),bad=!e.value;e.classList.toggle('err',bad);if(bad)ok=false}});return ok}};
   const run=ev=>{if(hook)hook(api,ev&&ev.target&&ev.target.dataset?ev.target.dataset.k:null);if(ev&&ev.target&&ev.target.classList)ev.target.classList.remove('err')};
@@ -738,6 +835,16 @@ function mountForm(root,fields,init,hook){
   if(hook)hook(api,null);return api}
 function head(id){return ''}
 const todayNote='';
+// The clock, and the time a dated entry opens with: what is already saved for that day, else the
+// clock when the entry is for today, else blank - a back-dated entry must not be stamped with the
+// time of day it happens to be typed. Left blank at save, the clock is used, as it always was.
+const hmNow=()=>new Date().toTimeString().slice(0,5);
+// The time the entry screens open at, as the office set it in WOM Settings ("Time the entry
+// screens open with"). Nothing set there, or something that is not a time, falls back to the
+// clock, so the screens keep working whatever is typed in the setup.
+const defHM=()=>{const m=String(SET_F.default_entry_time||'').trim().match(/^(\d{1,2}):(\d{2})$/);
+  return m&&+m[1]<24&&+m[2]<60?('0'+m[1]).slice(-2)+':'+m[2]:hmNow()};
+const entryHM=(d,saved)=>saved||defHM();
 function hint(el,msg,cls){el.innerHTML=msg?'<div class="hint '+cls+'">'+msg+'</div>':''}
 function kpi(l,v,s,u){return '<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+(u?'<small>'+u+'</small>':'')+'</div><div class="s">'+(s||'&nbsp;')+'</div></div>'}
 const ymOK=s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s||'')&&s<=mk(TODAY);
@@ -798,6 +905,19 @@ function meterImg(value,label){
   return c.toDataURL('image/png')}
 
 /* ============ Dashboard ============ */
+/* Which Dashboard figures a man may see: only the ones worked out from entries he may make himself.
+   A System Manager, a Water Supply OM Manager or a Water Supply OM User sees them all - the same rule
+   the phone app uses (user, 04-12-2026). */
+const DASH_DT={intake:'WOM Intake Reading',wtp:'WOM WTP Entry',wq:'WOM Water Quality Test',
+  flow:'WOM Flow Reading',pressure:'WOM Pressure Check',complaint:'WOM Complaint',power:'WOM Power Reading'};
+const DASH_FULL=(function(){const R=(window.frappe&&frappe.user_roles)||[];
+  return ['System Manager','Water Supply OM Manager','Water Supply OM User'].some(function(r){return R.indexOf(r)>=0})})();
+const canMake=function(k){const C=(window.frappe&&frappe.boot&&frappe.boot.user&&frappe.boot.user.can_create)||[];
+  return C.indexOf(DASH_DT[k])>=0};
+// a card is shown when the man may make every kind of entry it is worked out from
+const see=function(){const ks=[].slice.call(arguments);return DASH_FULL||ks.every(canMake)};
+const dashAny=function(){return ['intake','wtp','flow','power','complaint'].some(function(k){return see(k)})};
+
 function pDash(v){
   const rd=latestDate(),md=monthData(mk(rd)),NV=VILLAGES.length;
   const raw=dayKL(db.raw,rd),wtp=dayKL(db.wtp,rd),kwh=sum(db.power.filter(e=>e.date===rd),e=>e.kwh),guar=guarKwh(raw,wtp),loss=lossPct(raw,wtp)||0;
@@ -810,27 +930,183 @@ function pDash(v){
   const lossDays=db.wtp.filter(w=>w.date>since&&N(w.kl)>0&&lossPct(w.raw,w.kl)>C.treatAllow).length,reo=CHEMS.filter(c=>stockNow(c.id)<c.reorder).length;
   const t=TODAY,cnt=o=>o?Object.keys(o).length:0,nraw=db.raw.filter(e=>e.date===t).length,w=db.wtp.find(x=>x.date===t),qq=w&&w.q||{};
   const nTests=db.wq.filter(x=>x.date===t).length,qDone=nTests>0;
-  const items=[['Intake water readings ('+nraw+'/'+RAW_METERS.length+')',nraw>=RAW_METERS.length,'intake'],['WTP · water quality ('+nTests+' test'+(nTests===1?'':'s')+')',qDone,'wtpq'],['WTP · clear water reading',!!(w&&N(w.kl)>0),'wtpq'],['WTP · chemical dosing',!!(w&&w.dosing&&w.dosing.length),'wtpc'],
-    ['Flow meter readings ('+cnt(db.flow[t])+'/'+NET.length+')',cnt(db.flow[t])>=NET.length,'flow'],['Power meter reading',db.power.some(e=>e.date===t),'power']];
-  v.innerHTML=
-   
-   '<div class="row k4">'+kpi('Intake water ('+RAWN()+')',fmt(raw),dmy(rd),'KL')+
-     kpi('Clear water (WTP)',fmt(wtp),raw?'Treatment loss '+(loss>C.treatAllow?'<b style="color:var(--bad)">'+fmt(loss,1)+'%</b>':fmt(loss,1)+'%')+' · allowed '+C.treatAllow+'%':'','KL')+
-     kpi('Supply per head (MTD)',fmt(lpcd,0),'Benchmark '+C.ufwBase+' LPCD · minimum '+C.lpcdMin,'LPCD')+
-     kpi('Power vs guaranteed',fmt(kwh),'Guaranteed '+fmt(guar)+' kWh → '+(kwh>guar?'<b style="color:var(--bad)">excess '+fmt(kwh-guar)+'</b>':'<b style="color:var(--ok)">within limit</b>'),'kWh')+'</div>'+
-   '<div class="row k4">'+kpi('Villages supplied',served+'<small>/ '+NV+'</small>',dmy(rd))+
-     kpi('Water to villages',fmt(vtot),dmy(rd),'KL')+
-     kpi('Open complaints',open.length,late?'<b style="color:var(--bad)">'+late+' beyond 48 hours</b>':'none overdue')+
-     kpi('Alerts · last 7 days',clLow+lossDays+reo,clLow+' chlorine < '+LIM('clMin')+' ppm · '+lossDays+' loss > '+C.treatAllow+'% · '+reo+' stock to re-order')+'</div>'+
-   '<div class="cols2"><div><div class="card"><h3>Water chain — '+dmy(rd)+'</h3><div class="chain">'+
+  const items=[['Intake water readings ('+nraw+'/'+RAW_METERS.length+')',nraw>=RAW_METERS.length,'intake','intake'],['WTP · water quality ('+nTests+' test'+(nTests===1?'':'s')+')',qDone,'wtpq','wq'],['WTP · clear water reading',!!(w&&N(w.kl)>0),'wtpq','wtp'],['WTP · chemical dosing',!!(w&&w.dosing&&w.dosing.length),'wtpc','wtp'],
+    ['Flow meter readings ('+cnt(db.flow[t])+'/'+NET.length+')',cnt(db.flow[t])>=NET.length,'flow','flow'],['Power meter reading',db.power.some(e=>e.date===t),'power','power']].filter(function(i){return see(i[3])});  // only the entries this man makes himself
+  // every figure below is shown only to a man who makes the entries it is worked out from
+  const k1=[see('intake')?kpi('Intake water ('+RAWN()+')',fmt(raw),dmy(rd),'KL'):'',
+    see('wtp')?kpi('Clear water (WTP)',fmt(wtp),raw?'Treatment loss '+(loss>C.treatAllow?'<b style="color:var(--bad)">'+fmt(loss,1)+'%</b>':fmt(loss,1)+'%')+' · allowed '+C.treatAllow+'%':'','KL'):'',
+    see('flow')?kpi('Supply per head (MTD)',fmt(lpcd,0),'Benchmark '+C.ufwBase+' LPCD · minimum '+C.lpcdMin,'LPCD'):'',
+    see('power')?kpi('Power vs guaranteed',fmt(kwh),'Guaranteed '+fmt(guar)+' kWh → '+(kwh>guar?'<b style="color:var(--bad)">excess '+fmt(kwh-guar)+'</b>':'<b style="color:var(--ok)">within limit</b>'),'kWh'):''].join('');
+  const k2=[see('flow')?kpi('Villages supplied',served+'<small>/ '+NV+'</small>',dmy(rd)):'',
+    see('flow')?kpi('Water to villages',fmt(vtot),dmy(rd),'KL'):'',
+    see('complaint')?kpi('Open complaints',open.length,late?'<b style="color:var(--bad)">'+late+' beyond 48 hours</b>':'none overdue'):'',
+    see('wtp','wq')?kpi('Alerts · last 7 days',clLow+lossDays+reo,clLow+' chlorine < '+LIM('clMin')+' ppm · '+lossDays+' loss > '+C.treatAllow+'% · '+reo+' stock to re-order'):''].join('');
+  const chain=!see('intake','wtp','flow')?'':'<div class="card"><h3>Water chain — '+dmy(rd)+'</h3><div class="chain">'+
      '<div class="node"><div class="nl">Intake water</div><div class="nv">'+fmt(raw)+'</div><div class="ns">KL · '+RAWN()+'</div></div><div class="arrow">→</div>'+
      '<div class="node"><div class="nl">WTP</div><div class="nv">'+fmt(wtp)+'</div><div class="ns">KL</div></div><div class="arrow">→</div>'+
      '<div class="node"><div class="nl">'+ZONES.length+' zones</div><div class="nv">'+(zin==null?'—':fmt(zin))+'</div><div class="ns">KL</div></div><div class="arrow">→</div>'+
      '<div class="node"><div class="nl">'+NV+' villages</div><div class="nv">'+fmt(vtot)+'</div><div class="ns">KL · '+served+' got water</div></div></div>'+
-     (zin&&wtp?'<div class="hint info">Clear water sent to the zones: <b>'+fmt(zin)+' of '+fmt(wtp)+' KL</b> — transmission loss '+fmt(wtp-zin)+' KL ('+fmt((wtp-zin)/wtp*100,1)+'%).</div>':'')+'</div>'+
-   '<div class="card"><h3>Intake vs clear water — last 14 days</h3>'+barChart()+'<div class="legend"><span><i style="background:var(--brand)"></i>Intake water ('+RAWN()+')</span><span><i style="background:var(--teal)"></i>Clear water (WTP)</span></div></div></div>'+
-   '<div><div class="card"><h3>Today’s site entries <span class="sp b mute">'+dmy(t)+'</span></h3>'+items.map(i=>'<div class="chk"><span class="dot '+(i[1]?'ok':'pend')+'">'+(i[1]?'✓':'!')+'</span><span>'+i[0]+'</span><a href="#'+i[2]+'">'+(i[1]?'View':'Enter')+' →</a></div>').join('')+'</div>'+
-   '<div class="card"><h3>Open complaints <a class="sp btn sm" href="#complaint">All</a></h3>'+(open.length?table([{h:'ID',f:c=>esc(c.id)},{h:'Village',f:c=>esc(cVil(c).name)},{h:'Age',f:c=>{const a=diffDays(c.recv,TODAY),tx=a+(a===1?' day':' days');return events(c)?badge(tx+' · overdue','bad'):badge(tx,'ok')}}],open.slice(0,6)):'<div class="empty">No open complaints</div>')+'</div></div></div>'}
+     (zin&&wtp?'<div class="hint info">Clear water sent to the zones: <b>'+fmt(zin)+' of '+fmt(wtp)+' KL</b> — transmission loss '+fmt(wtp-zin)+' KL ('+fmt((wtp-zin)/wtp*100,1)+'%).</div>':'')+'</div>';
+  const chart=!see('intake','wtp')?'':'<div class="card"><h3>Intake vs clear water — last 14 days</h3>'+barChart()+'<div class="legend"><span><i style="background:var(--brand)"></i>Intake water ('+RAWN()+')</span><span><i style="background:var(--teal)"></i>Clear water (WTP)</span></div></div>';
+  const today=!items.length?'':'<div class="card"><h3>Today’s site entries <span class="sp b mute">'+dmy(t)+'</span></h3>'+items.map(i=>'<div class="chk"><span class="dot '+(i[1]?'ok':'pend')+'">'+(i[1]?'✓':'!')+'</span><span>'+i[0]+'</span><a href="#'+i[2]+'">'+(i[1]?'View':'Enter')+' →</a></div>').join('')+'</div>';
+  const cmp=!see('complaint')?'':'<div class="card"><h3>Open complaints <a class="sp btn sm" href="#complaint">All</a></h3>'+(open.length?table([{h:'ID',f:c=>esc(c.id)},{h:'Village',f:c=>esc(cVil(c).name)},{h:'Age',f:c=>{const a=diffDays(c.recv,TODAY),tx=a+(a===1?' day':' days');return events(c)?badge(tx+' · overdue','bad'):badge(tx,'ok')}}],open.slice(0,6)):'<div class="empty">No open complaints</div>')+'</div>';
+  const left=chain+chart,right=today+cmp;
+  v.innerHTML=(k1?'<div class="row k4">'+k1+'</div>':'')+(k2?'<div class="row k4">'+k2+'</div>':'')+
+   (left||right?'<div class="cols2"><div>'+left+'</div><div>'+right+'</div></div>':'')+
+   (k1||k2||left||right?'':'<div class="card"><div class="empty">Your user makes its own entries only — there are no figures here for it. Open your entry page from the menu on the left.</div></div>')}
+
+/* ============ Masters: add, change and remove ============
+   One editable grid per master (zones, villages, meters), served by masters_v1. The grid holds every
+   row as it stands plus one blank row at the end, and Save sends the lot, so nothing typed is lost
+   when one row is wrong. A row is removed only once nothing points at it; the server says what does.
+   A village may name a zone and a meter as it is created: then its flow-chain row is made in the same
+   call, because a village that is not on the chain never shows any water. */
+// masters_v1.options(): every master row as the database holds it, fetched when a grid is first opened
+let MOPT={};
+const mgLoad=()=>API.mast('options').then(o=>{MOPT=o||{};return MOPT});
+const mgEsc=v=>esc(String(v==null?'':v));
+function mgCell(c,r){
+  const v=r[c.k]==null?'':r[c.k];
+  if(c.newOnly&&r._id)return '<span class="help">—</span>';
+  if(c.t==='select')return '<select data-k="'+c.k+'" aria-label="'+mgEsc(c.h)+'"><option value=""></option>'+
+    c.o().map(o=>'<option value="'+mgEsc(o.v)+'"'+(String(o.v)===String(v)?' selected':'')+'>'+mgEsc(o.l)+'</option>').join('')+'</select>';
+  if(c.t==='check')return '<input type="checkbox" data-k="'+c.k+'"'+(v?' checked':'')+' aria-label="'+mgEsc(c.h)+'">';
+  if(c.t==='minus')return '<input type="hidden" data-k="'+c.k+'" value="'+mgEsc(JSON.stringify(v||[]))+'">'+
+    '<span class="mg-min">'+mgMinusText(v)+'</span> <button class="btn sm" data-mgmin="1" type="button">Change</button>';
+  return '<input data-k="'+c.k+'" type="'+(c.t||'text')+'"'+(c.t==='number'?' step="'+(c.step||'1')+'" min="'+(c.min==null?0:c.min)+'"':'')+
+    ' value="'+mgEsc(v)+'" placeholder="'+mgEsc(c.ph||'')+'" style="width:'+(c.w||130)+'px" aria-label="'+mgEsc(c.h)+'"'+(c.list?' list="'+c.list+'"':'')+'>';}
+const mgRowHTML=(sp,r,i)=>'<tr data-mg="'+i+'" data-id="'+mgEsc(r._id||'')+'">'+sp.cols.map(c=>'<td'+(c.n?' class="n"':'')+'>'+mgCell(c,r)+'</td>').join('')+
+  '<td>'+(r._id?'<button class="btn sm" data-mgdel="'+mgEsc(r._id)+'" type="button">Remove</button>':'<span class="help">new</span>')+'</td></tr>';
+function mgHTML(sp){const rows=sp.rows();
+  return '<div class="card"><div class="toolbar" style="align-items:center;margin-bottom:8px"><h3 style="margin:0">'+mgEsc(sp.title)+'</h3>'+
+    '<button class="btn sm" id="mgAdd" type="button" style="margin-left:auto">+ Add row</button></div>'+
+    (sp.note?'<div class="hint info" style="margin-bottom:10px">'+sp.note+'</div>':'')+(sp.box?sp.box():'')+
+    '<datalist id="mgVil">'+(MOPT.villages||[]).map(n=>'<option value="'+mgEsc(n)+'">').join('')+'</datalist>'+
+    '<div class="tw maxh"><table class="t"><thead><tr>'+sp.cols.map(c=>'<th'+(c.n?' class="n"':'')+'>'+mgEsc(c.h)+'</th>').join('')+'<th></th></tr></thead><tbody id="mgBody">'+
+    rows.concat([Object.assign({_id:''},sp.blank())]).map((r,i)=>mgRowHTML(sp,r,i)).join('')+'</tbody></table></div>'+
+    '<div class="actions"><button class="btn pri" id="mgSave" type="button">Save</button><button class="btn" id="mgDone" type="button">Close</button></div></div>';}
+// every row of the grid as the server wants it; a blank new row is left out
+function mgRead(sp){const out=[];
+  $$('#mgBody tr[data-mg]').forEach(tr=>{const r={_id:tr.dataset.id||''};
+    $$('[data-k]',tr).forEach(e=>r[e.dataset.k]=e.type==='checkbox'?(e.checked?1:0):e.value.trim());
+    if(!r._id&&!String(r[sp.key]||'').trim())return;   // the blank row at the end: nothing typed, nothing sent
+    out.push(r)});
+  return out;}
+// the message Frappe puts in the failed call, without its markup
+function mgErr(e){let m='';try{m=(e&&e._server_messages)?JSON.parse(e._server_messages).map(x=>{try{return JSON.parse(x).message}catch(q){return x}}).join(' '):''}catch(q){m=''}
+  return String(m||(e&&e.message)||'').replace(/<[^>]+>/g,'').trim();}
+function mgWire(sp,tab){
+  const redraw=msg=>{toast(msg);API.next=['masters',tab];API.reload&&API.reload()};
+  $('#mgAdd').onclick=()=>{const n=$$('#mgBody tr[data-mg]').length;
+    $('#mgBody').insertAdjacentHTML('beforeend',mgRowHTML(sp,Object.assign({_id:''},sp.blank()),n));
+    const e=$('#mgBody tr:last-child [data-k]');if(e)e.focus()};
+  $('#mgDone').onclick=()=>{API.next=['masters',tab];API.reload&&API.reload()};
+  $('#mgSave').onclick=()=>{const b=$('#mgSave'),rows=mgRead(sp);
+    if(!rows.length){toast('Nothing to save.');return}
+    const bad=sp.check?sp.check(rows):'';if(bad){toast(bad,1);return}
+    b.disabled=true;b.textContent='Saving…';
+    API.mast(sp.api,{rows:JSON.stringify(rows.map(sp.pack))})
+      .then(r=>{const made=(r&&r.created||[]).length,ch=(r&&r.renamed||[]).length,sv=((r&&r.saved)||[]).length,un=(r&&r.unchanged)||0;
+        /* a row the grid sent back unchanged is no longer written (masters_v2), so say so instead of a bare 'Saved' */
+        redraw(made?made+' added · saved':ch?'Saved — the flow chain was renamed too':(!sv&&un)?'Nothing was changed, so nothing was written':'Saved'+(un?' · '+un+' row'+(un===1?'':'s')+' left as they were':''))})
+      .catch(e=>{b.disabled=false;b.textContent='Save';toast(mgErr(e)||'Not saved — check the rows.',1)})};
+  if($('#mnClose')){$('#mnClose').onclick=()=>{$('#mnBox').hidden=true};
+    $('#mgBody').addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mgmin]');
+      if(b)mgMinusOpen(b.closest('tr'))})}
+  $('#mgBody').addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-mgdel]');if(!b)return;
+    const name=b.dataset.mgdel;b.disabled=true;
+    API.mast('used_by',{doctype:sp.dt,name:name}).then(r=>{const u=(r&&r.used)||[];
+      if(u.length){b.disabled=false;toast(name+' is still used by '+u.join(' · ')+'.',1);return}
+      if(!confirm(name+' will be removed. Carry on?')){b.disabled=false;return}
+      return API.mast('remove',{doctype:sp.dt,name:name}).then(()=>redraw(name+' removed'))})
+      .catch(e=>{b.disabled=false;toast(mgErr(e)||'It could not be removed.',1)})});}
+const mgZoneOpts=()=>(MOPT.zones||[]).map(z=>({v:z.id,l:'Zone '+z.no+' · '+z.name}));
+const mgMeterLabel=m=>m.key+(m.label?' · '+m.label:'')+(m.loc?' · '+m.loc:'')+(m.active?'':' · not in use');
+const mgMeterOpts=()=>(MOPT.meter_rows||[]).filter(m=>m.active).map(m=>({v:m.key,l:mgMeterLabel(m)}));
+// the chain lists every meter, active or not: a chain row may sit on one that is out of use (R49L3 does; it reads 0 KL)
+const mgMeterAll=()=>(MOPT.meter_rows||[]).map(m=>({v:m.key,l:mgMeterLabel(m)}));
+const MGRID={
+  zones:{title:'Zones',api:'save_zones',dt:'WOM Zone',key:'name',
+    note:'A zone is named after its number, so changing the number renames it — its meters and flow-chain rows follow by themselves.',
+    cols:[{k:'no',h:'Zone no.',t:'number',w:90,n:1},{k:'name',h:'Zone name',w:260}],
+    rows:()=>(MOPT.zones||[]).map(z=>({_id:z.id,no:z.no,name:z.name})),
+    blank:()=>({no:Math.max.apply(null,[0].concat((MOPT.zones||[]).map(z=>z.no)))+1,name:''}),
+    check:rs=>{const n=rs.map(r=>String(r.no));return n.some((x,i)=>n.indexOf(x)!==i)?'Two rows have the same zone number.':
+      rs.some(r=>!r.name)?'Every zone needs a name.':''},
+    pack:r=>({old:r._id,no:r.no,name:r.name})},
+  villages:{title:'Villages',api:'save_villages',dt:'WOM Village',key:'name',
+    note:'Zone and meter are asked only for a <b>new</b> village: they put it straight on the flow chain, so it shows water from day one. The chain of a village that is already there is on the <b>Flow chain</b> tab.',
+    cols:[{k:'sr',h:'Sr.',t:'number',w:70,n:1},{k:'name',h:'Village',w:170},{k:'gp',h:'Gram panchayat',w:150},{k:'block',h:'Block',w:120},
+      {k:'hsc',h:'HSC',t:'number',w:80,n:1},{k:'pop',h:'Census pop.',t:'number',w:110,n:1},{k:'pc',h:'Coverage %',t:'number',step:'any',w:100,n:1},
+      {k:'active',h:'Active',t:'check'},{k:'zone',h:'Zone (new only)',t:'select',o:mgZoneOpts,newOnly:1},{k:'meter',h:'Meter (new only)',t:'select',o:mgMeterOpts,newOnly:1}],
+    rows:()=>(MOPT.village_rows||[]).map(v=>({_id:v.name,sr:v.sr,name:v.name,gp:v.gp,block:v.block,hsc:v.hsc,pop:v.pop,pc:v.pc,active:v.active})),
+    blank:()=>({sr:Math.max.apply(null,[0].concat((MOPT.village_rows||[]).map(v=>v.sr)))+1,name:'',gp:'',block:'',hsc:0,pop:0,pc:100,active:1,zone:'',meter:''}),
+    check:rs=>{const n=rs.map(r=>normName(r.name));return n.some((x,i)=>n.indexOf(x)!==i)?'Two rows have the same village name.':
+      rs.some(r=>!r._id&&((r.zone&&!r.meter)||(!r.zone&&r.meter)))?'A new village needs both a zone and a meter, or neither.':''},
+    pack:r=>({old:r._id,name:r.name,sr:r.sr,gp:r.gp,block:r.block,hsc:r.hsc,pop:r.pop,pc:r.pc,active:r.active,zone:r.zone,meter:r.meter})},
+  meters:{title:'Flow meters',api:'save_meters',dt:'WOM Flow Meter',key:'key',
+    note:'The key is the meter’s name on the flow chain — changing it carries the chain across by itself. A meter that is not active reads 0 KL everywhere.',
+    cols:[{k:'key',h:'Key',w:110},{k:'type',h:'Type',t:'select',o:()=>(MOPT.meter_types||[]).map(t=>({v:t,l:t}))},
+      {k:'label',h:'Label',w:150},{k:'no',h:'No.',t:'number',w:70,n:1},{k:'zone',h:'Zone',t:'select',o:mgZoneOpts},
+      {k:'mf',h:'MF',t:'number',step:'any',min:0,w:80,n:1},{k:'loc',h:'Location',w:150},{k:'dia',h:'Dia',w:70},{k:'serial',h:'Serial no.',w:120},
+      {k:'sort',h:'Sort',t:'number',w:70,n:1},{k:'active',h:'Active',t:'check'}],
+    rows:()=>(MOPT.meter_rows||[]).map(m=>({_id:m.key,key:m.key,type:m.type,label:m.label,no:m.no,zone:m.zone,mf:m.mf,loc:m.loc,dia:m.dia,serial:m.serial,sort:m.sort,active:m.active})),
+    blank:()=>({key:'',type:'Village Meter',label:'',no:0,zone:'',mf:1,loc:'',dia:'',serial:'',sort:(MOPT.meter_rows||[]).length+1,active:1}),
+    check:rs=>{const k=rs.map(r=>String(r.key).toLowerCase());return k.some((x,i)=>k.indexOf(x)!==i)?'Two rows have the same meter key.':
+      rs.some(r=>!r.type)?'Every meter needs a type.':rs.some(r=>!(+r.mf>0))?'The multiplying factor must be more than zero.':''},
+    // coverage, coordinates and kind are not on the grid, so they are carried over untouched
+    pack:r=>{const was=(MOPT.meter_rows||[]).find(m=>m.key===r._id)||{};
+      return {old:r._id,key:r.key,type:r.type,label:r.label,no:r.no,zone:r.zone,mf:r.mf,loc:r.loc,dia:r.dia,serial:r.serial,
+        sort:r.sort,active:r.active,cover:was.cover||'',coord:was.coord||'',kind:was.kind||''}}},
+  chain:{title:'Flow chain',api:'save_chain',dt:'WOM Flow Chain Node',key:'village',box:()=>MG_MINUS_BOX,
+    note:'One row = one village and the meter its water is read from. <b>Supplied</b> of a row is that meter minus whatever is subtracted — so a wrong subtraction is what makes a village read minus. A new row is numbered by itself; leave the row name alone unless you mean to change it.',
+    cols:[{k:'zone',h:'Zone',t:'select',o:mgZoneOpts},{k:'id',h:'Row',w:80},{k:'lv',h:'Level',t:'number',w:70,n:1},
+      {k:'village',h:'Village',w:160,list:'mgVil'},{k:'meter',h:'Meter',t:'select',o:mgMeterAll},
+      {k:'sort',h:'Order',t:'number',w:80,n:1},{k:'minus',h:'Subtract',t:'minus'}],
+    rows:()=>(MOPT.nodes||[]).map(n=>({_id:n.id,zone:n.zone,id:n.id,lv:n.lv,village:titleCase(n.village),meter:n.meter,sort:n.sort,minus:n.minus||[]})),
+    blank:()=>({zone:'',id:'',lv:1,village:'',meter:'',sort:Math.max.apply(null,[0].concat((MOPT.nodes||[]).map(n=>n.sort)))+1,minus:[]}),
+    check:rs=>{const id=rs.map(r=>r.id).filter(Boolean);return id.some((x,i)=>id.indexOf(x)!==i)?'Two rows have the same row name.':
+      rs.some(r=>!r.zone)?'Every row needs a zone.':rs.some(r=>!r.meter)?'Every row needs a meter.':
+      rs.some(r=>!r.village)?'Every row needs a village.':''},
+    pack:r=>({old:r._id,id:r.id,zone:r.zone,lv:r.lv,village:r.village,meter:r.meter,sort:r.sort,
+      minus:JSON.parse(r.minus||'[]')})}};
+/* ---- Flow chain: the subtract list ------------------------------------------------------
+   "Supplied of this row = its own meter minus the rows ticked here." Getting it wrong is what
+   makes a village read minus, so the picker spells out what each tick does and never lets a row
+   subtract itself. Meter KL takes that meter's own reading; Supplied of node takes what is left
+   of that row after its own subtractions. */
+const mgNodeLabel=id=>{const n=(MOPT.nodes||[]).find(x=>x.id===id);if(!n)return id;
+  return id+' · '+titleCase(n.village)+' · '+(n.meter||'—')};
+const mgMinusText=mn=>!mn||!mn.length?'<span class="help">nothing subtracted</span>'
+  :mn.map(x=>mgEsc(x.id)+(x.t==='sup'?' <span class="help">(supplied)</span>':'')).join(', ');
+function mgMinusOpen(tr){
+  const cur=JSON.parse(tr.querySelector('[data-k="minus"]').value||'[]'),me=tr.dataset.id||'',
+    zone=(tr.querySelector('[data-k="zone"]')||{}).value||'',
+    pick=id=>cur.find(x=>x.id===id),
+    all=(MOPT.nodes||[]).filter(n=>n.id!==me),
+    mine=all.filter(n=>n.zone===zone),rest=all.filter(n=>n.zone!==zone),
+    row=n=>'<tr><td><input type="checkbox" data-mn="'+mgEsc(n.id)+'"'+(pick(n.id)?' checked':'')+' aria-label="'+mgEsc(n.id)+'"></td>'+
+      '<td><b>'+mgEsc(n.id)+'</b></td><td>'+mgEsc(titleCase(n.village))+'</td><td>'+mgEsc(n.meter||'—')+'</td><td>'+mgEsc(n.zone)+'</td>'+
+      '<td><select data-mt="'+mgEsc(n.id)+'" aria-label="How to subtract '+mgEsc(n.id)+'"><option value="kl"'+(pick(n.id)&&pick(n.id).t==='kl'?' selected':'')+'>Meter KL</option>'+
+      '<option value="sup"'+(pick(n.id)&&pick(n.id).t==='sup'?' selected':'')+'>Supplied of node</option></select></td></tr>';
+  $('#mnBody').innerHTML=(mine.length?'<tr><td colspan="6" class="help" style="padding-top:8px"><b>'+mgEsc(zone||'this zone')+'</b></td></tr>'+mine.map(row).join(''):'')+
+    (rest.length?'<tr><td colspan="6" class="help" style="padding-top:12px">Other zones</td></tr>'+rest.map(row).join(''):'');
+  $('#mnFor').textContent=(tr.dataset.id||'the new row')+' · '+((tr.querySelector('[data-k="village"]')||{}).value||'');
+  $('#mnOk').onclick=()=>{const out=[];
+    $$('#mnBody [data-mn]').forEach(c=>{if(c.checked)out.push({id:c.dataset.mn,t:($('[data-mt="'+c.dataset.mn+'"]')||{}).value||'kl'})});
+    tr.querySelector('[data-k="minus"]').value=JSON.stringify(out);
+    tr.querySelector('.mg-min').innerHTML=mgMinusText(out);
+    $('#mnBox').hidden=true};
+  $('#mnBox').hidden=false;$('#mnClose').focus()}
+const MG_MINUS_BOX='<div class="modal-bg" id="mnBox" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mnT" style="max-width:780px">'+
+  '<div class="toolbar" style="align-items:center;margin-bottom:4px"><h3 id="mnT" style="margin:0">What is subtracted</h3>'+
+  '<button class="x" id="mnClose" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">×</button></div>'+
+  '<div class="help" style="margin-bottom:10px">Supplied of <b id="mnFor"></b> = its own meter − everything ticked below. '+
+  '<b>Meter KL</b> takes that row’s own meter reading; <b>Supplied of node</b> takes what is left of that row after its own subtractions.</div>'+
+  '<div class="tw maxh"><table class="t"><thead><tr><th></th><th>Row</th><th>Village</th><th>Meter</th><th>Zone</th><th>How</th></tr></thead><tbody id="mnBody"></tbody></table></div>'+
+  '<div class="actions"><button class="btn pri" id="mnOk" type="button">Use these</button></div></div></div>';
+
+const MG_NAME={zones:'zones',villages:'villages',meters:'meters',chain:'the flow chain'};
 
 /* ============ Masters ============ */
 function chainNodeHTML(n,kl,sup){ // one line of the chain: village · meter · supplied = own − after
@@ -854,10 +1130,12 @@ function settingsHTML(pick,noBtn){const can=!!BOOT.can_manage,SF=(BOOT.settings_
   return SF.map(s=>'<div class="card"><h3>'+esc(s.label)+'</h3>'+(can?'<div class="fgrid">':'<div class="kv">')+s.fields.map(one).join('')+yRow(s)+'</div></div>').join('')+
     (can&&!noBtn?'<div class="actions"><button class="btn pri" id="sfSave" type="button">Save settings</button></div>':'')}
 function powerMetersHTML(){const L=BOOT.power_meter_list||[];
-  if(!BOOT.can_manage)return '<div class="card"><h3>Electricity meters / sites</h3>'+table([{h:'Electricity meter / site',f:p=>'<b>'+esc(p.name)+'</b>'},{h:'Multiplying factor (MF)',n:1,f:p=>fmt(p.mf,2)},{h:'Active',f:p=>p.active?'Yes':'No'}],L)+'</div>';
-  const row=(p,i)=>'<tr data-pm="'+i+'"><td>'+(p?'<b>'+esc(p.name)+'</b>':'<input data-pk="name" placeholder="New meter / site" aria-label="New meter / site">')+'</td><td><input type="number" step="1" data-pk="sort" value="'+(p?p.sort:L.length+1)+'" style="width:80px" aria-label="Sort order"></td>'+
+  if(!BOOT.can_manage)return '<div class="card"><h3>Electricity meters / sites</h3>'+table([{h:'Electricity meter / site',f:p=>'<b>'+esc(p.name)+'</b>'},{h:'Consumer no.',f:p=>esc(p.cno||'\u2014')},{h:'Multiplying factor (MF)',n:1,f:p=>fmt(p.mf,2)},{h:'Active',f:p=>p.active?'Yes':'No'}],L)+'</div>';
+  const row=(p,i)=>'<tr data-pm="'+i+'"><td>'+(p?'<b>'+esc(p.name)+'</b>':'<input data-pk="name" placeholder="New meter / site" aria-label="New meter / site">')+'</td>'+
+    '<td><input data-pk="cno" value="'+esc(p?p.cno||'':'')+'" placeholder="as on the bill" style="width:140px" aria-label="Consumer number"></td>'+
+    '<td><input type="number" step="1" data-pk="sort" value="'+(p?p.sort:L.length+1)+'" style="width:80px" aria-label="Sort order"></td>'+
     '<td><input type="number" step="any" min="0" data-pk="mf" value="'+(p?p.mf:1)+'" style="width:110px" aria-label="Multiplying factor"></td><td><input type="checkbox" data-pk="active"'+(!p||p.active?' checked':'')+' aria-label="Active"></td></tr>';
-  return '<div class="card"><h3>Electricity meters / sites</h3><div class="tw"><table class="t"><thead><tr><th>Electricity meter / site</th><th>Sort</th><th>Multiplying factor (MF)</th><th>Active</th></tr></thead><tbody>'+L.map(row).join('')+row(null,'new')+'</tbody></table></div>'+
+  return '<div class="card"><h3>Electricity meters / sites</h3><div class="tw"><table class="t"><thead><tr><th>Electricity meter / site</th><th>Consumer no.</th><th>Sort</th><th>Multiplying factor (MF)</th><th>Active</th></tr></thead><tbody>'+L.map(row).join('')+row(null,'new')+'</tbody></table></div>'+
     '<div class="actions"><button class="btn pri" id="pmSave" type="button">Save</button></div></div>'}
 // Setup saves: the Power tab has one Save for its settings card and the meters, so nothing typed is lost on reload
 function wireSetup(tab){if(!BOOT.can_manage)return;
@@ -871,10 +1149,10 @@ function wireSetup(tab){if(!BOOT.can_manage)return;
     saveSF(ch).then(()=>done('Settings saved')).catch(()=>toast('Settings were not saved.',1))};
   if($('#pmSave'))$('#pmSave').onclick=()=>{const L=BOOT.power_meter_list||[],rows=[];
     $$('[data-pm]').forEach(tr=>{const g=k=>$('[data-pk="'+k+'"]',tr),p=tr.dataset.pm==='new'?null:L[+tr.dataset.pm],name=p?p.name:(g('name').value||'').trim();if(!name)return;
-      rows.push({name,sort:N(g('sort').value),mf:N(g('mf').value)||1,active:g('active').checked?1:0})});
+      rows.push({name,cno:(g('cno')?g('cno').value:'').trim(),sort:N(g('sort').value),mf:N(g('mf').value)||1,active:g('active').checked?1:0})});
     saveSF(changed()).then(()=>API.call('save_power_meters',{rows:JSON.stringify(rows)})).then(()=>done('Power settings and meters saved')).catch(()=>toast('Not saved — try again.',1))}}
 function pMasters(v){
-  let tab=(API.next||[])[1]||'project',q='';API.next=null;
+  let tab=(API.next||[])[1]||'project',q='',edit=false;API.next=null;
   const tabs=[['project','Project settings'],['zones','Zones ('+ZONES.length+')'],['villages','Villages ('+VILLAGES.length+')'],['chain','Flow chain'],['meters','Meters ('+(NET.length+RAW_METERS.length+CW_METERS.length)+')'],['chems','Chemicals ('+CHEMS.length+')'],['pmeters','Power']];
   const kindName={bwm:'Bulk water meter',oht:'OHT meter',vm:'Village meter'};
   const draw=()=>{
@@ -892,10 +1170,16 @@ function pMasters(v){
       RAW_METERS.map(m=>({label:m.id,type:'Intake',dia:'',serial:'',loc:m.name,cover:m.kind,mf:1,zone:''})).concat(CW_METERS.map(m=>({label:m.id,type:'Clear water (WTP)',loc:m.name,mf:1,zone:''}))).concat(NET.map(m=>({label:m.kind==='bwm'?'No. '+m.no:m.label,type:kindName[m.kind],dia:m.dia,serial:m.serial,loc:m.loc,cover:m.cover,mf:m.mf,zone:m.zone})))
       .filter(m=>(m.label+m.type+(m.loc||'')+(m.serial||'')+(m.cover||'')).toLowerCase().includes(q)),{max:1});
     else body='<div class="hint info" style="margin-bottom:12px">Chemicals dosed at the WTP. A new chemical can be added from <b>WTP Daily Entry → Chemical Dosing → + Add chemical</b>; it is saved here and gets its own stock.</div>'+table([{h:'Chemical',f:c=>'<b>'+esc(c.id)+'</b>'},{h:'Unit',f:c=>esc(c.uom)},{h:'Purpose',f:c=>esc(c.use||'—')},{h:'Usual dose (ppm)',f:c=>esc(c.typ||'—')},{h:'Re-order level',n:1,f:c=>c.reorder?fmt(c.reorder)+' '+esc(c.uom):'—'},{h:'Stock now',n:1,f:c=>'<b>'+fmt(stockNow(c.id))+' '+esc(c.uom)+'</b>'}],CHEMS);
-    $('#mBody').innerHTML=body;wireSetup(tab);$$('.tab',v).forEach(b=>b.classList.toggle('on',b.dataset.t===tab));$('#mSearch').hidden=['project','chems','pmeters'].indexOf(tab)>=0};
+    if(BOOT.can_manage&&MGRID[tab]&&!edit)body='<div class="toolbar" style="margin-bottom:10px"><button class="btn sm" id="mgOpen" type="button">Add / change '+MG_NAME[tab]+'</button></div>'+body;
+    if(edit&&MGRID[tab])body=mgHTML(MGRID[tab]);
+    $('#mBody').innerHTML=body;
+    if(edit&&MGRID[tab])mgWire(MGRID[tab],tab);
+    if($('#mgOpen'))$('#mgOpen').onclick=()=>{const b=$('#mgOpen');b.disabled=true;b.textContent='Loading\u2026';
+      mgLoad().then(()=>{edit=true;draw()}).catch(()=>{b.disabled=false;b.textContent='Add / change '+MG_NAME[tab];toast('The masters could not be loaded \u2014 try again.',1)})};
+    wireSetup(tab);$$('.tab',v).forEach(b=>b.classList.toggle('on',b.dataset.t===tab));$('#mSearch').hidden=['project','chems','pmeters'].indexOf(tab)>=0};
   v.innerHTML=
     '<div class="toolbar"><div class="tabs" style="margin:0">'+tabs.map(t=>'<button class="tab" data-t="'+t[0]+'" type="button">'+t[1]+'</button>').join('')+'</div><div class="fld" style="margin-left:auto"><input id="mSearch" placeholder="Search…" aria-label="Search"></div></div><div id="mBody"></div>';
-  $$('.tab',v).forEach(b=>b.onclick=()=>{tab=b.dataset.t;q='';$('#mSearch').value='';draw()});
+  $$('.tab',v).forEach(b=>b.onclick=()=>{tab=b.dataset.t;q='';edit=false;$('#mSearch').value='';draw()});
   $('#mSearch').oninput=e=>{q=e.target.value.toLowerCase();draw()};draw()}
 
 /* ============ Intake: photo + reading, recorded by, remarks ============ */
@@ -1048,7 +1332,8 @@ function pIntake(v){
     const ym=mk(D),md=monthData(ym);
     $('#rawMtd').innerHTML='<div>Month</div><div>'+monthName(ym)+'</div><div>Days recorded</div><div>'+md.rawDays+'</div><div>Total intake water</div><div>'+fmt(md.rawKL/1000,2)+' ML</div><div>Daily average</div><div>'+fmt(md.rawDays?md.rawKL/md.rawDays:0)+' KL</div>'+
       RAW_METERS.map(m=>'<div>'+m.id+'</div><div>'+fmt(sum(md.raw.filter(e=>e.meter===m.id),e=>e.kl))+' KL</div>').join('')}
-  const form=mountForm($('#inForm'),[{k:'curr',l:'Meter reading (KL)',t:'number',req:1,step:'any',ph:'Read from the photo, or type it'},{k:'by',l:'Recorded by',t:'text'},{k:'remarks',l:'Remarks',t:'textarea',w:'full'}],{by:frappe.session.user_fullname||''},(f,k)=>{if(k==='curr')st.src='Manual';info()});
+  const rawTime=m=>entryHM(D,(db.raw.find(e=>e.date===D&&e.meter===m)||{}).time);
+  const form=mountForm($('#inForm'),[{k:'curr',l:'Meter reading (KL)',t:'number',req:1,step:'any',ph:'Read from the photo, or type it'},{k:'time',l:'Reading time',t:'time'},{k:'by',l:'Recorded by',t:'text'},{k:'remarks',l:'Remarks',t:'textarea',w:'full'}],{by:frappe.session.user_fullname||'',time:rawTime(sel)},(f,k)=>{if(k==='curr')st.src='Manual';info()});
   function info(){const prev=prevRaw(sel,D),cur=($('[data-k="curr"]',$('#inForm'))||{}).value||'',avg=avgMeter(sel,7),h=$('#inInfo');
     if(prev==null){hint(h,'First reading for '+sel+' — water drawn starts from the next reading.','info');return}
     if(!has(cur)){hint(h,'Previous reading of '+sel+': <b>'+fmt(prev)+' KL</b>'+(db.raw.some(e=>e.date===D&&e.meter===sel)?' · today’s reading is already saved — saving again replaces it.':''),'info');return}
@@ -1058,7 +1343,7 @@ function pIntake(v){
     else hint(h,'Previous '+fmt(prev)+' KL → water drawn today <b>'+fmt(kl)+' KL</b> · normal for '+sel+'.','ok')}
   const img=$('#phI'),setImg=src=>{img.src=src;img.hidden=false;$('#phE').hidden=true;$('#aiBox').innerHTML=''};
   const resetPhoto=()=>{st.sample=null;st.photo=null;st.up=null;st.file=null;$('#phAgain').hidden=true;img.hidden=true;$('#phE').hidden=false;$('#aiBox').innerHTML=''};
-  $('#inMeters').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sel=b.dataset.m;form.set('curr','');st.src='Manual';resetPhoto();chips();info()});
+  $('#inMeters').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sel=b.dataset.m;form.set('curr','');form.set('time',rawTime(sel));st.src='Manual';resetPhoto();chips();info()});
   // numbers on the photo; the one at or above the previous reading and nearest to the usual daily draw is taken
   const useBtn=v=>' <button class="btn sm" type="button" data-use="'+esc(String(v))+'">Use '+esc(String(v))+'</button>';
   $('#aiBox').addEventListener('click',e=>{const u=e.target.dataset&&e.target.dataset.use;if(u==null)return;form.set('curr',u);st.src='Photo';info();
@@ -1082,19 +1367,19 @@ function pIntake(v){
   $('#phF').onchange=e=>{const f=e.target.files[0];if(!f)return;if(st.src==='Photo'){form.set('curr','');info()}st.file=f;$('#phAgain').hidden=false;st.sample=null;setImg(URL.createObjectURL(f));st.photo=null;const up=st.up=API.upload(f).then(u=>{if(st.up===up){st.photo=u;aiRead(u,up,f)}}).catch(()=>{if(st.up===up){st.up=null;toast('Photo upload failed — take it again.',1)}})};
   $('#phAgain').onclick=()=>{if(!st.file)return;if(st.src==='Photo'){form.set('curr','');info()}const b=$('#phAgain');b.disabled=true;Promise.resolve(ocrRead(st.file,st.up,true)).finally(()=>{b.disabled=false})};
   const list=()=>{$('#rawList').innerHTML=table([{h:'Date',f:e=>dmy(e.date)},{h:'Time',f:e=>e.time||'—'},{h:'Meter',f:e=>'<b class="mono">'+e.meter+'</b>'},{h:'Reading (KL)',n:1,f:e=>fmt(e.curr)},{h:'Drawn (KL)',n:1,f:e=>'<b>'+fmt(e.kl)+'</b>'},
-      {h:'Source',f:e=>e.photo?'<a href="'+esc(e.photo)+'" target="_blank" rel="noopener">'+badge('Photo','ok')+'</a>':badge(e.src,e.src==='Photo'?'ok':'mute')},{h:'Recorded by',f:e=>esc(e.by)},{h:'Remarks',f:e=>esc(e.remarks)||'—'}],rfRows('rawF',db.raw,e=>e.date).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.meter<b.meter?-1:1),{page:10,empty:rfEmpty('rawF')})};
+      {h:'Source',f:e=>e.photo?'<a href="'+esc(e.photo)+'" target="_blank" rel="noopener">'+badge('Photo','ok')+'</a>':badge(e.src,e.src==='Photo'?'ok':'mute')},{h:'Recorded by',f:e=>esc(e.by)},{h:'Remarks',f:e=>esc(e.remarks)||'—'}].concat((CAN_DEL||CAN_EDIT)?[{h:'',f:e=>actCell('WOM Intake Reading',e.name,'rdel')}]:[]),rfRows('rawF',db.raw,e=>e.date).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.meter<b.meter?-1:1),{page:10,ord:'rawF',empty:rfEmpty('rawF')});bindDel($('#rawList'),'rdel','WOM Intake Reading','intake','The next reading of this meter keeps the figures it was saved with \u2014 check it after deleting.<br>The History page will still show who made this entry.')};
   $('#inSave').onclick=()=>{if(st.up&&!st.photo){toast('The photo is still uploading — save again in a moment.',1);return}if(!form.check()){toast('Enter the meter reading — from the photo or typed.',1);return}
     const x=form.vals(),prev=prevRaw(sel,D),curr=N(x.curr);
     if(prev!=null&&curr<prev){toast('Reading is lower than the previous one ('+fmt(prev)+' KL). Check the photo.',1);return}
     const nxR=sortBy(db.raw.filter(e=>e.meter===sel&&e.date>D),'date')[0];if(nxR&&curr>N(nxR.curr)){toast('Reading is higher than the next saved reading ('+fmt(nxR.curr)+' KL on '+dmy(nxR.date)+').',1);return}
-    const kl=prev==null?0:curr-prev,now=new Date().toTimeString().slice(0,5),saved=sel;
+    const kl=prev==null?0:curr-prev,now=x.time||defHM(),saved=sel;
     db.raw=db.raw.filter(e=>!(e.date===D&&e.meter===saved));
     db.raw.push({date:D,time:now,meter:saved,prev:prev==null?curr:prev,curr,kl,src:st.photo?'Photo':'Manual',by:x.by,remarks:x.remarks,photo:st.photo||''});
     const nx=sortBy(db.raw.filter(e=>e.meter===saved&&e.date>D),'date')[0];if(nx){nx.prev=curr;nx.kl=N(nx.curr)-curr}
     db.wtp.forEach(w=>{if(w.date===D||(nx&&w.date===nx.date))w.raw=dayKL(db.raw,w.date)});save();
     const left=RAW_METERS.filter(m=>!db.raw.some(e=>e.date===D&&e.meter===m.id)).length;
     toast(saved+' saved — '+fmt(kl)+' KL'+(left?' · '+left+' meter'+(left===1?'':'s')+' left for today':' · all '+RAWN()+' done, total '+fmt(dayKL(db.raw,D))+' KL'));
-    sel=nextPending();form.set('curr','');form.set('remarks','');st.src='Manual';resetPhoto();chips();status();info();list()};
+    sel=nextPending();form.set('curr','');form.set('time',rawTime(sel));form.set('remarks','');st.src='Manual';resetPhoto();chips();status();info();list()};
   $('#inClr').onclick=()=>{form.set('curr','');form.set('remarks','');st.src='Manual';resetPhoto();info()};
   chips();status();info();rfBind('rawF',list);list()}
 
@@ -1113,7 +1398,7 @@ function pWtp(v,part){
     rawHelp='From Intake Water'+(rawToday.length?': '+rawToday.map(e=>e.meter+' '+fmt(e.kl)).join(' · '):' ('+RAW_METERS.map(m=>m.id).join(', ')+')');
   v.innerHTML=head(me[1])+'<div class="card"><div class="toolbar" style="margin-bottom:12px;align-items:center"><div><h3 style="font-size:16px;margin:0">'+me[2]+'</h3></div><span style="margin-left:auto">'+dateChip()+'</span></div>'+
     '<div class="wpart" id="wTabs" aria-label="Today’s WTP entries"></div>'+
-    '<div data-sec="wq"><div class="wqpair"><div><div class="sec">Raw water</div><div id="wqR"></div></div><div><div class="sec">Clear water</div><div id="wqC"></div></div></div><div id="wmHint" style="margin-top:12px"></div><div id="wqHint"></div></div>'+
+    '<div data-sec="wq"><div id="wqWhen"></div><div class="wqpair"><div><div class="sec">Raw water</div><div id="wqR"></div></div><div><div class="sec">Clear water</div><div id="wqC"></div></div></div><div id="wmHint" style="margin-top:12px"></div><div id="wqHint"></div></div>'+
     '<div data-sec="meter" hidden><div id="wmForm"></div></div>'+
     '<div data-sec="chem" hidden><div class="toolbar" style="margin-bottom:10px;align-items:center"><b style="font-size:13px">Stock in the WTP store</b><div id="wStock" style="display:flex;gap:6px;flex-wrap:wrap"></div><button class="btn pri sm" id="wDoseAdd" type="button" style="margin-left:auto">+ Add chemical</button></div>'+
       '<div class="tw"><table class="t"><thead><tr><th>Chemical</th><th class="n">Stock available</th><th class="n">Used today</th><th class="n">Dose (ppm)</th><th>Check</th><th class="n">Stock after save</th><th></th></tr></thead><tbody id="wDose"></tbody></table></div>'+
@@ -1137,13 +1422,14 @@ function pWtp(v,part){
   const wqC=mountForm($('#wqC'),[{k:'c_ph',l:'pH',t:'number',step:'0.01',min:0,ph:'Enter pH'},{k:'c_tu',l:'Turbidity (NTU)',t:'number',step:'any',min:0,ph:'Enter turbidity'},{k:'c_cl',l:'Chlorine (ppm)',t:'number',step:'0.01',min:0,ph:'Enter chlorine'},
       {k:'c_rd',l:'Clear water meter reading (KL)',t:'number',step:'any',ph:'End reading'}],
     {c_rd:r0.end},(f,k)=>{if(k==='c_rd'&&wm){wm.set('end',f.get('c_rd'));wm.refresh()}judge()});
+  const wqT=mountForm($('#wqWhen'),[{k:'t',l:'Test time',t:'time'}],{t:entryHM(D,'')});
   wq={vals:()=>Object.assign({},wqR.vals(),wqC.vals())};
   // ---- clear water meter (not shown on its own any more): works out start, today's KL and the loss against intake
   wm=mountForm($('#wmForm'),[{k:'meter',l:'Clear water flow meter',t:'select',o:CW_METERS.map(m=>({v:m.id,l:m.id+' · '+m.name})),req:1},{k:'time',l:'Reading time',t:'time'},
       {k:'start',l:'Start reading (KL)',t:'number',ro:1,step:'any'},{k:'end',l:'End reading (KL)',t:'number',step:'any',ph:'0.00'},
       {k:'kl',l:'Clear water today (KL)',t:'calc'},{k:'raw',l:'Intake water today (KL)',t:'number',ro:1,step:'any'},
       {k:'loss',l:'Loss (intake − clear)',t:'calc',help:'Allowed up to '+C.treatAllow+'%; above '+C.treatAlarm+'% raises an alarm.'},{k:'remarks',l:'Remarks',t:'textarea',w:'full'}],
-    {meter:r0.meter||CW_METERS[0].id,time:r0.time||new Date().toTimeString().slice(0,5),end:r0.end},(f,k)=>{
+    {meter:r0.meter||CW_METERS[0].id,time:entryHM(D,r0.time),end:r0.end},(f,k)=>{
       if(k==='meter'||k===null){const p=r0.meter===f.get('meter')&&has(r0.start)?r0.start:prevCW(f.get('meter'),D);f.set('start',p==null?'':p);const r=dayKL(db.raw,D);f.set('raw',r||'')}
       const e=f.get('end'),s=f.get('start'),kl=has(e)&&has(s)?N(e)-N(s):null;f.set('kl',kl==null?'':kl);
       const raw=N(f.get('raw')),loss=kl!=null?lossPct(raw,kl):null;f.set('loss',loss==null?'':loss.toFixed(1)+' %');
@@ -1209,11 +1495,11 @@ function pWtp(v,part){
   const wqv=(a,p)=>({ph:has(a[p+'ph'])?N(a[p+'ph']):null,tu:has(a[p+'tu'])?N(a[p+'tu']):null,cl:has(a[p+'cl'])?N(a[p+'cl']):null});
   function list(){const qs=x=>x?[x.ph,x.tu,x.cl].map(y=>has(y)?y:'—').join(' · '):'—';
     if(tab==='wq'){$('#wList').innerHTML=table([{h:'Date',f:e=>dmy(e.date)},{h:'Time',f:e=>esc(e.time||'')},{h:'Raw pH · NTU · Cl',f:e=>qs(e.r)},
-      {h:'Clear pH · NTU · Cl',f:e=>{const j=judgeWQ(e.c,false);return badge(qs(e.c),j.level==='mute'?'mute':j.level)}},...WATER_COLS,{h:'Recorded by',f:e=>esc(e.by||'')}],
-      rfRows('wF',db.wq,e=>e.date,e=>{const x=rfv('wF','x'),l=judgeWQ(e.c,false).level;return !x||(x==='att'?l==='warn'||l==='bad':l==='ok')}).sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||''))),{page:10,empty:rfEmpty('wF')});return}
+      {h:'Clear pH · NTU · Cl',f:e=>{const j=judgeWQ(e.c,false);return badge(qs(e.c),j.level==='mute'?'mute':j.level)}},...WATER_COLS,{h:'Recorded by',f:e=>esc(e.by||'')}].concat((CAN_DEL||CAN_EDIT)?[{h:'',f:e=>actCell('WOM Water Quality Test',e.name,'qdel')}]:[]),
+      rfRows('wF',db.wq,e=>e.date,e=>{const x=rfv('wF','x'),l=judgeWQ(e.c,false).level;return !x||(x==='att'?l==='warn'||l==='bad':l==='ok')}).sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||''))),{page:10,ord:'wF',empty:rfEmpty('wF')});bindDel($('#wList'),'qdel','WOM Water Quality Test','wtpq');return}
     $('#wList').innerHTML=table([{h:'Date',f:e=>dmy(e.date)},{h:'Intake (KL)',n:1,f:e=>fmt(e.raw)},{h:'Clear (KL)',n:1,f:e=>N(e.kl)?'<b>'+fmt(e.kl)+'</b>':'—'},
       {h:'Loss (KL)',n:1,f:e=>N(e.kl)&&N(e.raw)?fmt(N(e.raw)-N(e.kl)):'—'},{h:'Loss',n:1,f:e=>{const l=N(e.kl)?lossPct(e.raw,e.kl):null;return l==null?'—':l>C.treatAlarm?badge(fmt(l,1)+'%','bad'):l>C.treatAllow?badge(fmt(l,1)+'%','warn'):fmt(l,1)+'%'}},
-      {h:'Chemicals used · ppm',f:e=>(e.dosing||[]).map(d=>{const c=CHEMS.find(x=>x.id===d.chem);return esc(d.chem)+' '+fmt(d.qty)+' '+(c?c.uom:'')+(N(e.kl)?' <span class="help">('+fmt(d.qty*1000/e.kl,1)+')</span>':'')}).join(' · ')||'—'}],sortBy(rfRows('wF',db.wtp,e=>e.date,e=>{const x=rfv('wF','x');return !x||(e.dosing||[]).some(d=>d.chem===x&&N(d.qty)>0)}),'date').reverse(),{page:10,empty:rfEmpty('wF')})}
+      {h:'Chemicals used · ppm',f:e=>(e.dosing||[]).map(d=>{const c=CHEMS.find(x=>x.id===d.chem);return esc(d.chem)+' '+fmt(d.qty)+' '+(c?c.uom:'')+(N(e.kl)?' <span class="help">('+fmt(d.qty*1000/e.kl,1)+')</span>':'')}).join(' · ')||'—'}].concat((CAN_DEL||CAN_EDIT)?[{h:'',f:e=>actCell('WOM WTP Entry',e.name,'wdel')}]:[]),sortBy(rfRows('wF',db.wtp,e=>e.date,e=>{const x=rfv('wF','x');return !x||(e.dosing||[]).some(d=>d.chem===x&&N(d.qty)>0)}),'date').reverse(),{page:10,ord:'wF',empty:rfEmpty('wF')});bindDel($('#wList'),'wdel','WOM WTP Entry','wtpc','A day\u2019s whole WTP entry goes \u2014 the clear water reading, the water quality values and the chemicals dosed.<br>The History page will still show who made it.')}
   $('#wSave').onclick=()=>{const f=filled(),a=wq.vals(),b=wm.vals(),r0=rec(),mNew=f.meter&&!(r0&&has(r0.end)&&N(r0.end)===N(b.end));let dosing=null,test=null;
     if(tab==='wq'){if(!f.wq&&!mNew){toast('Enter the test values.',1);return}
       if(mNew&&has(b.start)&&N(b.end)<N(b.start)){toast('Clear water meter reading is lower than the last reading ('+fmt(b.start)+').',1);$('[data-k="c_rd"]',v).focus();return}
@@ -1223,14 +1509,14 @@ function pWtp(v,part){
       const short=dosing.find(x=>stockNow(x.chem)+oldQty(x.chem)-x.qty<0);
       if(short){toast('Not enough '+short.chem+' in the WTP store ('+fmt(stockNow(short.chem)+oldQty(short.chem))+'). Add a receipt in Chemical Stock first.',1);return}}
     const old=rec()||{date:D},r=Object.assign({},old,{date:D,by:frappe.session.user_fullname||'Lab in-charge',raw:dayKL(db.raw,D)});
-    if(tab==='wq'&&f.wq){test={date:D,time:new Date().toTimeString().slice(0,5),r:wqv(a,'r_'),c:wqv(a,'c_'),by:frappe.session.user_fullname||'',remarks:''};db.wq.push(test)}
-    if(tab==='wq'&&mNew)Object.assign(r,{meter:b.meter,time:b.time,start:has(b.start)?N(b.start):N(b.end),end:N(b.end),kl:has(b.start)?N(b.end)-N(b.start):0});
+    if(tab==='wq'&&f.wq){test={date:D,time:wqT.get('t')||defHM(),r:wqv(a,'r_'),c:wqv(a,'c_'),by:frappe.session.user_fullname||'',remarks:''};db.wq.push(test)}
+    if(tab==='wq'&&mNew)Object.assign(r,{meter:b.meter,time:b.time||defHM(),start:has(b.start)?N(b.start):N(b.end),end:N(b.end),kl:has(b.start)?N(b.end)-N(b.start):0});
     if(tab==='chem')r.dosing=dosing;
     if(tab!=='wq'||mNew){db.wtp=db.wtp.filter(w=>w.date!==D);db.wtp.push(r)}
     if(tab==='wq'&&mNew){const nx=sortBy(db.wtp.filter(w=>w.date>D&&has(w.end)&&w.meter===r.meter),'date')[0];if(nx){nx.start=r.end;nx.kl=N(nx.end)-N(r.end)}}save();
     const l=N(r.kl)?lossPct(r.raw,r.kl):null,cl=test?test.c.cl:null,clBad=tab==='wq'&&has(cl)&&LIM('clMin')!=null&&cl<LIM('clMin'),lBad=tab==='wq'&&mNew&&l!=null&&l>C.treatAlarm;
     toast(tab==='wq'?(test?'Test saved at '+test.time:'Clear water meter saved')+(mNew?' — '+fmt(r.kl)+' KL clear water':'')+(lBad?' · loss alarm '+fmt(l,1)+'%':'')+(clBad?' · chlorine alarm':''):'Chemical dosing saved — '+dosing.length+' chemical'+(dosing.length===1?'':'s')+' deducted from stock',clBad||lBad);
-    if(test){['r_ph','r_tu','r_cl','c_ph','c_tu','c_cl'].forEach(k=>{const e=$('[data-k="'+k+'"]',v);if(e)e.value=''});judge()}
+    if(test){['r_ph','r_tu','r_cl','c_ph','c_tu','c_cl'].forEach(k=>{const e=$('[data-k="'+k+'"]',v);if(e)e.value=''});wqT.set('t',entryHM(D,''));judge()}
     wm.refresh();resetDose();list();drawTabs()};
   resetDose();drawTabs();rfBind('wF',list);list()}
 
@@ -1249,7 +1535,10 @@ function pStock(v){
     $('#skTabs').innerHTML=CHEMS.map(c=>'<button class="tab'+(c.id===sel?' on':'')+'" data-c="'+esc(c.id)+'" type="button">'+esc(c.id)+'</button>').join('');
     $$('#skTabs .tab').forEach(b=>b.onclick=()=>{sel=b.dataset.c;draw()});
     const u=(CHEMS.find(c=>c.id===sel)||{}).uom||'kg';
-    $('#skLed').innerHTML=table([{h:'Date',f:r=>dmy(r.date)},{h:'Opening ('+u+')',n:1,f:r=>fmt(r.open)},{h:'Received',n:1,f:r=>r.rec?badge((r.rec>0?'+':'')+fmt(r.rec),'info'):'—'},{h:'Consumed',n:1,f:r=>r.con?fmt(r.con):'—'},{h:'Closing ('+u+')',n:1,f:r=>'<b>'+fmt(r.close)+'</b>'}],ledger(sel).reverse().slice(0,31),{max:1,empty:'No movements yet — opening stock '+fmt((CHEMS.find(c=>c.id===sel)||{}).open||0)+' '+u})};
+    /* a ledger row is a day. Delete is offered only where that day holds exactly one stock entry of
+       ours to remove: an ERPNext receipt is read-only here, and two entries on a day would be ambiguous. */
+    const recName=d=>{const a=db.stock.filter(x=>x.chem===sel&&x.date===d&&!x.erp&&x.name);return a.length===1?a[0].name:''};
+    $('#skLed').innerHTML=table([{h:'Date',f:r=>dmy(r.date)},{h:'Opening ('+u+')',n:1,f:r=>fmt(r.open)},{h:'Received',n:1,f:r=>r.rec?badge((r.rec>0?'+':'')+fmt(r.rec),'info'):'—'},{h:'Consumed',n:1,f:r=>r.con?fmt(r.con):'—'},{h:'Closing ('+u+')',n:1,f:r=>'<b>'+fmt(r.close)+'</b>'}].concat(CAN_DEL?[{h:'',f:r=>{const nm=recName(r.date);return nm?'<button class="btn sm bad" type="button" data-sdel="'+esc(nm)+'">Delete</button>':''}}]:[]),ledger(sel).reverse().slice(0,31),{max:1,empty:'No movements yet — opening stock '+fmt((CHEMS.find(c=>c.id===sel)||{}).open||0)+' '+u});bindDel($('#skLed'),'sdel','WOM Chemical Stock Entry','stock')};
   $('#skSave').onclick=()=>{if(!form.check()){toast('Please fill the required fields (*).',1);return}
     const x=form.vals(),q=N(x.qty);if(q<=0){toast('Enter a quantity above zero.',1);return}
     db.stock.push({date:x.date,chem:x.chem,type:'Receipt',qty:q,ref:'',remarks:x.remarks});save();toast(fmt(q)+' '+((CHEMS.find(c=>c.id===x.chem)||{}).uom||'')+' '+x.chem+' added — stock now '+fmt(stockNow(x.chem)));sel=x.chem;form.set('qty','');form.set('remarks','');form.refresh();draw()};
@@ -1260,7 +1549,11 @@ function pFlow(v){
   let zone=ZONES[0].z,cur={};const date=ENTRY_DATE;
   v.innerHTML=head('flow')+'<div class="card"><div class="toolbar"><div class="fld"><label for="fDate">Date (reading at 12:00)</label>'+dateInput('fDate')+'</div><div class="fld"><label for="fZone">Zone</label><select id="fZone"><option value="0">All zones — '+NET.length+' meters, like the Excel sheet</option>'+zoneOptions(zone)+'</select></div>'+
     '<div style="margin-left:auto" class="btnrow"><button class="btn pri" id="fSave" type="button">Save readings</button></div></div><div id="fSum"></div><div id="fTable"></div>'+todayNote+'</div>'+
-    '<div class="card"><h3><span id="fResT">Water supplied from this zone today</span> <span class="b mute">calculated</span></h3><div id="fRes"></div>';
+    '<div class="card"><h3><span id="fResT">Water supplied from this zone today</span> <span class="b mute">calculated</span></h3><div id="fRes"></div></div>'+
+    /* Recent readings: the same From / To list every other entry page has (user, 17-12-2026,
+       "ye bna do isme jaise sb me vbni h"). Flow is the one page that never had one, because it
+       enters a whole day at a time. Meter and Zone are its two filters. */
+    '<div class="card"><div class="toolbar" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">Recent readings</h3><button class="btn sm" id="flX" type="button" style="margin-left:auto">Download Excel</button></div>'+rfBar('flF',[{l:'Meter',o:NET.map(m=>({v:m.key,l:mShort(m)+(m.loc?' \u00b7 '+m.loc:'')}))},{l:'Zone',o:ZONES.map(z=>({v:String(z.z),l:'Zone '+z.z+' \u00b7 '+z.name}))}])+'<div id="flSum"></div><div id="flList"></div></div>';
   const ms=()=>{const keys=[];NODES.filter(n=>zone===0||n.zone===zone).forEach(n=>{if(keys.indexOf(n.meter)<0)keys.push(n.meter)});return keys.filter(k=>NET_BY[k]).sort((a,b)=>NET_IX[a]-NET_IX[b]).map(k=>NET_BY[k])};
   const load=()=>{cur={};const sv=db.flow[date]||{};ms().forEach(m=>{const s=sv[m.key],p=s?s.s:prevFlow(m.key,date);cur[m.key]={prev:p,manual:prevFlow(m.key,date)==null,e:s?s.e:'',st:s&&s.st?s.st:'Working',src:s?s.src:'',ph:!!(s&&s.photo),photo:s&&s.photo||''}})};
   const klOf=k=>{const c=cur[k];return c&&has(c.e)&&c.prev!=null?(N(c.e)-c.prev)*NET_BY[k].mf:null};
@@ -1275,7 +1568,7 @@ function pFlow(v){
       {h:'End reading',n:1,f:m=>'<input type="number" step="any" style="width:130px" data-id="'+esc(m.key)+'" data-f="e" value="'+esc(cur[m.key].e)+'" aria-label="End reading '+esc(mShort(m))+'">'},{h:'Flow (KL)',n:1,f:m=>'<b data-kl="'+esc(m.key)+'">'+(klOf(m.key)==null?'—':fmt(klOf(m.key)))+'</b>'},
       {h:'Source',f:m=>'<span data-src="'+esc(m.key)+'">'+(cur[m.key].src?badge(cur[m.key].src,cur[m.key].src==='Photo'?'ok':'mute'):'<span class="help">—</span>')+'</span>'},
       {h:'Status',f:m=>'<select data-id="'+esc(m.key)+'" data-f="st" aria-label="Status '+esc(mShort(m))+'">'+['Working','Not working','Maintenance'].map(s=>'<option'+(cur[m.key].st===s?' selected':'')+'>'+s+'</option>').join('')+'</select>'},
-      {h:'Photo',f:m=>'<button class="btn sm ghost" data-ph="'+esc(m.key)+'" type="button">'+(cur[m.key].ph?'✓ attached':'+ photo')+'</button>'}],ms(),{max:1});side()};
+      {h:'Photo',f:m=>'<button class="btn sm ghost" data-ph="'+esc(m.key)+'" type="button">'+(cur[m.key].ph?'✓ attached':'+ photo')+'</button>'}].concat((CAN_DEL||CAN_EDIT)?[{h:'',f:m=>{const r=(db.flow[date]||{})[m.key];return actCell('WOM Flow Reading',r&&r.nm,'fdel')}}]:[]),ms(),{max:1});bindDel($('#fTable'),'fdel','WOM Flow Reading','flow','The next reading of this meter keeps the figures it was saved with \u2014 check it after deleting.<br>The History page will still show who made this entry.');side();flList()};
   const sel=(attr,k)=>$$('['+attr+']',v).find(e=>e.getAttribute(attr)===k);
   const setSrc=(k,s)=>{cur[k].src=s;const e=sel('data-src',k);if(e)e.innerHTML=badge(s,s==='Photo'?'ok':'mute')};
   $('#fTable').addEventListener('input',e=>{const t=e.target,k=t.dataset.id;if(!k)return;if(t.dataset.f==='prev')cur[k].prev=has(t.value)?N(t.value):null;else cur[k][t.dataset.f]=t.value;if(t.dataset.f==='e'&&!cur[k].ph)setSrc(k,'Manual');const c=sel('data-kl',k);if(c){const x=klOf(k);c.textContent=x==null?'—':fmt(x);c.style.color=x!=null&&x<0?'var(--bad)':''}side()});
@@ -1294,6 +1587,35 @@ function pFlow(v){
   $('#fSave').onclick=()=>{const m=ms().filter(x=>has(cur[x.key].e)),neg=m.filter(x=>klOf(x.key)<0&&cur[x.key].st==='Working');if(!m.length){toast('Enter at least one reading.',1);return}if(neg.length){toast(mShort(neg[0])+' is lower than before — fix it or set status to Maintenance.',1);return}
     db.flow[date]=db.flow[date]||{};m.forEach(x=>{const c=cur[x.key],o={s:c.prev==null?N(c.e):c.prev,e:N(c.e),src:c.src||'Manual'};if(c.st!=='Working')o.st=c.st;if(c.photo)o.photo=c.photo;db.flow[date][x.key]=o;
       const nd=Object.keys(db.flow).filter(d=>d>date&&db.flow[d][x.key]).sort()[0];if(nd)db.flow[nd][x.key].s=o.e});save();chainChanged();toast(m.length+' meter readings saved for '+(zone?'zone '+zone:'all zones'));load();draw()};
+  // every saved reading as one flat row; db.flow is already in the page, so the server is not asked
+  const flAll=()=>{const out=[];Object.keys(db.flow).forEach(d=>{const day=db.flow[d]||{};
+    Object.keys(day).forEach(k=>{const m=NET_BY[k];if(!m)return;const x=day[k]||{};
+      out.push({date:d,key:k,m:m,s:N(x.s),e:N(x.e),kl:(N(x.e)-N(x.s))*m.mf,st:x.st||'Working',src:x.src||'Manual',photo:x.photo||'',nm:x.nm||''})})});return out};
+  let flShown=[];   // what the filter matched, every page of it - this is what Excel gets
+  const flList=()=>{const only=rfv('flF','x'),zf=rfv('flF','y'),
+      rows=rfRows('flF',flAll(),e=>e.date,e=>(!only||e.key===only)&&(!zf||String(e.m.zone)===zf))
+        .sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:NET_IX[a.key]-NET_IX[b.key]);
+    flShown=rows;
+    const nd=new Set(rows.map(r=>r.date)).size,nm=new Set(rows.map(r=>r.key)).size;
+    $('#flSum').innerHTML=rows.length?'<div class="hint info" style="margin-bottom:10px">'+rows.length+' reading'+(rows.length===1?'':'s')+
+      ' \u00b7 '+nd+' day'+(nd===1?'':'s')+' \u00b7 '+nm+' meter'+(nm===1?'':'s')+
+      /* the rows add up ALONG the chain, so this sum is not water supplied - say so plainly */
+      ' \u00b7 these rows add to <b>'+fmt(sum(rows,r=>r.kl))+' KL</b>'+(nm>1?' \u2014 not water supplied: a meter further down the chain measures the same water again. For water supplied see the Water Distribution Report.':'')+'</div>':'';
+    $('#flList').innerHTML=table([{h:'Date',f:e=>dmy(e.date)},
+      {h:'Meter (location)',f:e=>'<b>'+esc(mShort(e.m))+'</b>'+(e.m.loc?' <span style="color:var(--muted)">('+esc(e.m.loc)+')</span>':'')},
+      {h:'Zone',f:e=>e.m.zone==null?'\u2014':String(e.m.zone)},
+      {h:'Start reading',n:1,f:e=>fmt(e.s)},{h:'End reading',n:1,f:e=>fmt(e.e)},
+      {h:'Flow (KL)',n:1,f:e=>e.kl<0?badge(fmt(e.kl)+' \u2014 check meter','bad'):'<b>'+fmt(e.kl)+'</b>'},
+      {h:'Status',f:e=>badge(e.st,e.st==='Working'?'ok':'warn')},
+      {h:'Source',f:e=>e.photo?'<a href="'+esc(e.photo)+'" target="_blank" rel="noopener">'+badge('Photo','ok')+'</a>':badge(e.src,e.src==='Photo'?'ok':'mute')}]
+      .concat((CAN_DEL||CAN_EDIT)?[{h:'',f:e=>actCell('WOM Flow Reading',e.nm,'fldel')}]:[]),
+      rows,{page:10,ord:'flF',empty:rfEmpty('flF')});
+    bindDel($('#flList'),'fldel','WOM Flow Reading','flow','The next reading of this meter keeps the figures it was saved with \u2014 check it after deleting.<br>The History page will still show who made this entry.')};
+  $('#flX').onclick=()=>{if(!flShown.length){toast(rfNoDates('flF')?'Pick the From and To dates first.':'Nothing matches the filter.',1);return}
+    downloadXlsx('Flow meter readings '+rfv('flF','from')+' to '+rfv('flF','to'),
+      ['Date','Meter','Location','Zone','MF','Start reading','End reading','Flow (KL)','Status','Source'],
+      flShown.map(e=>[dmy(e.date),mShort(e.m),e.m.loc||'',e.m.zone==null?'':e.m.zone,e.m.mf,e.s,e.e,r2(e.kl),e.st,e.photo?'Photo':e.src]))};
+  rfBind('flF',flList);
   load();draw()}
 
 /* ============ Water distribution report: village-wise water (KL) and LPCD from the daily Flow Meters readings ============ */
@@ -1445,48 +1767,105 @@ function pConsumer(v){
 
 /* ============ Power ============ */
 function pPower(v){
-  v.innerHTML=head('power')+'<div class="cols2"><div class="card"><h3>Electricity meter reading</h3><div id="pForm"></div><div id="pHint"></div><div class="actions"><button class="btn pri" id="pSave" type="button">Save reading</button><span class="note">Entered in the office from the meter / bill</span></div></div>'+
-    '<div class="card"><h3>Guarantee check</h3><div class="kv" id="pKv"></div></div></div><div class="card"><h3>Recent readings</h3>'+rfBar('pF',[{l:'Meter',o:(BOOT.power_meters||[]).map(s=>({v:s,l:s}))}])+'<div id="pList"></div></div>'+
-    '<div class="card"><h3>Monthly electricity bill</h3><div id="pbForm"></div><div class="kv" id="pbKv"></div><div class="actions"><button class="btn pri" id="pbSave" type="button">Save bill</button></div><div id="pbList" style="margin-top:12px"></div></div>';
+  v.innerHTML=head('power')+
+    '<div class="card"><h3>Monthly electricity bill</h3><div id="pbForm"></div>'+
+    '<h3 style="margin-top:20px">Bills for this month <span class="b info" id="pbCnt"></span></h3>'+
+    '<div class="tw"><table class="t"><thead><tr><th>Connection</th><th>Consumer no.</th><th class="n">Units as per bill</th><th class="n">Surcharge (\u20b9)</th><th class="n">PF surcharge (\u20b9)</th><th class="n">Other (\u20b9)</th><th>Document</th><th>Remarks</th><th></th></tr></thead><tbody id="pbRows"></tbody>'+
+    '<tfoot><tr><th>Total</th><th></th><th class="n" id="pbTk">0</th><th class="n" id="pbTs">0</th><th class="n" id="pbTp">0</th><th class="n" id="pbTo">0</th><th></th><th></th><th></th></tr></tfoot></table></div>'+
+    '<div class="btnrow"><button class="btn" id="pbAdd" type="button">+ Add another bill</button></div>'+
+    '<div class="kv" id="pbKv"></div><div class="actions"><button class="btn pri" id="pbSave" type="button">Save bill</button></div><div id="pbList" style="margin-top:12px"></div></div>';
   const SITES=BOOT.power_meters||[],PM={};(BOOT.power_meter_list||[]).forEach(p=>PM[p.name]=p);const mfOf=s=>N((PM[s]||{}).mf)||1;
-  const guarOf=d=>{const r=dayKL(db.raw,d),w=dayKL(db.wtp,d);return r&&w?guarKwh(r,w):null};
-  const F=[{k:'date',l:'Date',t:'date',req:1},{k:'site',l:'Electricity meter / site',t:'select',o:SITES,blank:false,req:1},{k:'start',l:'Start kWh reading',t:'number',ro:1,step:'any'},{k:'end',l:'End kWh reading',t:'number',req:1,step:'any'},{k:'mf',l:'Multiplying factor (MF)',t:'number',ro:1},{k:'kwh',l:'Consumed (kWh) = (end − start) × MF',t:'calc'},
-    {k:'func',l:'Plant functional?',t:'select',o:['Yes','Partial','No'],blank:false},{k:'fail',l:'Power failure (hours)',t:'number',step:'any',min:0},{k:'remarks',l:'Remarks',t:'textarea',w:'full'}];
-  const form=mountForm($('#pForm'),F,{date:TODAY,site:SITES[0],func:'Yes',fail:0},(f,k)=>{
-    const d=f.get('date')||TODAY;
-    if(k==='date'||k==='site'||k===null){const a=sortBy(db.power.filter(e=>e.site===f.get('site')&&e.date<d),'date');f.set('start',a.length?a[a.length-1].end:'')}
-    const mf=mfOf(f.get('site'));f.set('mf',mf);const kwh=has(f.get('end'))&&has(f.get('start'))?(N(f.get('end'))-N(f.get('start')))*mf:null;f.set('kwh',kwh==null?'':kwh);
-    const g=guarOf(d);
-    $('#pKv').innerHTML='<div>Intake water ('+RAWN()+')</div><div>'+(dayKL(db.raw,d)?fmt(dayKL(db.raw,d))+' KL':'not entered')+'</div><div>Clear water</div><div>'+(dayKL(db.wtp,d)?fmt(dayKL(db.wtp,d))+' KL':'not entered')+'</div><div>Guaranteed energy</div><div>'+(g==null?'—':fmt(g)+' kWh')+'</div><div>Consumed</div><div>'+(kwh==null?'—':fmt(kwh)+' kWh')+'</div><div>Excess</div><div>'+(g==null||kwh==null?'—':(kwh>g?'<span style="color:var(--bad)">'+fmt(kwh-g)+' kWh</span>':'<span style="color:var(--ok)">none</span>'))+'</div><div>Approx. deduction @ ₹'+db.cfg.unit+'</div><div>'+(g==null||kwh==null?'—':inr(Math.max(0,kwh-g)*db.cfg.unit))+'</div>';
-    if(kwh!=null&&kwh<0)hint($('#pHint'),'End reading is lower than start — check the digits.','bad');else if(kwh!=null&&g!=null&&kwh>g)hint($('#pHint'),'Consumption is above the guaranteed energy for the water treated — this reduces the bill.','warn');else if(kwh!=null&&g!=null)hint($('#pHint'),'Within the guaranteed energy.','ok');else hint($('#pHint'),'','info')});
-  const list=()=>{$('#pList').innerHTML=table([{h:'Date',f:e=>dmy(e.date)},{h:'Meter',f:e=>esc(e.site)},{h:'Start',n:1,f:e=>fmt(e.start)},{h:'End',n:1,f:e=>fmt(e.end)},{h:'kWh',n:1,f:e=>'<b>'+fmt(e.kwh)+'</b>'},{h:'Guaranteed',n:1,f:e=>{const g=guarOf(e.date);return g==null?'—':fmt(g)}},{h:'Excess',n:1,f:e=>{const g=guarOf(e.date);return g==null?'—':(e.kwh>g?badge(fmt(e.kwh-g),'bad'):badge('none','ok'))}},{h:'Failure (h)',n:1,f:e=>e.fail}],sortBy(rfRows('pF',db.power,e=>e.date,e=>{const x=rfv('pF','x');return !x||e.site===x}),'date').reverse(),{page:10,empty:rfEmpty('pF')})};
-  $('#pSave').onclick=()=>{if(!form.check()){toast('Please fill the required fields (*).',1);return}
-    const x=form.vals(),e=N(x.end),s=has(x.start)?N(x.start):e;if(e<s){toast('End reading is lower than start.',1);return}
-    const nxP=sortBy(db.power.filter(p=>p.site===x.site&&p.date>x.date),'date')[0];if(nxP&&e>N(nxP.end)){toast('End reading is higher than the next saved reading ('+fmt(nxP.end)+' on '+dmy(nxP.date)+').',1);return}
-    db.power=db.power.filter(p=>!(p.date===x.date&&p.site===x.site));db.power.push({date:x.date,site:x.site,start:s,end:e,kwh:(e-s)*mfOf(x.site),fail:N(x.fail),func:x.func,remarks:x.remarks});
-    if(nxP){nxP.start=e;nxP.kwh=(N(nxP.end)-e)*mfOf(x.site)}save();toast('Power reading saved — '+fmt((e-s)*mfOf(x.site))+' kWh');form.set('end','');form.refresh();list();pbList()};
-  const PBK=['kwh','rate','fixed','sur','pf','other','remarks'];
-  const pbVals=f=>({kwh:N(f.get('bkwh')),rate:N(f.get('brate')),fixed:N(f.get('bfixed')),sur:N(f.get('bsur')),pf:N(f.get('bpf')),other:N(f.get('bother')),remarks:f.get('bremarks')||''});
-  const pbCalc=f=>{const ym=f.get('bm');if(!ymOK(ym)){$('#pbKv').innerHTML='';return}const p=powerMonth(ym,null,pbVals(f));
+  // a month holds one row per electricity connection; its totals are the sum of those rows
+  const PBK=['rate','fixed','remarks'];
+  const PBCONN=BOOT.power_meters||[];
+  const pbRow=r=>{r=r||{};return '<tr class="pbr">'+
+    '<td><select class="pb-conn" style="min-width:185px" aria-label="Connection"><option value=""></option>'+PBCONN.map(s=>'<option value="'+esc(s)+'"'+(r.conn===s?' selected':'')+'>'+esc(s)+'</option>').join('')+'</select></td>'+
+    '<td><input class="pb-cno" value="'+esc(r.cno||'')+'" placeholder="fills in" style="width:130px" aria-label="Consumer number"></td>'+
+    '<td class="n"><input class="pb-kwh" type="number" step="any" min="0" style="width:110px" value="'+esc(r.kwh==null||r.kwh===''?'':r.kwh)+'" aria-label="Units as per bill"></td>'+
+    '<td class="n"><input class="pb-sur" type="number" step="any" min="0" style="width:100px" value="'+esc(r.sur==null||r.sur===''?'':r.sur)+'" aria-label="Surcharge"></td>'+
+    '<td class="n"><input class="pb-pf" type="number" step="any" min="0" style="width:100px" value="'+esc(r.pf==null||r.pf===''?'':r.pf)+'" aria-label="PF surcharge"></td>'+
+    '<td class="n"><input class="pb-oth" type="number" step="any" style="width:100px" value="'+esc(r.other==null||r.other===''?'':r.other)+'" aria-label="Other deductions"></td>'+
+    '<td><input type="hidden" class="pb-doc" value="'+esc(r.doc||'')+'"><span class="pb-docv"></span></td>'+
+    '<td><input class="pb-rem" value="'+esc(r.remarks||'')+'" placeholder="Remarks" style="min-width:110px" aria-label="Remarks"></td>'+
+    '<td><button class="x pb-del" type="button" title="Remove this bill">\u00d7</button></td></tr>'};
+  const PBCNO={},PBISCNO={};(BOOT.power_meter_list||[]).forEach(p=>{if(p.cno){PBCNO[p.name]=p.cno;PBISCNO[p.cno]=1}});
+  const pbBody=()=>$('#pbRows');
+  // the scanned bill itself; a PDF as readily as a photo, so API.pick (camera only) is not used here
+  const pbPick=()=>new Promise(res=>{const i=document.createElement('input');i.type='file';
+    i.accept='application/pdf,image/*';i.onchange=()=>res(i.files[0]||null);i.click()});
+  const pbDoc=tr=>{const u=$('.pb-doc',tr).value;
+    $('.pb-docv',tr).innerHTML=u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">View bill</a> <button class="x pb-docx" type="button" title="Remove the document">\u00d7</button>'
+      :'<button class="btn sm ghost pb-docadd" type="button">Attach</button>'};
+  const pbAddRow=r=>{pbBody().insertAdjacentHTML('beforeend',pbRow(r));pbDoc(pbBody().lastElementChild)};
+  const pbRows=()=>$$('.pbr',pbBody()).map(tr=>({conn:$('.pb-conn',tr).value,cno:$('.pb-cno',tr).value.trim(),
+      kwh:N($('.pb-kwh',tr).value),sur:N($('.pb-sur',tr).value),pf:N($('.pb-pf',tr).value),
+      other:N($('.pb-oth',tr).value),doc:$('.pb-doc',tr).value,remarks:$('.pb-rem',tr).value.trim()}))
+    .filter(r=>r.conn||r.cno||r.kwh||r.sur||r.pf||r.other||r.doc||r.remarks);
+  const pbVals=f=>{const L=pbRows();return {kwh:sum(L,r=>r.kwh),rate:N(f.get('brate')),fixed:N(f.get('bfixed')),
+    sur:sum(L,r=>r.sur),pf:sum(L,r=>r.pf),other:sum(L,r=>r.other),remarks:f.get('bremarks')||'',lines:L}};
+  const pbFoot=()=>{const L=pbRows();$('#pbTk').textContent=fmt(sum(L,r=>r.kwh),2);$('#pbTs').textContent=fmt(sum(L,r=>r.sur),2);
+    $('#pbTp').textContent=fmt(sum(L,r=>r.pf),2);$('#pbTo').textContent=fmt(sum(L,r=>r.other),2);
+    $('#pbCnt').textContent=L.length+(L.length===1?' bill':' bills')};
+  const pbCalc=f=>{pbFoot();const ym=f.get('bm');if(!ymOK(ym)){$('#pbKv').innerHTML='';return}const p=powerMonth(ym,null,pbVals(f));
     $('#pbKv').innerHTML='<div>Raw water · OHT supply (ML)</div><div>'+fmt(r2(p.c4),2)+' · '+fmt(r2(p.c5),2)+'</div><div>Total monthly KWH (Y × '+fmt(r2(p.c6),2)+' + fixed '+fmt(p.c8,2)+')</div><div>'+fmt(p.c9,2)+'</div>'+
       '<div>Excess consumption (KWH)</div><div>'+fmt(p.c11,2)+'</div><div>Deduction @ energy charges</div><div>'+inr(p.c12)+'</div><div><b>Total deductions</b></div><div><b>'+inr(p.total,2)+'</b></div>'};
-  const pbFill=(f,ym)=>{const b=(db.pbill||{})[ym],d={kwh:monthData(ym).kwh||'',rate:db.cfg.unit,fixed:0,sur:0,pf:0,other:0,remarks:''};PBK.forEach(k=>f.set('b'+k,b?b[k]:d[k]))};
-  const pbForm=mountForm($('#pbForm'),[{k:'bm',l:'Month',t:'month',req:1},{k:'bkwh',l:'Monthly KWH @ Actual bill (incl. intake, WTP, IPS)',t:'number',step:'any',req:1},{k:'brate',l:'Per unit charges as per actual bill (₹/kWh)',t:'number',step:'any',req:1},
-    {k:'bfixed',l:'Monthly KWH for fixed components (submeter)',t:'number',step:'any',min:0},{k:'bsur',l:'Deduction of surcharge on Outstanding Payment (₹)',t:'number',step:'any',min:0},{k:'bpf',l:'Deduction of PF surcharge (₹)',t:'number',step:'any',min:0},
-    {k:'bother',l:'Any other deductions (₹)',t:'number',step:'any'},{k:'bremarks',l:'Remarks',t:'textarea',w:'full'}],{bm:mk(addDays(mk(TODAY)+'-01',-1))},(f,k)=>{if((k==='bm'||k===null)&&ymOK(f.get('bm')))pbFill(f,f.get('bm'));pbCalc(f)});
-  const pbList=()=>{const ks=Object.keys(db.pbill||{}).sort().reverse();$('#pbList').innerHTML=ks.length?arrTable(['Month','Bill KWH','Total monthly KWH (guarantee)','Excess KWH','Energy deduction (₹)','Surcharge (₹)','PF surcharge (₹)','Other (₹)','Total deductions (₹)'],
-    ks.map(ym=>{const p=powerMonth(ym);return [monthName(ym),fmt(p.c10),fmt(p.c9,2),fmt(p.c11,2),fmt(p.c12),fmt(p.sur),fmt(p.pf),fmt(p.other),fmt(p.total,2)]})):''};
+  const pbFill=(f,ym)=>{const b=(db.pbill||{})[ym],d={rate:db.cfg.unit,fixed:0,remarks:''};
+    PBK.forEach(k=>f.set('b'+k,b&&b[k]!=null&&b[k]!==''?b[k]:d[k]));
+    // a bill saved before connection rows existed still has its totals, so show it as one row
+    const L=b&&b.lines&&b.lines.length?b.lines:(b?[{kwh:b.kwh,sur:b.sur,pf:b.pf,other:b.other}]:[{}]);
+    pbBody().innerHTML='';L.forEach(pbAddRow)};
+  const pbForm=mountForm($('#pbForm'),[{k:'bm',l:'Month',t:'month',req:1},{k:'brate',l:'Per unit charges as per actual bill (₹/kWh)',t:'number',step:'any',req:1},
+    {k:'bfixed',l:'Monthly KWH for fixed components (submeter)',t:'number',step:'any',min:0},{k:'bremarks',l:'Remarks',t:'textarea',w:'full'}],{bm:mk(addDays(mk(TODAY)+'-01',-1))},(f,k)=>{if((k==='bm'||k===null)&&ymOK(f.get('bm')))pbFill(f,f.get('bm'));pbCalc(f)});
+  pbBody().addEventListener('input',()=>pbCalc(pbForm));
+  // the consumer number is the connection's, not the month's - fill it in, but never over a number typed by hand
+  pbBody().addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('.pb-conn');
+    if(s){const c=$('.pb-cno',s.closest('tr')),want=PBCNO[s.value]||'',now=(c.value||'').trim();
+      if(want&&(!now||PBISCNO[now]))c.value=want}
+    pbCalc(pbForm)});
+  pbBody().addEventListener('click',e=>{
+    const add=e.target.closest&&e.target.closest('.pb-docadd');
+    if(add){const tr=add.closest('tr');add.disabled=true;
+      pbPick().then(f=>{if(!f){add.disabled=false;return}add.textContent='uploading\u2026';
+        return API.upload(f).then(u=>{$('.pb-doc',tr).value=u;pbDoc(tr);pbCalc(pbForm);toast('Bill document attached')})})
+        .catch(()=>{add.disabled=false;add.textContent='Attach';toast('The document could not be uploaded \u2014 try again.',1)});return}
+    const rm=e.target.closest&&e.target.closest('.pb-docx');
+    if(rm){const tr=rm.closest('tr');$('.pb-doc',tr).value='';pbDoc(tr);pbCalc(pbForm);return}
+    if(e.target.classList.contains('pb-del')){e.target.closest('tr').remove();if(!$$('.pbr',pbBody()).length)pbAddRow();pbCalc(pbForm)}});
+  $('#pbAdd').onclick=()=>{pbAddRow();pbCalc(pbForm)};
+  // a WOM Power Bill is named after its month, and db.pbill is keyed by that same month, so ym is the record itself
+  const pbList=()=>{const ks=Object.keys(db.pbill||{}).sort();$('#pbList').innerHTML=ks.length?arrTable(['Month','Bill KWH','Guarantee KWH','Excess KWH','Energy deduction (₹)','Surcharge (₹)','PF surcharge (₹)','Other (₹)','Total deductions (₹)'].concat(CAN_DEL?['']:[]),
+    ks.map(ym=>{const p=powerMonth(ym);
+      return [monthName(ym),
+        fmt(p.c10),fmt(p.c9,2),fmt(p.c11,2),fmt(p.c12),fmt(p.sur),fmt(p.pf),fmt(p.other),fmt(p.total,2)].concat(CAN_DEL?[{html:'<button class="btn sm bad" type="button" data-bdel="'+esc(ym)+'">Delete</button>'}]:[])}),{page:0}):'';bindDel($('#pbList'),'bdel','WOM Power Bill','power')};
   $('#pbSave').onclick=()=>{const ym=pbForm.get('bm');if(!pbForm.check()||!ymOK(ym)){toast('Please fill the required fields (*).',1);return}
-    db.pbill=db.pbill||{};db.pbill[ym]=pbVals(pbForm);save();toast('Electricity bill saved for '+monthName(ym));pbForm.refresh();pbList()};
-  rfBind('pF',list);list();pbList()}
+    const V=pbVals(pbForm);
+    if(!V.lines.length){toast('Add at least one bill \u2014 fill a row in the table above.',1);return}
+    const blank=V.lines.filter(r=>!r.conn);if(blank.length){toast('Choose the connection for every bill row.',1);return}
+    const seen={},twice=V.lines.filter(r=>seen[r.conn]?true:(seen[r.conn]=1,false));
+    if(twice.length){toast('\u201c'+twice[0].conn+'\u201d is listed twice \u2014 one row per connection.',1);return}
+    db.pbill=db.pbill||{};db.pbill[ym]=V;save();
+    toast(V.lines.length+' bill'+(V.lines.length>1?'s':'')+' saved for '+monthName(ym)+' \u2014 total '+fmt(V.kwh,2)+' units');
+    pbForm.refresh();pbList()};
+  pbList()}
 
 /* ============ Complaints ============ */
 function pComplaint(v){
   let filt='all';
-  v.innerHTML=head('complaint')+'<div class="card"><h3>Register a complaint <span class="sp btnrow" style="margin:0"><button class="btn sm ghost" id="cImpB" type="button">Paste CM Helpline sheet</button></span></h3>'+
-    '<div id="cImp" hidden><div class="fld"><label for="cImpT">Paste rows from the daily CM Helpline sheet (tab-separated)</label><textarea id="cImpT" placeholder="Complaint ID   Name   Mobile   Village   Complaint date (dd-mm-yyyy)   Problem"></textarea></div><div class="btnrow"><button class="btn pri sm" id="cImpGo" type="button">Import complaints</button></div></div>'+
+  /* The CM Helpline paste importer is off the page (user, 17-12-2026: "isse ht do ... just hide this
+     button"). The code stays whole - put CM_PASTE back to true and the button and its box return. */
+  const CM_PASTE=false;
+  /* Upload Excel: on only when WOM Settings -> Complaints -> "Excel upload button on the
+     Complaints page" is ticked (user, 23-12-2026). The office turns it on and off itself. */
+  const CM_XLS=!!N(SET_F.complaint_excel_upload);
+  v.innerHTML=head('complaint')+'<div class="card"><h3>Register a complaint'+(CM_PASTE?' <span class="sp btnrow" style="margin:0"><button class="btn sm ghost" id="cImpB" type="button">Paste CM Helpline sheet</button></span>':'')+(CM_XLS?' <span class="sp btnrow" style="margin:0"><button class="btn sm" id="cxB" type="button">Upload Excel</button><button class="btn sm ghost" id="cxT" type="button">Blank sheet</button></span>':'')+'</h3>'+(CM_XLS?'<div id="cxBox"></div>':'')+
+    (CM_PASTE?'<div id="cImp" hidden><div class="fld"><label for="cImpT">Paste rows from the daily CM Helpline sheet (tab-separated)</label><textarea id="cImpT" placeholder="Complaint ID   Name   Mobile   Village   Complaint date (dd-mm-yyyy)   Problem"></textarea></div><div class="btnrow"><button class="btn pri sm" id="cImpGo" type="button">Import complaints</button></div></div>':'')+
     '<div id="cForm"></div><div id="cHint"></div><div class="actions"><button class="btn pri" id="cSave" type="button">Save complaint</button></div></div>'+
-    '<div class="card"><h3>Complaint register</h3>'+rfBar('cF')+'<div class="tabs" id="cTabs"></div><div id="cList"></div></div>';
+    '<div class="card"><h3>Complaint register</h3>'+rfBar('cF',null,'Name, phone, complaint ID, village, block, problem\u2026')+'<div class="tabs" id="cTabs"></div><div id="cList"></div></div>'+
+    /* what one complaint holds, the whole of it - opened by clicking its row in the register
+       (user, 24-12-2026: "list me click kre toh open ho ki kya details h") */
+    '<div class="modal-bg" id="cdM" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cdT" style="max-width:720px">'+
+      '<div class="toolbar" style="margin-bottom:12px;align-items:center"><h3 id="cdT" style="margin:0"></h3>'+
+      '<button class="btn sm" id="cdX" type="button" style="margin-left:auto">Close</button></div><div id="cdBody"></div></div></div>';
   const F=[{k:'id',l:'Complaint / ticket ID',t:'text',req:1},{k:'src',l:'Source',t:'select',o:['CM Helpline','Phone','Village visit','Other'],blank:false},{k:'name',l:'Complainant name',t:'text',req:1},{k:'mobile',l:'Mobile number',t:'tel'},
     {k:'vid',l:'Village',t:'select',o:VILLAGES.map(x=>({v:x.id,l:x.name+' — '+x.gp})),req:1},{k:'type',l:'Complaint type',t:'select',o:[{v:'G',l:'G — General'},{v:'D',l:'D — Demand that cannot be fulfilled as per agreement'},{v:'T',l:'T — Third party damage'}],blank:false,req:1},
     {k:'cat',l:'Problem',t:'select',o:['No water supply','Low pressure','Water quality','Leakage','Meter issue','Extension demand','Other'],blank:false},{k:'cdate',l:'Complaint date',t:'date',req:1},{k:'recv',l:'Received by contractor',t:'date',req:1},{k:'res',l:'Resolved date',t:'date'},{k:'closed',l:'Closing date',t:'date'},
@@ -1496,20 +1875,94 @@ function pComplaint(v){
     const rc=f.get('recv');if(!rc){f.set('age','');return}const age=diffDays(rc,f.get('res')||TODAY);f.set('age',age+(age===1?' day':' days')+(f.get('res')?'':' (open)'));
     if(f.get('type')==='G')hint($('#cHint'),age>C.slaDays?'<b>Event above 48 hours</b> — counts towards the complaint-redressal deduction.':'Within the 48-hour limit ('+age+' day'+(age===1?'':'s')+').',age>C.slaDays?'bad':'ok');
     else hint($('#cHint'),'D and T type complaints are not counted for the 48-hour event (per the PDF note).','info')});
+  const cdClose=()=>{$('#cdM').hidden=true};
+  const cdOpen=i=>{const c=db.complaints[i];if(!c)return;const x=cVil(c),kv=(k,v)=>'<div>'+esc(k)+'</div><div>'+v+'</div>';
+    $('#cdT').textContent='Complaint '+c.id;
+    $('#cdBody').innerHTML='<div class="kv">'+
+      kv('Source',esc(c.src||'\u2014'))+kv('Complainant',esc(c.name||'\u2014'))+kv('Mobile',esc(c.mobile||'\u2014'))+
+      kv('Village',esc(x.name||'\u2014')+(x.out?' <span class="b bad">outside the 78</span>':x.gp?' <span class="mute">\u00b7 '+esc(x.gp)+'</span>':''))+
+      kv('Block',esc(x.block||'\u2014'))+kv('Type',c.type==='G'?'G \u2014 General':esc(c.type||'\u2014'))+
+      kv('Problem',esc(c.cat||'\u2014'))+kv('Complaint date',dmy(c.cdate))+kv('Received by contractor',dmy(c.recv))+
+      kv('Resolved',dmy(c.res))+kv('Closed',dmy(c.closed))+kv('Status',badge(c.status,c.status==='Closed'?'ok':c.status==='Resolved'?'info':'warn'))+
+      (c.type==='G'?kv('Event above 48 hours',events(c)?badge('1','bad'):badge('0','ok')):'')+'</div>'+
+      '<div style="margin-top:16px"><div class="help" style="margin-bottom:5px">Details</div>'+
+      '<div style="white-space:pre-wrap;font-size:13px;line-height:1.65;border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-height:40vh;overflow:auto">'+
+      (String(c.detail||'').trim()?esc(c.detail):'<span class="mute">nothing was written</span>')+'</div></div>'+
+      /* A complaint is often settled in the village days before the office hears of it, and
+         "Resolve today" can only write today. Here the real day is typed in. The 48 h event is
+         worked out from received -> resolved, so it corrects itself the moment this is saved. */
+      (cVil(c).out?'':'<div class="card" style="margin-top:16px;padding:14px 16px"><h3 style="margin:0 0 10px">Correct the dates</h3>'+
+        '<div class="fgrid"><div class="fld"><label for="cdS">Status</label><select class="in" id="cdS">'+
+          ['Open','Assigned','Resolved','Closed'].map(o=>'<option'+(o===c.status?' selected':'')+'>'+o+'</option>').join('')+'</select></div>'+
+        '<div class="fld"><label for="cdR">Resolved on</label><input type="date" id="cdR" value="'+esc(c.res||'')+'" max="'+TODAY+'"'+(backMin()?' min="'+backMin()+'"':'')+'></div>'+
+        '<div class="fld"><label for="cdC">Closed on</label><input type="date" id="cdC" value="'+esc(c.closed||'')+'" max="'+TODAY+'"'+(backMin()?' min="'+backMin()+'"':'')+'></div></div>'+
+        '<div class="btnrow" style="margin:12px 0 0"><button class="btn pri sm" id="cdGo" type="button">Save the change</button></div>'+
+        '<div class="help" style="margin-top:8px">Received by the contractor on '+dmy(c.recv)+'. The event above 48 hours is counted from that day to the day it was resolved.</div></div>');
+    if($('#cdGo')){
+      $('#cdGo').onclick=()=>{const st=$('#cdS').value,r=$('#cdR').value||'',cl=$('#cdC').value||'';
+        if((st==='Resolved'||st==='Closed')&&!r){toast('Put in the day it was resolved.',1);return}
+        if(r&&c.recv&&r<c.recv){toast('It cannot be resolved before '+dmy(c.recv)+', the day it reached the contractor.',1);return}
+        if(cl&&r&&cl<r){toast('It cannot be closed before the day it was resolved.',1);return}
+        if(cl&&!r){toast('Put in the day it was resolved before closing it.',1);return}
+        c.res=r;c.closed=cl;c.status=st;if(st==='Open'||st==='Assigned'){c.res='';c.closed=''}
+        save();draw();renderNav(cur());cdClose();
+        toast('Complaint '+c.id+' \u2014 '+st.toLowerCase()+(c.res?' on '+dmy(c.res):''))}}
+    $('#cdM').hidden=false;$('#cdX').focus()};
   const act=(i,w)=>{const c=db.complaints[i];if(w==='res'){c.res=TODAY;c.status='Resolved'}else{c.closed=TODAY;c.status='Closed';if(!c.res)c.res=TODAY}save();draw();renderNav(cur());toast('Complaint '+c.id+' '+(w==='res'?'marked resolved':'closed'))};
   const draw=()=>{
     // filter: From / To on the resolved date (complaint date while still open)
-    const cd=c=>c.res||c.cdate,all=rfRows('cF',db.complaints.map((c,i)=>Object.assign({_i:i},c)),cd),late=all.filter(c=>isOpen(c)&&events(c)).length,counts={all:all.length,open:all.filter(isOpen).length,late,closed:all.filter(c=>!isOpen(c)).length};
+    const cd=c=>c.res||c.cdate,qw=rfQ('cF'),
+      // everything of a complaint the search may land on: the man, his phone, the id, where he is,
+      // what the trouble is, how it stands, and all four dates the way the page prints them
+      hay=c=>{const x=cVil(c);return [c.id,c.src,c.name,c.mobile,x.block,x.gp,x.name,c.type,c.cat,c.status,
+        dmy(c.cdate),dmy(c.recv),dmy(c.res),dmy(c.closed),c.detail].filter(Boolean).join(' ')},
+      all=rfRows('cF',db.complaints.map((c,i)=>Object.assign({_i:i},c)),cd,c=>rfHit(qw,hay(c))),late=all.filter(c=>isOpen(c)&&events(c)).length,counts={all:all.length,open:all.filter(isOpen).length,late,closed:all.filter(c=>!isOpen(c)).length};
     $('#cTabs').innerHTML=[['all','All'],['open','Open'],['late','Overdue (>48 h)'],['closed','Resolved / closed']].map(t=>'<button class="tab'+(filt===t[0]?' on':'')+'" data-f="'+t[0]+'" type="button">'+t[1]+' · '+counts[t[0]]+'</button>').join('');
     $$('#cTabs .tab').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
-    const rows=all.filter(c=>filt==='all'||(filt==='open'&&isOpen(c))||(filt==='late'&&isOpen(c)&&events(c))||(filt==='closed'&&!isOpen(c))).sort((a,b)=>cd(a)<cd(b)?-1:cd(a)>cd(b)?1:a.recv<b.recv?-1:a.recv>b.recv?1:0);rows.forEach((c,n)=>c._n=n+1);
-    $('#cList').innerHTML=table([{h:'S.No.',n:1,f:c=>c._n},{h:'ID',f:c=>'<b>'+esc(c.id)+'</b><div class="help">'+esc(c.src)+'</div>'},{h:'Name',f:c=>esc(c.name||'')},{h:'Phone',f:c=>esc(c.mobile||'')},{h:'Block',f:c=>esc(cVil(c).block||'')},{h:'Village',f:c=>{const x=cVil(c);return esc(x.name)+'<div class="help">'+(x.out?'outside the 78 villages':esc(x.gp))+'</div>'}},{h:'Type',f:c=>badge(c.type,c.type==='G'?'info':'mute')},{h:'Problem',f:c=>esc(c.cat)},{h:'Complaint',f:c=>dmy(c.cdate)},{h:'Received',f:c=>dmy(c.recv)},{h:'Resolved',f:c=>dmy(c.res)},
-      {h:'Event above 48 hours',f:c=>c.type!=='G'?'':events(c)?badge('1','bad'):badge('0','ok')},{h:'Status',f:c=>badge(c.status,c.status==='Closed'?'ok':c.status==='Resolved'?'info':'warn')},
-      {h:'',f:c=>cVil(c).out?'':isOpen(c)?'<button class="btn sm" data-a="res" data-i="'+c._i+'" type="button">Resolve today</button>':c.status==='Resolved'?'<button class="btn sm" data-a="close" data-i="'+c._i+'" type="button">Close</button>':''}],rows,{page:10,empty:rfEmpty('cF')});
-    $$('#cList [data-a]').forEach(b=>b.onclick=()=>act(+b.dataset.i,b.dataset.a))};
+    const rows=all.filter(c=>filt==='all'||(filt==='open'&&isOpen(c))||(filt==='late'&&isOpen(c)&&events(c))||(filt==='closed'&&!isOpen(c))).sort((a,b)=>cd(a)>cd(b)?-1:cd(a)<cd(b)?1:a.recv>b.recv?-1:a.recv<b.recv?1:0);rows.forEach((c,n)=>{c._n=n+1;c._cls='clk';c._attr=' data-ci="'+c._i+'" title="Open the complaint"'});
+    $('#cList').innerHTML=table([{h:'S.No.',n:1,f:c=>c._n},{h:'ID',f:c=>'<b>'+esc(c.id)+'</b><div class="help nw" title="'+esc(c.src||'')+'">'+esc(srcShort(c.src))+'</div>'},{h:'Name',f:c=>esc(c.name||'')},{h:'Phone',f:c=>esc(c.mobile||'')},{h:'Block',f:c=>esc(cVil(c).block||'')},{h:'Village',f:c=>{const x=cVil(c);return esc(x.name)+'<div class="help">'+(x.out?'outside the 78 villages':esc(x.gp))+'</div>'}},{h:'Type',f:c=>badge(c.type,c.type==='G'?'info':'mute')},{h:'Problem',f:c=>esc(c.cat)},{h:'Complaint',f:c=>dmy(c.cdate)},{h:'Received',f:c=>dmy(c.recv)},{h:'Resolved',f:c=>dmy(c.res)},
+      {h:'Event above 48 hours',hh:'Event above<br>48 hours',w:'78px',f:c=>c.type!=='G'?'':events(c)?badge('1','bad'):badge('0','ok')},{h:'Status',f:c=>badge(c.status,c.status==='Closed'?'ok':c.status==='Resolved'?'info':'warn')},
+      {h:'',w:'130px',f:c=>'<div class="cact">'+((cVil(c).out?'':isOpen(c)?'<button class="btn sm" data-a="res" data-i="'+c._i+'" type="button">Resolve today</button>':c.status==='Resolved'?'<button class="btn sm" data-a="close" data-i="'+c._i+'" type="button">Close</button>':'')+(eeBtn('WOM Complaint',c.id)+(CAN_DEL?'<button class="btn sm bad" data-cdel="'+esc(c.id)+'" type="button">Delete</button>':'')))+'</div>'}],rows,{page:10,ord:'cF',empty:rfEmpty('cF')});
+    $$('#cList [data-a]').forEach(b=>b.onclick=()=>act(+b.dataset.i,b.dataset.a));bindDel($('#cList'),'cdel','WOM Complaint','complaint')};
+  $('#cdX').onclick=cdClose;
+  $('#cdM').addEventListener('click',e=>{if(e.target===$('#cdM'))cdClose()});
+  /* hung on the list itself, not inside draw(), which runs again on every tab and every save.
+     A click on a button is the button's own; anywhere else on the row opens the complaint. */
+  $('#cList').addEventListener('click',e=>{if(e.target.closest('button,a,input,select'))return;
+    const t=e.target.closest('[data-ci]');if(t)cdOpen(+t.dataset.ci)});
+  /* Escape closes it. The page is rebuilt on every visit, so the listener is hung once on the
+     window and asks each time whether this page's window is still there and open. */
+  if(!window.__womCdEsc){window.__womCdEsc=1;
+    document.addEventListener('keydown',e=>{const m=document.getElementById('cdM');
+      if(e.key==='Escape'&&m&&!m.hidden)m.hidden=true})}
   const toIso=s=>{s=String(s||'').trim();let m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);if(m)return m[3]+'-'+pad(m[2])+'-'+pad(m[1]);m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?s:''};
-  $('#cImpB').onclick=()=>{$('#cImp').hidden=!$('#cImp').hidden};
-  $('#cImpGo').onclick=()=>{let n=0,skip=0;$('#cImpT').value.split(/\r?\n/).forEach(line=>{if(!line.trim())return;const c=line.split('\t').map(s=>s.trim()),vm=vByName(c[3]),d=toIso(c[4]);
+  /* The sheet is read on the server and shown back BEFORE anything is written: how many rows will
+     come in, and for each row left out, why. Only on Import is a complaint made. */
+  const cxShow=(o,fn)=>{const bad=(o.rows||[]).filter(r=>!r.ok);
+    $('#cxBox').innerHTML='<div class="hint '+(o.ok?'info':'bad')+'" style="margin:10px 0"><b>'+esc(fn)+'</b> \u2014 '+
+        o.ok+' complaint'+(o.ok===1?'':'s')+' ready to import'+(o.skip?' \u00b7 '+o.skip+' row'+(o.skip===1?'':'s')+' will be left out':'')+
+        '. Nothing is saved until you press Import.</div>'+
+      (bad.length?table([{h:'Complaint ID',f:r=>esc(r.id)||'\u2014'},{h:'Village',f:r=>esc(r.village)||'\u2014'},
+        {h:'Complaint date',f:r=>esc(r.cdate)||'\u2014'},{h:'Why it is left out',f:r=>esc(r.why)}],bad,{page:10}):'')+
+      '<div class="btnrow" style="margin-top:10px">'+(o.ok?'<button class="btn pri sm" id="cxGo" type="button">Import '+o.ok+' complaint'+(o.ok===1?'':'s')+'</button>':'')+
+        '<button class="btn sm" id="cxX" type="button">Cancel</button></div>';
+    $('#cxX').onclick=()=>{$('#cxBox').innerHTML=''};
+    if(o.ok)$('#cxGo').onclick=()=>{const b=$('#cxGo');b.disabled=true;b.textContent='importing\u2026';
+      API.imp('save',{rows:JSON.stringify(o.rows.filter(r=>r.ok))})
+        .then(r=>{toast(r.saved+' complaint'+(r.saved===1?'':'s')+' imported'+(r.skipped?' \u00b7 '+r.skipped+' left out':''),!r.saved);
+          $('#cxBox').innerHTML='';API.next=['complaint'];API.reload&&API.reload()})
+        .catch(e=>{b.disabled=false;b.textContent='Import';toast(mgErr(e)||'Not imported \u2014 check the sheet.',1)})}};
+  if(CM_XLS){
+    $('#cxB').onclick=()=>{API.pick('.xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').then(f=>{if(!f)return;
+      const b=$('#cxB');b.disabled=true;b.textContent='reading\u2026';$('#cxBox').innerHTML='';
+      return API.upload(f).then(u=>API.imp('read',{file_url:u})).then(o=>cxShow(o,f.name))
+        .catch(e=>toast(mgErr(e)||'The sheet could not be read.',1))
+        .finally(()=>{b.disabled=false;b.textContent='Upload Excel'})})};
+    $('#cxT').onclick=()=>{const b=$('#cxT');b.disabled=true;
+      API.imp('template').then(x=>saveXlsx(x,'Complaint upload sheet'))
+        .catch(e=>toast(mgErr(e)||'The blank sheet could not be made.',1)).finally(()=>{b.disabled=false})}}
+  if($('#cImpB'))$('#cImpB').onclick=()=>{$('#cImp').hidden=!$('#cImp').hidden};
+  if($('#cImpGo'))$('#cImpGo').onclick=()=>{let n=0,skip=0;$('#cImpT').value.split(/\r?\n/).forEach(line=>{if(!line.trim())return;const c=line.split('\t').map(s=>s.trim()),vm=vByName(c[3]),d=toIso(c[4]);
       if(!c[0]||!vm||!d||db.complaints.some(x=>x.id===c[0])){skip++;return}
       db.complaints.push({id:c[0],src:'CM Helpline',name:c[1]||'',mobile:c[2]||'',vid:vm.id,type:'G',cat:c[5]||'No water supply',cdate:d,recv:d,res:'',closed:'',status:'Open',detail:''});n++});
     save();draw();renderNav(cur());toast(n+(n===1?' complaint':' complaints')+' imported'+(skip?' · '+skip+' skipped (unknown village, bad date or duplicate ID)':''),!n);if(n){$('#cImpT').value='';$('#cImp').hidden=true}};
@@ -1535,7 +1988,8 @@ function billMonth(ym,opt){
 // the bill's formula steps (from the PDF), shown in the Formula pop-up
 const billSteps=allow=>[
   ['1 · Village amounts','Monthly O&M × (days supplied ÷ days in month) × (village census pop ÷ '+fmt(C.totalPop)+') — supply days come from the flow meters; only villages with coverage ≥ '+C.minCoverage+'%'],
-  ['2 · SLBM deductions','Pressure (Annexure 1 col. 13 = HSC with pressure < limit ÷ present population × village amount; or the figure typed) + potable water + per-capita supply + complaint redressal (Annexure 1 col. 15 = events above 48 hours × '+(compPctOf(bs)==null?'—':fmt(compPctOf(bs),1))+'% × village amount, at most the village amount)'],
+  ['2 · SLBM deductions','Pressure (Annexure 1 col. 13 = HSC with pressure < limit ÷ present population × village amount; or the figure typed) + potable water + per-capita supply + complaint redressal (step 2a)'],
+  ['2a · Complaint redressal (Annexure 1 col. 15)','For each village: min( village amount , events × village amount × '+(compPctOf(bs)==null?'—':fmt(compPctOf(bs),1))+'% ), then added up — the min() means one village can never lose more than its own amount. “Village amount” is col. 8, the amount after the supply days. One event = one G-type complaint that took more than '+N(C.slaDays)+' days ('+fmt(N(C.slaDays)*24)+' hours) from the day it reached the contractor to the day it was resolved; it counts in the month it was resolved, not the month it came in.'],
   ['3 · UFW deduction (Annexure O2)','UFW % = (raw water drawn − water filled in all OHT incl. additional bulk supply) ÷ raw water drawn × 100 — the OHT water is the water supplied to all zones from the flow meters (same as Annexure O4 col. 5) · deduct only above '+allow+'% · amount = gross × (UFW % − '+allow+') ÷ 100'],
   ['4 · Power deduction (Annexure O4)','Guaranteed KWH = Y '+fmt(C.kwhPerMLD,2)+' × lower of raw water and OHT supply (ML) + fixed components · excess = bill KWH − guaranteed · amount = excess × unit rate + surcharge + PF surcharge + other deductions'],
   ['5 · Net payable','Gross − SLBM − UFW − power'],['6 · GST','Net × '+C.gst+'%'],['7 · Payable incl. GST','']];
@@ -1563,10 +2017,10 @@ function billRes(){
     h+='<div class="row k4">'+kpi('Village amounts (gross)',inr(i.gross),B.verify?'PDF Annexure 1 total':B.elig+' villages supplied with coverage ≥ '+C.minCoverage+'%')+kpi('SLBM deductions',inr(i.slbm),B.slbmNote)+
       kpi('UFW deduction',inr(o.ufwAmt),'UFW '+fmt(o.ufwPct,2)+'% · after '+allow+'% allowance '+fmt(o.ufwAfter,2)+'%')+kpi('Power deduction',inr(o.powerAmt),'excess '+fmt(o.excess)+' kWh × ₹'+i.rate)+'</div>'+
       '<div class="row k3">'+kpi('Net payable (before GST)',inr(o.net),'gross − SLBM − UFW − power')+kpi('GST @ '+C.gst+'%',inr(o.gstAmt))+kpi('Payable amount incl. GST','<span style="color:var(--brand)">'+inr(o.payable)+'</span>',B.verify?'Jan 2023':monthName(bs.ym))+'</div>';
-    const fIn=['O&M '+inr(C.monthlyOM,2)+' · '+B.dim+' days in month',B.slbmNote,'raw water '+fmt(i.rawKL)+' KL · all OHT '+(i.ohtKL==null?'—':fmt(i.ohtKL))+' KL → UFW '+fmt(o.ufwPct,2)+'% → after allowance '+fmt(o.ufwAfter,2)+'%',
+    const fIn=['O&M '+inr(C.monthlyOM,2)+' · '+B.dim+' days in month',B.slbmNote,B.ev+' event'+(B.ev===1?'':'s')+' above '+(N(C.slaDays)*24)+' h × '+(compPctOf(bs)==null?'—':fmt(compPctOf(bs),1))+'% of the village amount','raw water '+fmt(i.rawKL)+' KL · all OHT '+(i.ohtKL==null?'—':fmt(i.ohtKL))+' KL → UFW '+fmt(o.ufwPct,2)+'% → after allowance '+fmt(o.ufwAfter,2)+'%',
       'guaranteed '+fmt(o.guar,2)+' · bill '+fmt(i.actualKwh)+' · excess '+fmt(o.excess,2)+' KWH × ₹'+i.rate+' + ₹'+fmt(i.pfAdj||0),'','',''],
-      fRes=[inr(i.gross),inr(i.slbm),inr(o.ufwAmt),inr(o.powerAmt,2),inr(o.net),inr(o.gstAmt),inr(o.payable)];
-    F=arrTable(['Step','Formula (from the PDF)','Inputs','Result'],billSteps(allow).map((s,n)=>Object.assign([s[0],s[1],fIn[n],fRes[n]],n===6?{_tot:1}:{})))+
+      fRes=[inr(i.gross),inr(i.slbm),inr(B.cd),inr(o.ufwAmt),inr(o.powerAmt,2),inr(o.net),inr(o.gstAmt),inr(o.payable)];
+    F=arrTable(['Step','Formula (from the PDF)','Inputs','Result'],billSteps(allow).map((s,n)=>Object.assign([s[0],s[1],fIn[n],fRes[n]],n===7?{_tot:1}:{})))+
       (!B.verify&&B.tl!=null?'<div class="hint '+(B.tl>C.treatAllow?'warn':'info')+'">Treatment loss this month: <b>'+fmt(B.tl,1)+'%</b> (intake − clear water, allowance '+C.treatAllow+'%). The site discussion says loss above 5% is deducted; that formula is not in the PDF yet, so it is shown here but not deducted.</div>':'');
     if(B.verify){
       const rows=[['LPCD','82',fmt(o.lpcd,1),ok(82,Math.round(o.lpcd))],['UFW deduction (₹)','0',fmt(o.ufwAmt),ok(0,o.ufwAmt)],['Guaranteed kWh','20,502.53',fmt(o.guar,2),ok(20502.53,o.guar)],['Excess kWh','6,918.47',fmt(o.excess,2),ok(6918.47,o.excess)],['Power deduction (₹)','41,234',fmt(o.powerAmt),ok(41234,o.powerAmt)],['Net payable (₹)','50,358',fmt(o.net),ok(50358,o.net)],['GST 18% (₹)','9,064',fmt(o.gstAmt),ok(9064,o.gstAmt)],['Payable incl. GST (₹)','59,422',fmt(o.payable),ok(59422,o.payable)]];
@@ -2039,8 +2493,9 @@ function pPressure(v){
     {h:'Pressure (m)',n:1,x:h=>has(h.r.p)?N(h.r.p):'',w:h=>has(h.r.p)?(N(h.r.p)<pl?badge(fmt(N(h.r.p),1),'bad'):fmt(N(h.r.p),1)):'<span class="help">—</span>'},
     {h:'FRC Test Photo from Field',x:h=>h.r.photo||'',w:h=>h.r.photo?'<a href="'+esc(h.r.photo)+'" target="_blank" rel="noopener">View</a>':''},
     {h:'FRC Test Result from Field',n:1,x:h=>has(h.r.cl)?N(h.r.cl):''}];
-  const hl=()=>{const a=hRows().map((h,i)=>Object.assign({i},h));
-    $('#phList').innerHTML=table(hCols.map(c=>({h:c.h,n:c.n,f:h=>c.w?c.w(h):esc(String(c.x(h,h.i)))})),a,{empty:rfEmpty('phF')}).replace('<table class="t">','<table class="t fit">')};
+  const hl=()=>{const a=hRows().map((h,i)=>Object.assign({i,_n:i+1},h));
+    const seen={};  // one check is one village visit with many houses, so Delete shows on its first house only
+    $('#phList').innerHTML=table(hCols.map(c=>({h:c.h,n:c.n,f:h=>c.w?c.w(h):esc(String(c.x(h,(h._n||1)-1)))})).concat((CAN_DEL||CAN_EDIT)?[{h:'',f:h=>{const nm=h.t&&h.t.name;if(!nm||seen[nm])return '';seen[nm]=1;return actCell('WOM Pressure Check',nm,'vdel','Delete visit')}}]:[]),a,{ord:'phF',empty:rfEmpty('phF')}).replace('<table class="t">','<table class="t fit">');bindDel($('#phList'),'vdel','WOM Pressure Check','pressure','The whole visit goes \u2014 every house tested in that village on that date.<br>The History page will still show who made it.')};
   $('#phX').onclick=()=>{const a=hRows();if(!a.length){toast('Nothing to download for this selection.',1);return}
     downloadXlsx('Houses tested '+dmy(rfv('phF','from'))+' to '+dmy(rfv('phF','to')),hCols.map(c=>c.h),a.map((h,i)=>hCols.map(c=>c.x(h,i))))};
   draw();rfBind('phF',hl);hl()}
@@ -2094,11 +2549,11 @@ function pLab(v){
   labLoad().then(()=>API.lab('get_report',{report_date:D})).then(r=>{if(live())draw(r||{})})
     .catch(()=>{if(live())v.innerHTML='<div class="card"><div class="hint bad">The lab report could not be loaded — try again.</div></div>'});
   function draw(r){
-    const doc=r.doc,base=doc||r.base||{},res=(doc&&doc.results)||{},S=Object.keys(LAB.samples),PL=LAB.plabels,secs=[];
+    const doc=r.doc,base=doc||r.base||{},res=(doc&&doc.results)||{},S=Object.keys(LAB.samples),PL=LAB.plabels,WQ=r.wq||{},secs=[];let nPre=0;
     LAB.params.forEach(p=>{const k=p.section_no+'|'+p.section;if(!secs.length||secs[secs.length-1].k!==k)secs.push({k,no:p.section_no,name:p.section,items:[]});secs[secs.length-1].items.push(p)});
     const inp=(p,s,val,span)=>'<td'+(span?' colspan="'+span+'"':'')+(s==='treated'?' class="lab-t"':'')+'><input class="lab-v" data-p="'+esc(p.name)+'" data-s="'+s+'" value="'+esc(val||'')+'" aria-label="'+esc(p.name+' · '+(span?LAB.one:LAB.samples[s]))+'"></td>';
     const body=secs.map(sc=>'<tr class="lab-sec"><td>'+esc(sc.no||'')+'</td><td colspan="'+(S.length+5)+'">'+esc(sc.name||'')+'</td></tr>'+
-      sc.items.map(p=>{const x=res[p.name]||{};return '<tr><td>'+esc(p.code||'')+'</td><td><b>'+esc(p.name)+'</b></td><td class="lab-c">'+esc(p.unit||'')+'</td>'+
+      sc.items.map(p=>{const x=Object.assign({},res[p.name]||{}),wp=WQ[p.name]||{};Object.keys(wp).forEach(s=>{if(!String(x[s]||'').trim()){x[s]=wp[s];nPre++}});return '<tr><td>'+esc(p.code||'')+'</td><td><b>'+esc(p.name)+'</b></td><td class="lab-c">'+esc(p.unit||'')+'</td>'+
         (p.one_value?inp(p,'single_value',x.single_value,S.length):S.map(s=>inp(p,s,x[s])).join(''))+
         '<td class="lab-c">'+esc(p.acceptable||'')+'</td><td class="lab-c">'+esc(p.rejection||'')+'</td><td class="lab-c">'+esc(p.remarks||'')+'</td></tr>'}).join('')).join('');
     v.innerHTML=LAB_CSS+'<div class="card"><div class="toolbar" style="margin-bottom:12px;align-items:center"><h3 style="font-size:16px;margin:0">'+esc(me.t)+'</h3>'+
@@ -2112,6 +2567,11 @@ function pLab(v){
         '<div class="fld"><label>To</label><input type="date" data-rf="to" max="'+TODAY+'" value="'+TODAY+'"></div><div class="fld"><button class="btn sm" type="button" data-rf="clear">Clear</button></div>'+
         '<div class="fld"><button class="btn pri sm" id="lXl" type="button">Download Excel</button></div><div class="fld"><button class="btn sm" id="lPdfAll" type="button">Download PDF (all days)</button></div></div><div id="lList"></div></div>';
     const txt=(o,keys)=>keys.map(k=>({k,l:o[k],t:'text'}));
+    /* pH, turbidity and residual chlorine of this day's own Water Quality entry are put in the EMPTY
+       boxes only (lab_v9 sends them as r.wq). Nothing is written until Save is pressed, and typing
+       over them is free - what stands in the box is what gets saved. */
+    if(nPre){const tb=v.querySelector('.tw.lab-gap');
+      if(tb)tb.insertAdjacentHTML('beforebegin','<div class="hint" style="margin-top:12px">'+nPre+' value'+(nPre===1?'':'s')+' filled in from this day\u2019s Water Quality entry \u2014 change them if they are not right. Nothing is saved until you press Save.</div>')}
     const hf=mountForm($('#lHead'),[{sec:LAB.sec.sb_head}].concat(txt(LAB.head,Object.keys(LAB.head))),base);
     const ff=mountForm($('#lFrom'),[{sec:LAB.sec.sb_samples}].concat(txt(LAB.from,Object.keys(LAB.from))),base);
     const sk=Object.keys(LAB.sign);
@@ -2128,8 +2588,8 @@ function pLab(v){
         $('#lList').innerHTML=table([{h:LAB.date,f:e=>dmy(e.report_date)},{h:LAB.head.ref_no,f:e=>esc(e.ref_no||'')},{h:LAB.head.register_page,f:e=>esc(e.register_page||'')},
           {h:'Values',n:1,f:e=>fmt(e.filled)+' / '+fmt(tot)},{h:LAB.head.chemist,f:e=>esc(e.chemist||'')},{h:LAB.head.plant_incharge,f:e=>esc(e.plant_incharge||'')},
           {h:LAB.sign.sqc,f:e=>esc(e.sqc||'')},{h:'Recorded by',f:e=>esc(e.recorded_by||'')},
-          {h:'',f:e=>'<button class="btn sm" type="button" data-pdf="'+esc(e.report_date)+'">PDF</button> '+(e.report_date===D?badge('Open','ok'):(canBackDate()||e.report_date===TODAY)?'<button class="btn sm" type="button" data-open="'+esc(e.report_date)+'">Open</button>':'')}],
-          (o&&o.rows)||[],{page:10,empty:'No lab report saved in this period'})}).catch(()=>{})}
+          {h:'',f:e=>'<button class="btn sm" type="button" data-pdf="'+esc(e.report_date)+'">PDF</button> '+(e.report_date===D?badge('Open','ok'):(canBackDate()||e.report_date===TODAY)?'<button class="btn sm" type="button" data-open="'+esc(e.report_date)+'">Open</button>':'')+(e.name?' '+eeBtn('WOM Lab Report',e.name):'')+(CAN_DEL&&e.name?' <button class="btn sm bad" type="button" data-ldel="'+esc(e.name)+'">Delete</button>':'')}],
+          (o&&o.rows)||[],{page:10,empty:'No lab report saved in this period'});bindDel($('#lList'),'ldel','WOM Lab Report','wtpl')}).catch(()=>{})}
     rfBind('lF',list);
     $('#lList').addEventListener('click',e=>{const p=e.target.closest('[data-pdf]');if(p){labPdfOpen(p.dataset.pdf);return}const b=e.target.closest('[data-open]');if(!b)return;ENTRY_DATE=b.dataset.open;route()});
     if($('#lPdf'))$('#lPdf').onclick=()=>labPdfOpen(D);
@@ -2142,6 +2602,8 @@ function pLab(v){
 /* ============ Pump running (Intake / WTP): which pumps run at a time, with the KWH, KVAH and flow meter readings ============ */
 // pumps, their kW and the most kW running together come from the WOM Pump Station master
 let PUMPS=null;
+/* the ticked pumps are exactly the ones already running */
+const sameAsNow=(run,was)=>!!was.length&&run.length===was.length&&run.every(p=>was.indexOf(p)>=0);
 function pPump(v,site){
   const D=ENTRY_DATE,id=cur(),me=PAGES.find(p=>p.id===id),live=()=>cur()===id&&ENTRY_DATE===D;
   v.innerHTML='<div class="card"><div class="empty">Loading…</div></div>';
@@ -2151,12 +2613,20 @@ function pPump(v,site){
     draw(o,sts)}).catch(()=>{if(live())v.innerHTML='<div class="card"><div class="hint bad">The pumps could not be loaded — try again.</div></div>'});
   function draw(o,sts){
     let st=sts[0];const L=o.labels,NUMS=o.nums||[];  // the readings (KWH, KVAH, PF, Flow meter) come from the doctype
-    v.innerHTML='<div class="card"><div class="toolbar" style="margin-bottom:12px;align-items:center"><h3 style="font-size:16px;margin:0">'+esc(me.t)+'</h3><span style="margin-left:auto">'+dateChip()+'</span></div>'+
+    v.innerHTML='<div class="card"><div class="toolbar" style="margin-bottom:12px;align-items:center"><h3 style="font-size:16px;margin:0">'+esc(me.t)+'</h3><button class="btn sm" id="puHelp" type="button" style="margin-left:auto">Pump details</button><span style="margin-left:10px">'+dateChip()+'</span></div>'+
       (sts.length>1?'<div class="fld" style="max-width:320px;margin-bottom:10px"><label for="puSt">'+esc(L.station)+'</label><select id="puSt">'+sts.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')+'</select></div>':'')+
       '<div id="puForm"></div></div><div class="card"><div class="toolbar" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">Entries</h3><button class="btn sm" id="puRep" type="button" style="margin-left:auto">Report</button></div>'+
       rfBar('puF')+'<div id="puList"></div></div>'+
       '<div class="modal-bg" id="puRm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="puRt" style="max-width:1100px"><div class="toolbar" style="margin-bottom:10px;align-items:center"><h3 id="puRt" style="margin:0">'+esc(me.t)+' report</h3>'+
-      '<button class="x" id="puRc" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">×</button></div><div id="puRb"></div></div></div>';
+      '<button class="x" id="puRc" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">×</button></div><div id="puRb"></div></div></div>'+
+      '<div class="modal-bg" id="puHm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="puHt" style="max-width:720px"><div class="toolbar" style="margin-bottom:10px;align-items:center"><h3 id="puHt" style="margin:0">Pump details</h3>'+
+      '<button class="x" id="puHc" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">×</button></div>'+
+      '<div class="toolbar" style="margin-bottom:14px;gap:8px"><button class="btn sm" id="puHhi" type="button">हिंदी</button><button class="btn sm" id="puHen" type="button">English</button></div><div id="puHb"></div></div></div>'+
+      '<div class="modal-bg" id="puEm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="puEt" style="max-width:720px"><div class="toolbar" style="margin-bottom:10px;align-items:center"><h3 id="puEt" style="margin:0">Correct this entry</h3>'+
+      '<button class="x" id="puEx" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">\u00d7</button></div>'+
+      '<div id="puEhead" class="help" style="margin-bottom:12px"></div><div id="puEb"></div>'+
+      '<div class="hint info" style="margin-top:12px">The date, the pump house and which pumps were running are not changed here \u2014 for those, delete the entry and put it in again. Who recorded it stays as it is, and the Entry History page keeps the change.</div>'+
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" id="puEc" type="button">Cancel</button><button class="btn pri" id="puEs" type="button">Save changes</button></div></div></div>';
     const kwOf=lab=>(st.pumps.find(p=>p.label===lab)||{}).kw||0,picked=()=>$$('#puPumps input:checked',v).map(x=>x.value),kwNow=()=>sum(picked(),kwOf);
     const nowHM=()=>new Date().toTimeString().slice(0,5);
     // tick the pumps that run from now on: the running entry gets this time as its Stop and the ticked pumps start a new entry
@@ -2166,7 +2636,7 @@ function pPump(v,site){
     const drawForm=cur=>{const was=cur?cur.running:[];let tEd=false;
       $('#puForm').innerHTML=(cur&&was.length?'<div class="hint ok pu-now"><span>Running</span><b>'+esc(was.join(' + '))+'</b><span>· '+fmt(cur.running_kw)+' kW · since '+(cur.entry_date!==D?dmy(cur.entry_date)+' ':'')+esc(cur.entry_time)+'</span></div>':'<div class="hint pu-now pu-off">No pump running</div>')+
         '<div id="puPumps" class="pu-grid" style="--pu-n:'+(Math.max(st.pumps.length,NUMS.length)+1)+'">'+st.pumps.map(p=>'<label class="pu-tile"><input type="checkbox" value="'+esc(p.label)+'"'+(was.indexOf(p.label)>=0?' checked':'')+'><b>'+esc(p.label)+'</b><span>'+fmt(p.kw)+' kW</span><i></i></label>').join('')+'<div id="puKw" class="pu-kw"></div>'+
-        '<div class="fld pu-c1"><label for="puT">Time</label><input type="time" id="puT" value="'+(D===TODAY?nowHM():'')+'"></div>'+
+        '<div class="fld pu-c1"><label for="puTh">Time</label>'+timeBox('id="puT"',(D===TODAY?nowHM():''),'puTh','Time')+'</div>'+
         NUMS.map(k=>'<div class="fld pu-rd"><label for="pu_'+k+'">'+esc(L[k])+'</label><input type="number" step="any" min="0"'+(k==='pf'?' max="1"':'')+' id="pu_'+k+'"></div>').join('')+'</div>'+
         '<div class="fld pu-rd" style="margin-top:12px"><label for="puR">'+esc(L.remarks)+'</label><input type="text" id="puR"></div>'+
         '<div class="actions"><button class="btn pri" id="puSave" type="button">Save</button></div>';
@@ -2175,33 +2645,57 @@ function pPump(v,site){
           x.disabled=dis;tl.title=dis?'More than '+fmt(st.max_kw)+' kW cannot run together':'';tl.className='pu-tile'+(on?' on':'')+(on!==w?' chg':'')+(dis?' dis':'');tl.querySelector('i').textContent=on?(w?'Running':'Start'):(w?'Stop':'Off')});
         const kb=$('#puKw');kb.className='pu-kw'+(over?' bad':'');kb.innerHTML='<small>'+esc(L.running_kw)+'</small><b>'+fmt(k)+' / '+fmt(st.max_kw)+' kW</b>'+(over?'<small>more than '+fmt(st.max_kw)+' kW cannot run together</small>':'');
         $$('.pu-rd',v).forEach(x=>x.style.display=run.length?'':'none');
-        const b=$('#puSave');b.disabled=over;b.textContent=!run.length&&was.length?'Stop all pumps':'Save'};
-      $$('#puPumps .pu-tile input',v).forEach(x=>x.onchange=()=>{if(D===TODAY&&!tEd)$('#puT').value=nowHM();upd()});
-      $('#puT').oninput=()=>{tEd=true};upd();
-      $('#puSave').onclick=()=>{const run=picked();if(D===TODAY&&!tEd)$('#puT').value=nowHM();const t=$('#puT').value;
+        const b=$('#puSave');b.disabled=over;
+        /* the pumps untouched: this Save writes a reading on the run going on, it does not switch anything */
+        b.textContent=!run.length&&was.length?'Stop all pumps':sameAsNow(run,was)?'Save reading':'Save'};
+      $$('#puPumps .pu-tile input',v).forEach(x=>x.onchange=()=>{if(D===TODAY&&!tEd)tbSet($('#puT'),nowHM());upd()});
+      $('#puT').onchange=()=>{tEd=true};upd();
+      $('#puSave').onclick=()=>{const run=picked();if(D===TODAY&&!tEd)tbSet($('#puT'),nowHM());const t=$('#puT').value;
         if(!t){toast('Enter the time.',1);return}
         if(kwNow()>st.max_kw){toast('More than '+fmt(st.max_kw)+' kW cannot run together.',1);return}
         if(!was.length&&!run.length){toast('Tick the pumps that are running.',1);return}
-        if(cur&&run.length===was.length&&run.every(p=>was.indexOf(p)>=0)){toast('No change in the pumps.',1);return}
+        if(cur&&sameAsNow(run,was)){
+          /* The pumps are not being touched - this is the hourly flow meter reading. The entry going
+             on is stopped at this time, and a new one starts at the same time with the same pumps;
+             KWH, KVAH and PF are left blank on purpose and the server carries them over from the
+             entry it just closed (user, 25-12-2026). The run itself never breaks. */
+          const rd={};NUMS.forEach(k=>{const z=$('#pu_'+k).value.trim();if(z!=='')rd[k]=z});
+          if(!Object.keys(rd).length){toast('The pumps have not changed — put in the flow meter reading.',1);return}
+          if(NUMS.some(k=>has(rd[k])&&N(rd[k])<0)){toast('Readings cannot be negative.',1);return}
+          if(has(rd.pf)&&!(N(rd.pf)>0&&N(rd.pf)<=1)){toast('PF must be more than 0 and at most 1.',1);return}
+          if(cur.entry_date===D&&t<=cur.entry_time){toast('The time must be after '+cur.entry_time+'.',1);return}
+          const bb=$('#puSave');bb.disabled=true;
+          API.pump('save_flow',{data:JSON.stringify(Object.assign({date:D,time:t,station:st.name,remarks:$('#puR').value.trim()},rd))})
+            .then(r=>{const c=(r&&r.carried)||[];
+              toast('Reading saved at '+t+' \u00b7 '+was.join(' + ')+' keep running'+(c.length?' \u00b7 '+c.map(k=>L[k]).join(', ')+' carried over':''));
+              if(live()){form();list()}})
+            .catch(e=>{bb.disabled=false;toast(mgErr(e)||'The reading was not saved.',1)});
+          return}
         if(cur&&cur.entry_date===D&&t<=cur.entry_time){toast('The time must be after '+cur.entry_time+'.',1);return}
         const x={date:D,time:t,station:st.name,running:run,remarks:run.length?$('#puR').value.trim():''};NUMS.forEach(k=>x[k]=run.length?$('#pu_'+k).value.trim():'');
         if(NUMS.some(k=>has(x[k])&&N(x[k])<0)){toast('Readings cannot be negative.',1);return}
         if(has(x.pf)&&!(N(x.pf)>0&&N(x.pf)<=1)){toast('PF must be more than 0 and at most 1.',1);return}
         const b=$('#puSave');b.disabled=true;
         API.pump('switch',{data:JSON.stringify(x)}).then(()=>{toast(run.length?me.t+' saved — '+run.join(' + ')+' from '+t:'All pumps stopped at '+t);if(live()){form();list()}}).catch(()=>{b.disabled=false})}};
-    const list=()=>{if(rfNoDates('puF')){$('#puList').innerHTML=table([],[],{empty:rfEmpty('puF')});return}let f=rfv('puF','from'),t=rfv('puF','to');if(f>t)[f,t]=[t,f];
-      API.pump('list_entries',{station:st.name,from_date:f,to_date:t}).then(rows=>{if(!live())return;rows=(rows||[]).slice().reverse();  // oldest first
+    let puRows=[];  // the rows as the list last drew them, so Edit can open the one clicked
+    const list=()=>{if(rfNoDates('puF')){puRows=[];$('#puList').innerHTML=table([],[],{empty:rfEmpty('puF')});return}let f=rfv('puF','from'),t=rfv('puF','to');if(f>t)[f,t]=[t,f];
+      API.pump('list_entries',{station:st.name,from_date:f,to_date:t}).then(rows=>{if(!live())return;rows=rows||[];puRows=rows;  // newest first, as the server sends them; the Order box turns them round
         $('#puList').innerHTML=table([{h:L.entry_date,f:e=>dmy(e.entry_date)},{h:L.entry_time,f:e=>esc(e.entry_time)}].concat(o.has_stop?[{h:L.stop_time,f:e=>e.stop_time?esc(e.stop_time):'<span style="color:var(--muted)">—</span>'},{h:L.hours,n:1,f:e=>e.hours==null?'—':fmt(e.hours,2)}]:[])
           .concat(st.pumps.map(p=>({h:p.label+' ('+fmt(p.kw)+' kW)',f:e=>e.running.indexOf(p.label)>=0?badge('Running','ok'):'<span style="color:var(--muted)">—</span>'})))
           .concat([{h:L.running_kw,n:1,f:e=>fmt(e.running_kw)}].concat(NUMS.map(k=>({h:L[k],n:1,f:e=>e[k]==null?'—':fmt(e[k],k==='pf'?3:e[k]%1?2:0)}))).concat([{h:L.remarks,f:e=>esc(e.remarks||'')},{h:L.recorded_by,f:e=>esc(e.recorded_by||'')}]))
-          .concat([{h:'',f:e=>'<span class="pu-act" style="display:inline-flex;gap:6px;align-items:center">'+(o.has_stop&&!e.stop_time&&(o.can_manage||e.entry_date>=addDays(TODAY,-1))?'<button class="btn sm" type="button" data-stop="'+esc(e.name)+'">Stop</button>':'')+(o.can_manage?'<button class="btn sm" type="button" data-del="'+esc(e.name)+'">Delete</button>':'')+'</span>'}]),rows||[],{page:10,empty:rfEmpty('puF')||'No entry yet'})}).catch(()=>{})};
+          .concat([{h:'',f:e=>'<span class="pu-act" style="display:inline-flex;gap:6px;align-items:center">'+(o.has_stop&&!e.stop_time&&(o.can_manage||e.entry_date>=addDays(TODAY,-1))?'<button class="btn sm" type="button" data-stop="'+esc(e.name)+'">Stop</button>':'')+(o.can_manage?'<button class="btn sm" type="button" data-edit="'+esc(e.name)+'">Edit</button>':'')+(CAN_DEL?'<button class="btn sm bad" type="button" data-del="'+esc(e.name)+'">Delete</button>':'')+'</span>'}]),rows,{page:10,ord:'puF',empty:rfEmpty('puF')||'No entry yet'})}).catch(()=>{})};
     $$('#puF input[data-rf]',v).forEach(x=>x.value=D);rfBind('puF',list);
     $('#puList').addEventListener('click',e=>{
-      const sb=e.target.closest('[data-stop]');if(sb){const box=sb.closest('.pu-act');box.innerHTML='<input type="time" class="pu-stop" value="'+new Date().toTimeString().slice(0,5)+'" style="width:110px;height:32px" aria-label="'+esc(L.stop_time)+'"><button class="btn pri sm" type="button" data-stopsave="'+esc(sb.dataset.stop)+'">Save</button>';box.querySelector('input').focus();return}
+      const eb=e.target.closest('[data-edit]');if(eb){puEdit(eb.dataset.edit);return}
+      const sb=e.target.closest('[data-stop]');if(sb){const box=sb.closest('.pu-act');box.innerHTML=timeBox('class="pu-stop"',new Date().toTimeString().slice(0,5),null,L.stop_time)+'<button class="btn pri sm" type="button" data-stopsave="'+esc(sb.dataset.stop)+'">Save</button>';box.querySelector('.tb-h').focus();return}
       const ss=e.target.closest('[data-stopsave]');if(ss){const tv=ss.parentNode.querySelector('.pu-stop').value;if(!tv){toast('Enter the stop time.',1);return}ss.disabled=true;
         API.pump('set_stop',{name:ss.dataset.stopsave,stop_time:tv}).then(r=>{toast('Stop time saved'+(r&&r.hours!=null?' — '+fmt(r.hours,2)+' h':''));list()}).catch(()=>{ss.disabled=false});return}
-      const b=e.target.closest('[data-del]');if(!b||!confirm('Delete this entry?'))return;API.pump('delete_entry',{name:b.dataset.del}).then(()=>{toast('Entry deleted');list()}).catch(()=>{})});
+      const b=e.target.closest('[data-del]');if(!b)return;const tr=b.closest('tr'),c0=tr&&tr.querySelector('td');
+      askDelete(c0?(c0.textContent||'').trim():'').then(ok=>{if(!ok)return;b.disabled=true;
+        API.admin('delete_entry',{doctype:'WOM Pump Running',name:b.dataset.del})
+          .then(()=>{toast('Entry deleted');list()}).catch(()=>{b.disabled=false})})});
     if($('#puSt'))$('#puSt').onchange=e=>{st=sts[+e.target.value];form();list()};
+    // Delete is shown to a System Manager alone (user, 05-12-2026); pump_v9 refuses anyone else on the server too
     // report: energy by TOD slot — the pumps of an entry run until the next entry (or until now); kWh = running kW × hours
     let rv='day',rd=D,rmo=mk(D),rLast=null,rSeq=0;
     // report: each entry's pumps run from its Start to its Stop (a Stop not after the Start = the next day); kWh = Running kW × hours,
@@ -2270,20 +2764,279 @@ function pPump(v,site){
       $('#puRx').onclick=()=>{if(!rLast||!rLast.rows.length){toast('Nothing to download for this selection.',1);return}downloadXlsx(rLast.title,rLast.head,rLast.rows,rLast.pre)};
       $('#puRm').hidden=false;$('#puRc').focus();repRun()};
     $('#puRc').onclick=repClose;
+    // what the colours mean, in Hindi and in English. The tile colour says what the pump is now; the word
+    // in its corner says what Save will do to it, which is why red can sit on a pump that is still running.
+    const puSw=c=>'<span style="display:inline-block;width:15px;height:15px;border-radius:5px;vertical-align:-3px;margin-right:8px;background:'+(c==='w'?'var(--panel)':c==='g'?'color-mix(in srgb,var(--ok) 85%,#000)':'color-mix(in srgb,var(--bad) 85%,#000)')+';border:1.5px solid '+(c==='w'?'var(--line2)':'transparent')+'"></span>';
+    const puRow=(c,n,w,now,aft)=>'<tr style="border-top:1px solid var(--line2)"><td style="padding:9px 8px;white-space:nowrap">'+puSw(c)+n+'</td><td style="padding:9px 8px;white-space:nowrap"><b>'+w+'</b></td><td style="padding:9px 8px">'+now+'</td><td style="padding:9px 8px">'+aft+'</td></tr>';
+    const puHead=h=>'<tr style="text-align:left;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em"><th style="padding:0 8px 6px;font-weight:600">'+h[0]+'</th><th style="padding:0 8px 6px;font-weight:600">'+h[1]+'</th><th style="padding:0 8px 6px;font-weight:600">'+h[2]+'</th><th style="padding:0 8px 6px;font-weight:600">'+h[3]+'</th></tr>';
+    const puH4='style="margin:18px 0 6px;font-size:14px"',puP='style="margin:0 0 8px;line-height:1.6"',puOL='style="margin:0;padding-left:20px;line-height:1.9"';
+    const puHelpEN=()=>'<p '+puP+'>Clicking a pump changes nothing straight away. You only choose what should happen — it happens when you press <b>Save</b>.</p>'+
+      '<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px">'+puHead(['Colour','Tile says','Right now','After you press Save'])+
+      puRow('g','Green','Running','the pump is running','it keeps running')+
+      puRow('g','Green','Start','the pump is off','it <b>starts</b>')+
+      puRow('r','Red','Stop','the pump is <b>still running</b>','it <b>stops</b>')+
+      puRow('w','White','Off','the pump is off','it stays off')+'</table>'+
+      '<div class="hint warn" style="margin-top:14px">Red does not mean the pump is already off. It means the pump is <b>still running</b>, and it will stop when you press Save.</div>'+
+      '<h4 '+puH4+'>A small example</h4>'+
+      '<p '+puP+'>P1 and P3 are running. You want to stop P3 and start P2.</p>'+
+      '<ol '+puOL+'><li>Click <b>P3</b> — it turns red and says <b>Stop</b>.</li><li>Click <b>P2</b> — it turns green and says <b>Start</b>.</li><li>Fill in the time, then press <b>Save</b>.</li><li>From that time on, <b>P1 + P2</b> are running.</li></ol>'+
+      '<p style="margin:14px 0 0;color:var(--muted);line-height:1.6">A faded pump cannot be ticked — running it as well would cross the kW limit of the station.</p>';
+    const puHelpHI=()=>'<p '+puP+'>पंप पर क्लिक करने से तुरंत कुछ नहीं होता। आप सिर्फ यह चुनते हैं कि क्या करना है — होता तब है जब आप <b>Save</b> दबाते हैं।</p>'+
+      '<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px">'+puHead(['रंग','टाइल पर','अभी','Save दबाने के बाद'])+
+      puRow('g','हरा','Running','पंप चल रहा है','चलता रहेगा')+
+      puRow('g','हरा','Start','पंप बंद है','<b>चालू हो जाएगा</b>')+
+      puRow('r','लाल','Stop','पंप <b>अभी भी चल रहा है</b>','<b>बंद हो जाएगा</b>')+
+      puRow('w','सफ़ेद','Off','पंप बंद है','बंद ही रहेगा')+'</table>'+
+      '<div class="hint warn" style="margin-top:14px">लाल रंग का मतलब यह नहीं कि पंप बंद हो चुका है। मतलब यह है कि पंप <b>अभी भी चल रहा है</b>, और Save दबाते ही बंद होगा।</div>'+
+      '<h4 '+puH4+'>एक छोटा उदाहरण</h4>'+
+      '<p '+puP+'>अभी P1 और P3 चल रहे हैं। आपको P3 बंद करना है और P2 चालू करना है।</p>'+
+      '<ol '+puOL+'><li><b>P3</b> पर क्लिक करें — वह लाल हो जाएगा और <b>Stop</b> लिखा आएगा।</li><li><b>P2</b> पर क्लिक करें — वह हरा हो जाएगा और <b>Start</b> लिखा आएगा।</li><li>समय भरें, फिर <b>Save</b> दबाएँ।</li><li>उस समय से <b>P1 + P2</b> चलेंगे।</li></ol>'+
+      '<p style="margin:14px 0 0;color:var(--muted);line-height:1.6">धुँधला पंप चुना नहीं जा सकता — उसे भी चलाने पर स्टेशन की kW सीमा पार हो जाएगी।</p>';
+    let puLang='hi';
+    const puHelpDraw=()=>{$('#puHb').innerHTML=puLang==='hi'?puHelpHI():puHelpEN();
+      $('#puHhi').className='btn sm'+(puLang==='hi'?' pri':'');$('#puHen').className='btn sm'+(puLang==='en'?' pri':'')};
+    $('#puHhi').onclick=()=>{puLang='hi';puHelpDraw()};
+    $('#puHen').onclick=()=>{puLang='en';puHelpDraw()};
+    /* A manager correcting an entry already saved (user, 29-12-2026: "edit ka bhi de do ki role
+       Water Supply OM Manager edit or delete both"). The time, the stop time, the readings and the
+       remarks only; the server refuses anyone else and checks every one of them again. */
+    let puEf=null,puEn='';
+    const puEclose=()=>{$('#puEm').hidden=true;puEn='';puEf=null};
+    function puEdit(name){const r=(puRows||[]).find(x=>x.name===name);if(!r)return;puEn=name;
+      $('#puEhead').textContent=st.name+' \u00b7 '+dmy(r.entry_date)+' \u00b7 '+((r.running||[]).join(' + ')||'no pump')+' \u00b7 '+fmt(r.running_kw)+' kW \u00b7 '+(r.recorded_by||'');
+      const fl=[{k:'entry_time',l:L.entry_time,t:'time',req:1}]
+        .concat(o.has_stop?[{k:'stop_time',l:L.stop_time,t:'time',help:'Leave it empty while the pumps are still running.'}]:[])
+        .concat(NUMS.map(k=>({k:k,l:L[k],t:'text',ph:'not entered'})))
+        .concat([{k:'remarks',l:L.remarks,t:'textarea',w:'full'}]);
+      const init={entry_time:r.entry_time||'',stop_time:r.stop_time||'',remarks:r.remarks||''};
+      NUMS.forEach(k=>{init[k]=numTxt(r[k])});
+      puEf=mountForm($('#puEb'),fl,init);numBind($('#puEb'),NUMS);
+      $('#puEm').hidden=false;$('#puEx').focus()}
+    $('#puEx').onclick=puEclose;$('#puEc').onclick=puEclose;
+    $('#puEm').addEventListener('click',e=>{if(e.target.id==='puEm')puEclose()});
+    $('#puEm').addEventListener('keydown',e=>{if(e.key==='Escape')puEclose()});
+    $('#puEs').onclick=()=>{if(!puEf||!puEn)return;
+      if(!puEf.check()){toast('Put in the time.',1);return}
+      const b=$('#puEs');b.disabled=true;
+      API.pump('update_entry',{name:puEn,data:JSON.stringify(numOut(puEf.vals(),NUMS))})
+        .then(()=>{b.disabled=false;toast('Entry corrected');puEclose();form();list()})
+        .catch(()=>{b.disabled=false})};
+    $('#puHelp').onclick=()=>{puHelpDraw();$('#puHm').hidden=false;$('#puHc').focus()};
+    $('#puHc').onclick=()=>{$('#puHm').hidden=true;$('#puHelp').focus()};
     $('#puRm').addEventListener('click',e=>{if(e.target.id==='puRm')repClose()});
     $('#puRm').addEventListener('keydown',e=>{if(e.key==='Escape')repClose()});
     form();list()}
 }
 
 /* ============ pages, nav, router ============ */
+/* Deleting an entry is decided by a role, not written into the code: a holder of "WOM Entry Delete",
+   and a System Manager, may delete (user, 05-12-2026), and so may a Water Supply O&M manager, the
+   same man who may correct an entry (user, 29-12-2026). entry_admin_v2 checks the same three on the
+   server, so hiding the button is only the polite half of it. */
+const CAN_DEL=(function(){const R=(window.frappe&&frappe.user_roles)||[];
+  return ['System Manager','WOM Entry Delete','Water Supply OM Manager'].some(function(r){return R.indexOf(r)>=0})})();
+/* Correcting an entry is a manager's to do (user, 29-12-2026). entry_admin_v3 checks the same two on
+   the server; hiding the button is only the polite half of it. The DocType travels on the button, so
+   one window serves every list, and the record's own name is all it needs besides. */
+const CAN_EDIT=(function(){const R=(window.frappe&&frappe.user_roles)||[];
+  return ['System Manager','Water Supply OM Manager'].some(function(r){return R.indexOf(r)>=0})})();
+const eeBtn=(dt,nm)=>CAN_EDIT&&nm?'<button class="btn sm" type="button" data-ee="'+esc(nm)+'" data-eedt="'+esc(dt)+'">Edit</button>':'';
+const delBtn=(attr,nm,label)=>CAN_DEL&&nm?'<button class="btn sm bad" type="button" data-'+attr+'="'+esc(nm)+'">'+esc(label||'Delete')+'</button>':'';
+const actCell=(dt,nm,attr,label)=>{const a=eeBtn(dt,nm),b=delBtn(attr,nm,label);
+  return a||b?'<span class="rowact">'+a+b+'</span>':''};
+/* The window itself. The server says which boxes to show - it reads them off the DocType - so a
+   field the office adds later turns up here by itself, and nothing here needs to know the screen. */
+function eeOpen(dt,nm){if(!dt||!nm)return;
+  API.admin('edit_form',{doctype:dt,name:nm}).then(o=>{if(!o)return;
+    const num={Float:1,Currency:1,Percent:1,Int:1},txt={'Small Text':1,Text:1,'Long Text':1};
+    const nk=(o.fields||[]).filter(f=>num[f.t]).map(f=>f.k);  // the boxes that hold a figure
+    const fl=(o.fields||[]).map(f=>{const has=f.o&&f.o.length;
+      let t=f.t==='Time'?'time':f.t==='Date'?'date':f.t==='Datetime'?'datetime-local':
+        f.t==='Check'?'select':(f.t==='Select'||f.t==='Link')?(has?'select':'text'):
+        num[f.t]?'text':txt[f.t]?'textarea':'text';
+      const g={k:f.k,l:f.l,t:t,req:f.req?1:0};
+      if(f.help)g.help=f.help;
+      if(num[f.t])g.ph='not entered';
+      if(f.t==='Check'){g.o=[{v:'0',l:'No'},{v:'1',l:'Yes'}];g.blank=false}
+      else if(t==='select')g.o=f.o;
+      if(txt[f.t])g.w='full';
+      return g});
+    const w=document.createElement('div');w.className='modal-bg';
+    w.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="eeT" style="max-width:760px">'+
+      '<div class="toolbar" style="margin-bottom:4px;align-items:center"><h3 id="eeT" style="margin:0">Correct this '+esc(o.label)+'</h3>'+
+      '<button class="x" data-eex="1" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">\u00d7</button></div>'+
+      '<div class="help" style="margin-bottom:12px">'+esc(o.name)+'</div><div class="eeB"></div>'+
+      ((o.tables||[]).length?'<div class="hint info" style="margin-top:12px">'+esc((o.tables||[]).join(', '))+' \u2014 those rows are not changed here. Use the screen they were typed on.</div>':'')+
+      '<div class="hint warn" style="margin-top:10px">Saved exactly as typed \u2014 the app does not work out the figures that follow from these. A reading box left empty means <b>not entered</b>. Who made the entry stays as it is, and the Entry History page keeps the change.</div>'+
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn" data-eex="1" type="button">Cancel</button><button class="btn pri" data-eesave="1" type="button">Save changes</button></div></div>';
+    ROOT.appendChild(w);
+    const vi=Object.assign({},o.values||{});nk.forEach(k=>{vi[k]=numTxt(vi[k])});
+    const fm=mountForm(w.querySelector('.eeB'),fl,vi);numBind(w.querySelector('.eeB'),nk);
+    const key=e=>{if(e.key==='Escape')close()};
+    function close(){document.removeEventListener('keydown',key);w.remove()}
+    document.addEventListener('keydown',key);
+    w.addEventListener('click',e=>{if(e.target===w||(e.target.closest&&e.target.closest('[data-eex]')))close()});
+    w.querySelector('[data-eesave]').onclick=()=>{
+      if(!fm.check()){toast('Fill the boxes marked with a star.',1);return}
+      const b=w.querySelector('[data-eesave]');b.disabled=true;
+      API.admin('update_entry',{doctype:dt,name:nm,data:JSON.stringify(numOut(fm.vals(),nk))})
+        .then(()=>{toast('Entry corrected');close();try{API.next=[curId]}catch(x){}API.reload&&API.reload()})
+        .catch(()=>{b.disabled=false})};
+    const first=w.querySelector('.eeB input,.eeB select,.eeB textarea');if(first)first.focus()}).catch(()=>{})}
+ROOT.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ee]');
+  if(b)eeOpen(b.dataset.eedt,b.dataset.ee)});
+/* Ask in the page's own dialog, not the browser's grey box. Resolves true only when the man says yes;
+   Escape, the backdrop and Cancel all mean no (user, 05-12-2026). */
+function askBox(o){o=o||{};return new Promise(function(resolve){
+  const w=document.createElement('div');w.className='modal-bg';
+  w.innerHTML='<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="akT" style="max-width:430px">'+
+    '<h3 id="akT" style="margin:0 0 10px">'+esc(o.title||'Are you sure?')+'</h3>'+
+    '<div style="font-size:14px;line-height:1.55;color:var(--muted)">'+(o.body||'')+'</div>'+
+    (o.note?'<div class="hint '+(o.level||'warn')+'" style="margin:12px 0 0">'+o.note+'</div>':'')+
+    '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px">'+
+      '<button class="btn" data-ak="0" type="button">'+esc(o.no||'Cancel')+'</button>'+
+      '<button class="btn '+(o.danger?'bad':'pri')+'" data-ak="1" type="button">'+esc(o.yes||'Yes')+'</button>'+
+    '</div></div>';
+  const key=function(e){if(e.key==='Escape')done(false)};
+  function done(v){document.removeEventListener('keydown',key);w.remove();resolve(v)}
+  w.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('[data-ak]');
+    if(b){done(b.dataset.ak==='1');return}if(e.target===w)done(false)});
+  document.addEventListener('keydown',key);
+  (document.querySelector('.wom-app')||document.body).appendChild(w);
+  const y=w.querySelector('[data-ak="1"]');if(y)y.focus()})}
+/* What a delete asks, wherever it is asked from: the row being removed, and that the trail stays. */
+function askDelete(what,note){return askBox({title:'Delete this entry?',
+  body:(what?'<b style="color:var(--ink)">'+esc(what)+'</b> \u2014 it ':'It ')+'will be removed for good.',
+  note:note||'The History page will still show who made it and who changed it.',
+  yes:'Delete',danger:1})}
+/* The Delete button on a list. The record goes on the server and the screen is drawn again from the
+   server, so the page's own copy of the data can never fall out of step with it. */
+function bindDel(el,attr,doctype,back,note){if(!el||el._delBound)return;el._delBound=1;
+  el.addEventListener('click',function(e){const b=e.target.closest&&e.target.closest('[data-'+attr+']');if(!b)return;
+    const tr=b.closest&&b.closest('tr'),c=tr&&tr.querySelector('td');
+    askDelete(c?(c.textContent||'').trim():'',note).then(function(ok){if(!ok)return;
+      b.disabled=true;
+      API.admin('delete_entry',{doctype:doctype,name:b.dataset[attr]})
+        .then(function(){toast('Entry deleted');if(back){API.next=[back];API.reload&&API.reload()}})
+        .catch(function(){b.disabled=false})})})}
+
+/* Entry History: who made a record and who changed it afterwards.
+   This is Frappe's own trail - the same one a document's Activity panel shows. A record's own owner and
+   creation time give the Created line; every later change comes from the Version row Frappe writes, so
+   each one names the field with the value before and the value after. Nothing can be passed off as
+   someone else's work: the name is the login the system stamped on it, not a typed-in name.
+   history_v2 reads every DocType of the app's own module, so one added later appears by itself
+   history_v3 leaves out a field whose value before and after mean the same (empty → empty)
+   history_v4 does not spell out a table row by row: "Results changed", not the same line fifteen times
+   (user, 05-12-2026). */
+function pHistory(v){
+  const id=cur(),live=()=>cur()===id;let M=null,LAST=null,seq=0,VIEW='tl',SHOW=40;
+  const HEAD=['When','Who','Action','Entry','Record','What changed','Source'];
+  const when=t=>!t?'':dmy(String(t).slice(0,10))+' '+String(t).slice(11,16);
+  const rowOf=r=>[when(r.at),r.who_name||r.who||'',r.action,r.label,r.name,r.what||'',r.source||''];
+  const COLS=[{h:'When',f:r=>when(r.at)},{h:'Who',f:r=>'<b>'+esc(r.who_name||r.who||'')+'</b>'},
+    {h:'Action',f:r=>badge(r.action,r.action==='Created'?'ok':'info')},
+    {h:'Entry',f:r=>esc(r.label)},{h:'Record',f:r=>'<span class="mono">'+esc(r.name)+'</span>'},
+    {h:'What changed',f:r=>r.what?esc(r.what):'<span style="color:var(--muted)">—</span>'},
+    {h:'Source',f:r=>r.source?badge(r.source,'mute'):''}];
+
+  /* ---- the Activity look. One line an event, the days headed the way the Activity panel heads them. */
+  const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const initials=x=>{const w=String(x||'?').trim().split(/[\s.@_-]+/).filter(Boolean).slice(0,2);
+    return (w.map(t=>t.charAt(0)).join('')||'?').toUpperCase()};
+  /* the same man keeps the same colour, which is what makes a long list readable at a glance */
+  const hue=x=>{const t=String(x||'');let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%360;return h};
+  const atDate=t=>{const x=String(t||'');return new Date(+x.slice(0,4),(+x.slice(5,7)||1)-1,+x.slice(8,10)||1,+x.slice(11,13)||0,+x.slice(14,16)||0)};
+  const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const ago=t=>{const d=(Date.now()-atDate(t).getTime())/1000;if(d<90)return 'just now';
+    const m=Math.round(d/60);if(m<60)return m+' min ago';
+    const h=Math.round(d/3600);if(h<24)return h+(h===1?' hour ago':' hours ago');
+    const dd=Math.round(d/86400);if(dd<31)return dd+(dd===1?' day ago':' days ago');
+    const mo=Math.round(dd/30);return mo<12?mo+(mo===1?' month ago':' months ago'):Math.round(dd/365)+' yr ago'};
+  const dayHead=k=>{const t=new Date();return k===ymd(t)?'Today':k===ymd(new Date(Date.now()-864e5))?'Yesterday':DAYS[atDate(k+' 00:00').getDay()]+', '+dmy(k)};
+  /* the style goes in once and stays; it belongs to this page alone */
+  function css(){if(document.getElementById('womHistCss'))return;const st=document.createElement('style');st.id='womHistCss';
+    st.textContent='.tl{padding-left:2px}'+
+      '.tl-day{font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}'+
+      '.tl>.tl-day:first-child{margin-top:2px}'+
+      '.tl-ev{display:flex;gap:12px;position:relative;padding-bottom:16px}'+
+      '.tl-ev:before{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:var(--line);border-radius:2px}'+
+      '.tl-ev:last-child:before{display:none}'+
+      '.tl-av{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;'+
+        'font-size:11px;font-weight:700;color:#fff;letter-spacing:.3px;position:relative;z-index:1}'+
+      '.tl-b{flex:1;min-width:0}'+
+      '.tl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:13.5px;line-height:1.55;color:var(--ink2);padding-top:5px}'+
+      '.tl-h b{color:var(--ink);font-weight:650}'+
+      '.tl-k{font-weight:600;color:var(--ink)}'+
+      '.tl-id{font-family:var(--mono);font-size:11.5px;color:var(--muted)}'+
+      '.tl-t{margin-left:auto;font-size:11.5px;color:var(--muted);white-space:nowrap;padding-left:10px}'+
+      '.tl-w{margin-top:7px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px;'+
+        'font-size:12.5px;line-height:1.6;color:var(--ink2);word-break:break-word}'+
+      '.tl-src{display:inline-block;margin-top:7px;font-size:11px;color:var(--muted)}';
+    document.head.appendChild(st)}
+  const evHTML=r=>{const who=r.who_name||r.who||'',made=r.action==='Created';
+    return '<div class="tl-ev"><span class="tl-av" style="background:hsl('+hue(who)+',48%,42%)">'+esc(initials(who))+'</span>'+
+      '<div class="tl-b"><div class="tl-h"><b>'+esc(who)+'</b> '+(made?'made':'changed')+
+      ' <span class="tl-k">'+esc(r.label)+'</span> <span class="tl-id">'+esc(r.name)+'</span>'+
+      '<span class="tl-t" title="'+esc(when(r.at))+'">'+esc(ago(r.at))+'</span></div>'+
+      (r.what?'<div class="tl-w">'+esc(r.what)+'</div>':'')+
+      (r.source?'<span class="tl-src">'+esc(r.source)+'</span>':'')+'</div></div>'};
+  function timeline(rows){const n=Math.min(SHOW,rows.length);let out='<div class="tl">',day='';
+    for(let i=0;i<n;i++){const r=rows[i],k=String(r.at||'').slice(0,10);
+      if(k!==day){day=k;out+='<div class="tl-day">'+esc(dayHead(k))+'</div>'}
+      out+=evHTML(r)}
+    out+='</div>';
+    if(rows.length>n)out+='<div style="text-align:center;padding-top:4px"><button class="btn sm" id="hMore" type="button">Show 40 more · '+(rows.length-n)+' left</button></div>';
+    return out}
+
+  v.innerHTML='<div class="card"><div class="empty">Loading…</div></div>';
+  API.hist('meta').then(m=>{if(!live())return;M=m;draw()})
+    .catch(()=>{if(live())v.innerHTML='<div class="card"><div class="hint bad">The entry history could not be loaded — try again.</div></div>'});
+  function draw(){css();
+    v.innerHTML='<div class="card"><div class="toolbar" style="margin-bottom:12px;align-items:center"><h3 style="font-size:16px;margin:0">Entry history</h3>'+
+      '<span id="hV" style="margin-left:auto;display:inline-flex;gap:6px"><button class="btn sm pri" data-v="tl" type="button">Activity</button>'+
+      '<button class="btn sm" data-v="tb" type="button">Table</button></span>'+
+      '<button class="btn sm" id="hOrd" type="button">Newest first</button>'+
+      '<button class="btn sm" id="hX" type="button">Download Excel</button></div>'+
+      '<div class="hint info" style="margin-bottom:10px">The times below are when the work was done in the system — when a record was made or changed — not the day the entry is about.</div>'+
+      rfBar('hF',[{l:'Entry',o:(M.kinds||[]).map(k=>({v:k.k,l:k.label}))},{l:'Who',o:(M.people||[]).map(p=>({v:p.id,l:p.name}))}])+
+      '<div id="hOut"></div></div>';
+    rfBind('hF',run);
+    RUNS.hF=paint;  // the heading only turns the rows round - no need to ask the server again
+    $$('#hV [data-v]').forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;SHOW=40;paint()});
+    $('#hOrd').onclick=()=>ordFlip('hF');
+    $('#hX').onclick=()=>{if(!LAST||!LAST.rows.length){toast('Nothing to download for this selection.',1);return}
+      downloadXlsx('Entry history '+rfv('hF','from')+' to '+rfv('hF','to'),HEAD,LAST.rows.map(rowOf))};
+    run()}
+  /* the switch and "show more" only redraw the list; the days already fetched are not asked for again */
+  function paint(){const b=$('#hBody');if(!b||!LAST)return;const rows=rfDesc('hF')?(LAST.rows||[]):(LAST.rows||[]).slice().reverse(),none='Nothing was made or changed in these days';
+    const ob=$('#hOrd');if(ob){ob.textContent=rfDesc()?'Newest first':'Oldest first';ob.hidden=VIEW==='tb'}
+    b.innerHTML=VIEW==='tb'?table(COLS,LAST.rows||[],{page:25,ord:'hF',empty:none}):(rows.length?timeline(rows):'<div class="empty">'+none+'</div>');
+    const mb=$('#hMore');if(mb)mb.onclick=()=>{SHOW+=40;paint()};
+    $$('#hV [data-v]').forEach(x=>x.classList.toggle('pri',x.dataset.v===VIEW))}
+  function run(){const out=$('#hOut');if(!out)return;LAST=null;SHOW=40;
+    if(rfNoDates('hF')){out.innerHTML='<div class="empty">'+rfEmpty('hF')+'</div>';return}
+    let f=rfv('hF','from'),t=rfv('hF','to');if(f>t)[f,t]=[t,f];
+    const tok=++seq;out.innerHTML='<div class="empty">Loading…</div>';
+    API.hist('events',{from_date:f,to_date:t,kind:rfv('hF','x')||'',user:rfv('hF','y')||''}).then(o=>{if(tok!==seq||!live())return;LAST=o;
+      const rows=o.rows||[],made=rows.filter(r=>r.action==='Created').length,chg=rows.length-made,
+        people=new Set(rows.map(r=>r.who_name||r.who)).size;
+      out.innerHTML='<div class="row k4" style="margin-bottom:12px">'+kpi('Events',String(rows.length),dmy(f)+' – '+dmy(t))+
+        kpi('Created',String(made),'new records')+kpi('Changed',String(chg),'later edits')+kpi('People',String(people),'did them')+'</div>'+
+        ((o.capped||[]).length?'<div class="hint warn">Only the newest '+o.per_dt+' of '+o.capped.join(', ')+' are shown — pick a shorter date range to see the rest.</div>':'')+
+        '<div id="hBody"></div>';
+      paint()})
+      .catch(()=>{if(tok===seq&&live())out.innerHTML='<div class="hint bad">The entry history could not be loaded — try again.</div>'})}
+}
+
 const PAGES=[
   {id:'dash',t:'Dashboard',g:'Overview',i:'grid',f:pDash,dt:'—',freq:'',src:''},
   {id:'intake',t:'Intake Water',sub:'Intake Details',g:'Site daily entry',i:'drop',f:pIntake,dt:'Intake Water Meter Reading',freq:'Daily · intake operator',src:'Photo of the meter (or type the number), recorded by and remarks — for each of the 4 intake meters. Date and time are saved automatically.'},
-  {id:'intakepump',t:'Pump Running',sub:'Intake Details',g:'Site daily entry',i:'drop',f:v=>pPump(v,'Intake'),dt:'WOM Pump Running',freq:'',src:''},
+  {id:'intakepump',psite:'Intake',t:'Pump Running',sub:'Intake Details',g:'Site daily entry',i:'drop',f:v=>pPump(v,'Intake'),dt:'WOM Pump Running',freq:'',src:''},
   {id:'wtpq',t:'Water Quality',sub:'WTP',g:'Site daily entry',i:'filter',f:v=>pWtp(v,'wq'),dt:'WTP Water Quality',freq:'Daily · lab in-charge',src:'Raw and clear water side by side: pH, turbidity and chlorine. The raw water flow is fetched from Intake Water; the clear water meter reading is typed here and gives today’s clear water and the loss against intake.'},
   {id:'wtpc',t:'Chemical Dosing',sub:'WTP',g:'Site daily entry',i:'box',f:v=>pWtp(v,'chem'),dt:'WTP Chemical Dosing',freq:'Daily · lab in-charge',src:'Chemicals used today with the live WTP store stock. + Add chemical opens a popup to pick any chemical (or create one) and add stock received.'},
   {id:'wtpl',t:'Lab Report',sub:'WTP',g:'Site daily entry',i:'filter',f:pLab,dt:'WOM Lab Report',freq:'',src:''},
-  {id:'wtppump',t:'WTP Pump Running',sub:'WTP',g:'Site daily entry',i:'filter',f:v=>pPump(v,'WTP'),dt:'WOM Pump Running',freq:'',src:''},
+  {id:'wtppump',psite:'WTP',t:'WTP Pump Running',sub:'WTP',g:'Site daily entry',i:'filter',f:v=>pPump(v,'WTP'),dt:'WOM Pump Running',freq:'',src:''},
   {id:'flow',t:'Flow Meters',g:'Site daily entry',i:'gauge',f:pFlow,dt:'Flow Meter Reading',freq:'Daily 12:00 · '+NET.length+' meters',src:'Zone by zone, as in the FM Mapping sheet: bulk water meters (No.), OHT meters and village meters with their location. Reading × MF (×10 for the 250 mm meter).'},
   {id:'pressure',t:'Pressure & Chlorine',g:'Site daily entry',i:'press',f:pPressure,dt:'Pressure & Chlorine',freq:'',src:''},
   {id:'complaint',t:'Complaints',g:'Office entry',i:'chat',f:pComplaint,dt:'Water Supply Complaint',freq:'Per complaint',src:'CM Helpline sheet import or manual entry. G-type complaints open more than 48 hours are highlighted and deducted.'},
@@ -2291,11 +3044,42 @@ const PAGES=[
   {id:'dist',t:'Water Distribution Report',g:'Billing & reports',i:'pin',f:pDist,dt:'Flow Meter Reading',freq:'Any day, month or date range',src:'From the daily Flow Meters readings: water (KL) for every village each day through the zone flow chain (supplied = meter KL − meters after it), added up over the period; LPCD = KL × 1000 ÷ (HSC × 5) ÷ days supplied. Pick one village to see it day by day.'},
   {id:'bill',t:'O&M Bill',g:'Billing & reports',i:'card',f:pBill,dt:'O&M Bill (monthly / quarterly)',freq:'Monthly · Quarterly',src:'Partial or Full O&M mode, built from Annexures O2, O4, O5, 1 and the complaint sheet.'},
   {id:'reports',t:'Reports',g:'Billing & reports',i:'bars',f:pReports,dt:'O&M Reports (query reports)',freq:'Daily · Monthly',src:'Built from the saved entries: village-wise water, supply days and losses come from the meter readings.'},
+  {id:'hist',t:'Entry History',g:'Audit',i:'bars',f:pHistory,dt:'—',freq:'Any date range',src:'Every record made and every change to it afterwards — who, when, and for a change the field with the value before and after. It is the system’s own trail, so nothing can be passed off as someone else’s work. The “WOM Entry History” role decides who sees this page.'},
   {id:'masters',t:'Masters',g:'Setup',i:'layers',f:pMasters,dt:'O&M Project / Zone / Village / Flow Chain / Meter / Chemical',freq:'One-time',src:''},
   {id:'stock',t:'Chemical Stock',g:'Setup',i:'box',f:pStock,dt:'WTP Chemical Stock Entry + Ledger',freq:'On receipt',src:'WTP store room, managed by the lab in-charge. Receipts add stock; WTP dosing deducts it automatically. New chemicals added in the dosing tab appear here.'},
 ];
 // the O&M bill is for managers only (user, 02-12-2026): a Water Supply OM User does not see the page (nor its PDF / Excel)
 if(!BOOT.can_manage){const bi=PAGES.findIndex(p=>p.id==='bill');if(bi>=0)PAGES.splice(bi,1)}
+/* Entry History is for a System Manager or a holder of the WOM Entry History role - nobody else gets the
+   page, whatever else he may do here (user, 05-12-2026). The server refuses it as well. */
+const CAN_HIST=(function(){const R=(window.frappe&&frappe.user_roles)||[];
+  return ['System Manager','WOM Entry History'].some(function(r){return R.indexOf(r)>=0})})();
+if(!CAN_HIST){const hi=PAGES.findIndex(p=>p.id==='hist');if(hi>=0)PAGES.splice(hi,1)}
+/* The intake pumps and the WTP pumps each have their own role (user, 12-12-2026). The role name is made
+   from the site in the pump station master - "WOM Intake Pump Operator", "WOM WTP Pump Operator" - so a
+   pump house added to the master tomorrow brings its own role with it. A man holding one of them is shown
+   that pump house alone; a man holding none is shown both, exactly as before. A manager or a Water Supply
+   OM User is never held back. pump_v11 refuses the other pump house on the server too. */
+(function(){const R=(window.frappe&&frappe.user_roles)||[];
+  if(['System Manager','Water Supply OM Manager','Water Supply OM User'].some(r=>R.indexOf(r)>=0))return;
+  const role=s=>'WOM '+s+' Pump Operator',mine=PAGES.filter(p=>p.psite&&R.indexOf(role(p.psite))>=0).map(p=>p.psite);
+  if(!mine.length)return;  // he was given no pump house of his own: both stay, as they always did
+  for(let i=PAGES.length-1;i>=0;i--){const p=PAGES[i];if(p.psite&&mine.indexOf(p.psite)<0)PAGES.splice(i,1)}})();
+/* An operator (a user whose only Water Supply O&M role is one of the WOM … Operator roles) works on his own
+   entries: the Dashboard plus the pages whose DocType his role may create. Everything else - the other site
+   entries, Billing & reports and Setup - is taken out of the menu, so he is not shown a form he cannot save
+   (user, 02-12-2026). A manager or a Water Supply OM User keeps the whole menu. */
+(function(){const R=(window.frappe&&frappe.user_roles)||[];
+  if(['System Manager','Water Supply OM Manager','Water Supply OM User'].some(r=>R.indexOf(r)>=0))return;
+  const CAN=(window.frappe&&frappe.boot&&frappe.boot.user&&frappe.boot.user.can_create)||[],
+    DT={intake:'WOM Intake Reading',intakepump:'WOM Pump Running',wtpq:'WOM Water Quality Test',
+      wtpc:'WOM WTP Entry',wtpl:'WOM Lab Report',wtppump:'WOM Pump Running',flow:'WOM Flow Reading',
+      pressure:'WOM Pressure Check',complaint:'WOM Complaint',power:'WOM Power Reading',
+      stock:'WOM Chemical Stock Entry'};
+  for(let i=PAGES.length-1;i>=0;i--){const p=PAGES[i];
+    if(p.id==='dash'){if(!dashAny())PAGES.splice(i,1);continue}  // nothing on it for him
+    if(p.id==='hist')continue;  // already decided by the role above
+    if(CAN.indexOf(DT[p.id])<0)PAGES.splice(i,1)}})();
 /* ---- searchable dropdowns ----
    A <select> with many options (villages, meters, chemicals) opens a small filter panel instead of
    the native list, so an entry can be found by typing any part of its name. Short lists stay native. */
@@ -2345,7 +3129,7 @@ window.addEventListener('resize',()=>{if(ssBox)ssClose()});
 let curId=(API.next||[])[0]||'dash';
 const cur=()=>curId;
 function go(id){curId=id;route()}
-ROOT.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('wom-entry-date'))return;const d=e.target.value;if(!d||d>TODAY||!canBackDate()){e.target.value=ENTRY_DATE;return}ENTRY_DATE=d;route()});
+ROOT.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('wom-entry-date'))return;const d=e.target.value,mn=backMin();if(!d||d>TODAY||!canBackDate()||(mn&&d<mn)){e.target.value=ENTRY_DATE;if(d&&mn&&d<mn)toast('Entry is allowed only back to '+dmy(mn)+'.',1);return}ENTRY_DATE=d;route()});
 ROOT.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(PAGES.some(p=>p.id===id)){e.preventDefault();go(id)}});
 function renderNav(id){let g='',s='';$('#nav').innerHTML=PAGES.map(p=>{let h='';if(p.g!==g){g=p.g;s='';h+='<div class="grp">'+p.g+'</div>'}
   if(p.sub&&p.sub!==s)h+='<button type="button" class="par'+(PAGES.some(x=>x.sub===p.sub&&x.id===id)?' on':'')+(NAV_OPEN[p.sub]?' open':'')+'" data-sub="'+esc(p.sub)+'" aria-expanded="'+!!NAV_OPEN[p.sub]+'">'+ic(p.i)+'<span>'+p.sub+'</span>'+ic('chev')+'</button>';s=p.sub||'';const c=p.id==='complaint'?overdueOpen():0;
@@ -2370,17 +3154,37 @@ const API = {
 	},
 	xlsx(args) {
 		return new Promise((resolve, reject) =>
-			frappe.call({ method: "water_supply_om.export.make_xlsx_file", args, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+			frappe.call({ method: "water_supply_om.export_v2.make_xlsx_file", args, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+		);
+	},
+	admin(method, args) {
+		return new Promise((resolve, reject) =>
+			frappe.call({ method: "water_supply_om.entry_admin_v3." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+		);
+	},
+	hist(method, args) {
+		return new Promise((resolve, reject) =>
+			frappe.call({ method: "water_supply_om.history_v4." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
 		);
 	},
 	lab(method, args) {
 		return new Promise((resolve, reject) =>
-			frappe.call({ method: "water_supply_om.lab_v3." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+			frappe.call({ method: "water_supply_om.lab_v9." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+		);
+	},
+	imp(method, args) {
+		return new Promise((resolve, reject) =>
+			frappe.call({ method: "water_supply_om.complaint_import_v3." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+		);
+	},
+	mast(method, args) {
+		return new Promise((resolve, reject) =>
+			frappe.call({ method: "water_supply_om.masters_v2." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
 		);
 	},
 	pump(method, args) {
 		return new Promise((resolve, reject) =>
-			frappe.call({ method: "water_supply_om.pump_v7." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+			frappe.call({ method: "water_supply_om.pump_v13." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
 		);
 	},
 	readMeter(args) {
@@ -2400,12 +3204,14 @@ const API = {
 				return j.message.file_url;
 			});
 	},
-	pick() {
+	pick(accept) {
+		// accept defaults to a photo, and only a photo asks for the camera
+		const want = accept || "image/*";
 		return new Promise((resolve) => {
 			const i = document.createElement("input");
 			i.type = "file";
-			i.accept = "image/*";
-			i.setAttribute("capture", "environment");
+			i.accept = want;
+			if (want.indexOf("image/") === 0) i.setAttribute("capture", "environment");
 			i.onchange = () => resolve(i.files[0] || null);
 			i.click();
 		});
