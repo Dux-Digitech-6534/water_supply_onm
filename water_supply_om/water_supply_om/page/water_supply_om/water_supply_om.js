@@ -149,6 +149,13 @@ html[data-theme="dark"] .wom-app{
 .wom-app .t th,.wom-app .t td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
 .wom-app .t tr:last-child td{border-bottom:0}
 .wom-app .t td.n,.wom-app .t th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wom-app .pu-gap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.wom-app .pu-gap b{white-space:nowrap}
+.wom-app .pu-gap .g{flex:1 1 auto;min-width:160px}
+.wom-app .gap-list{display:flex;flex-direction:column;gap:8px}
+.wom-app .gap-row{display:flex;align-items:baseline;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.wom-app .gap-row b{flex:1 1 auto}
+.wom-app .gap-row span{color:var(--muted);white-space:nowrap}
 .wom-app .rowact{display:inline-flex;gap:6px;align-items:center}
 .wom-app .t th.so{cursor:pointer;user-select:none}
 .wom-app .t th.so:hover{color:var(--ink)}
@@ -2615,10 +2622,12 @@ function pPump(v,site){
     let st=sts[0];const L=o.labels,NUMS=o.nums||[];  // the readings (KWH, KVAH, PF, Flow meter) come from the doctype
     v.innerHTML='<div class="card"><div class="toolbar" style="margin-bottom:12px;align-items:center"><h3 style="font-size:16px;margin:0">'+esc(me.t)+'</h3><button class="btn sm" id="puHelp" type="button" style="margin-left:auto">Pump details</button><span style="margin-left:10px">'+dateChip()+'</span></div>'+
       (sts.length>1?'<div class="fld" style="max-width:320px;margin-bottom:10px"><label for="puSt">'+esc(L.station)+'</label><select id="puSt">'+sts.map((s,i)=>'<option value="'+i+'">'+esc(s.name)+'</option>').join('')+'</select></div>':'')+
-      '<div id="puForm"></div></div><div class="card"><div class="toolbar" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">Entries</h3><button class="btn sm" id="puRep" type="button" style="margin-left:auto">Report</button></div>'+
+      '<div id="puGap"></div><div id="puForm"></div></div><div class="card"><div class="toolbar" style="align-items:center;margin-bottom:6px"><h3 style="margin:0">Entries</h3><button class="btn sm" id="puRep" type="button" style="margin-left:auto">Report</button></div>'+
       rfBar('puF')+'<div id="puList"></div></div>'+
       '<div class="modal-bg" id="puRm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="puRt" style="max-width:1100px"><div class="toolbar" style="margin-bottom:10px;align-items:center"><h3 id="puRt" style="margin:0">'+esc(me.t)+' report</h3>'+
       '<button class="x" id="puRc" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">×</button></div><div id="puRb"></div></div></div>'+
+      '<div class="modal-bg" id="puGm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="puGt" style="max-width:620px"><div class="toolbar" style="margin-bottom:10px;align-items:center"><h3 id="puGt" style="margin:0">Days with no entry</h3>'+
+      '<button class="x" id="puGc" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">\u00d7</button></div><div id="puGb"></div></div></div>'+
       '<div class="modal-bg" id="puHm" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="puHt" style="max-width:720px"><div class="toolbar" style="margin-bottom:10px;align-items:center"><h3 id="puHt" style="margin:0">Pump details</h3>'+
       '<button class="x" id="puHc" type="button" aria-label="Close" style="margin-left:auto;font-size:22px">×</button></div>'+
       '<div class="toolbar" style="margin-bottom:14px;gap:8px"><button class="btn sm" id="puHhi" type="button">हिंदी</button><button class="btn sm" id="puHen" type="button">English</button></div><div id="puHb"></div></div></div>'+
@@ -2630,11 +2639,37 @@ function pPump(v,site){
     const kwOf=lab=>(st.pumps.find(p=>p.label===lab)||{}).kw||0,picked=()=>$$('#puPumps input:checked',v).map(x=>x.value),kwNow=()=>sum(picked(),kwOf);
     const nowHM=()=>new Date().toTimeString().slice(0,5);
     // tick the pumps that run from now on: the running entry gets this time as its Stop and the ticked pumps start a new entry
+    /* Whole stretches of this log have gone missing without anyone noticing - nothing stood at the
+       Intake pump house between 14-07 and 30-11. The screen now says so as soon as it opens, for the
+       station on show. Today is left out: it is still being worked (user, 30-12-2026). */
+    let gapO=null;
+    const nDays=n=>n+' day'+(n===1?'':'s');
+    const gapTxt=r=>dmy(r.from)+(r.to!==r.from?' \u2013 '+dmy(r.to):'')+' ('+nDays(r.days)+')';
+    const gaps=()=>{const b=$('#puGap');if(!b)return;b.innerHTML='';
+      API.pump('missing_days',{station:st.name}).then(o=>{if(!live()||!$('#puGap'))return;gapO=o;
+        const rs=(o&&o.ranges)||[];if(!rs.length){$('#puGap').innerHTML='';return}
+        const head=rs.slice(0,2).map(gapTxt).join(' \u00b7 '),more=rs.length-2;
+        $('#puGap').innerHTML='<div class="hint warn pu-gap"><b>'+nDays(o.days)+' with no entry</b>'+
+          '<span class="g">'+esc(head)+(more>0?' \u00b7 +'+more+' more':'')+'</span>'+
+          '<button class="btn sm" id="puGall" type="button">See all</button></div>';
+        $('#puGall').onclick=()=>{
+          $('#puGb').innerHTML='<div class="help" style="margin-bottom:10px">'+esc(st.name)+' \u00b7 first entry '+dmy(o.first)+' \u00b7 checked up to '+dmy(o.last)+' (today is left out)</div>'+
+            '<div class="gap-list">'+rs.map(r=>'<div class="gap-row"><b>'+esc(gapTxt(r).replace(/ \(\d+ days?\)$/,''))+'</b><span>'+nDays(r.days)+'</span></div>').join('')+'</div>';
+          $('#puGm').hidden=false};
+      }).catch(()=>{})};
+    $('#puGc').onclick=()=>{$('#puGm').hidden=true};
+    $('#puGm').addEventListener('click',e=>{if(e.target.id==='puGm')$('#puGm').hidden=true});
+    $('#puGm').addEventListener('keydown',e=>{if(e.key==='Escape')$('#puGm').hidden=true});
     const form=()=>{$('#puForm').innerHTML='<div class="empty">Loading…</div>';
-      API.pump('running_now',{station:st.name,date:D,time:D===TODAY?nowHM():''}).then(c=>{if(live())drawForm(c||null)})
+      API.pump('state_at',{station:st.name,date:D,time:D===TODAY?nowHM():''}).then(c=>{if(live())drawForm(c||null)})
         .catch(()=>{if(live())$('#puForm').innerHTML='<div class="hint bad">The pumps could not be loaded — try again.</div>'})};
-    const drawForm=cur=>{const was=cur?cur.running:[];let tEd=false;
-      $('#puForm').innerHTML=(cur&&was.length?'<div class="hint ok pu-now"><span>Running</span><b>'+esc(was.join(' + '))+'</b><span>· '+fmt(cur.running_kw)+' kW · since '+(cur.entry_date!==D?dmy(cur.entry_date)+' ':'')+esc(cur.entry_time)+'</span></div>':'<div class="hint pu-now pu-off">No pump running</div>')+
+    const drawForm=c0=>{let cur=c0,was=cur?cur.running:[],tEd=false;
+      /* The banner, drawn again whenever the time box moves. `at` is empty while the box still holds
+         the clock, and holds the time he typed once he has gone back to an earlier moment. */
+      const ban=(c,at)=>{const w=c?c.running:[];
+        return c&&w.length?'<div class="hint ok pu-now"><span>'+(at?'At '+esc(at):'Running')+'</span><b>'+esc(w.join(' + '))+'</b><span>· '+fmt(c.running_kw)+' kW · '+(c.stop_time?'ran '+esc(c.entry_time)+'–'+esc(c.stop_time):'since '+(c.entry_date!==D?dmy(c.entry_date)+' ':'')+esc(c.entry_time))+'</span></div>'
+          :'<div class="hint pu-now pu-off">'+(at?'No pump was running at '+esc(at):'No pump running')+'</div>'};
+      $('#puForm').innerHTML='<div id="puNow">'+ban(cur,'')+'</div>'+
         '<div id="puPumps" class="pu-grid" style="--pu-n:'+(Math.max(st.pumps.length,NUMS.length)+1)+'">'+st.pumps.map(p=>'<label class="pu-tile"><input type="checkbox" value="'+esc(p.label)+'"'+(was.indexOf(p.label)>=0?' checked':'')+'><b>'+esc(p.label)+'</b><span>'+fmt(p.kw)+' kW</span><i></i></label>').join('')+'<div id="puKw" class="pu-kw"></div>'+
         '<div class="fld pu-c1"><label for="puTh">Time</label>'+timeBox('id="puT"',(D===TODAY?nowHM():''),'puTh','Time')+'</div>'+
         NUMS.map(k=>'<div class="fld pu-rd"><label for="pu_'+k+'">'+esc(L[k])+'</label><input type="number" step="any" min="0"'+(k==='pf'?' max="1"':'')+' id="pu_'+k+'"></div>').join('')+'</div>'+
@@ -2649,7 +2684,20 @@ function pPump(v,site){
         /* the pumps untouched: this Save writes a reading on the run going on, it does not switch anything */
         b.textContent=!run.length&&was.length?'Stop all pumps':sameAsNow(run,was)?'Save reading':'Save'};
       $$('#puPumps .pu-tile input',v).forEach(x=>x.onchange=()=>{if(D===TODAY&&!tEd)tbSet($('#puT'),nowHM());upd()});
-      $('#puT').onchange=()=>{tEd=true};upd();
+      /* He forgot the 10:00 reading and types it at 11:15. Until now the tiles went on showing
+         P2 + P3 since 11:00, so his Save read as "Stop P2" - and the save was refused anyway. Now
+         the moment he puts 10:00 in the box the page asks the server what was running then, and the
+         tiles come back to P3 with the button reading "Save reading" (user, 29-12-2026). */
+      let tReq=0;
+      const reTime=()=>{const t=$('#puT')&&$('#puT').value;if(!t)return;
+        const n=++tReq,at=(D===TODAY&&t===nowHM())?'':t;
+        API.pump('state_at',{station:st.name,date:D,time:t}).then(c=>{
+          if(!live()||n!==tReq||!$('#puNow'))return;  // an older answer must not overwrite a newer one
+          cur=c||null;was=cur?cur.running:[];
+          $('#puNow').innerHTML=ban(cur,at);
+          $$('#puPumps .pu-tile input',v).forEach(x=>{x.disabled=false;x.checked=was.indexOf(x.value)>=0});
+          upd()}).catch(()=>{})};
+      $('#puT').onchange=()=>{tEd=true;reTime()};upd();
       $('#puSave').onclick=()=>{const run=picked();if(D===TODAY&&!tEd)tbSet($('#puT'),nowHM());const t=$('#puT').value;
         if(!t){toast('Enter the time.',1);return}
         if(kwNow()>st.max_kw){toast('More than '+fmt(st.max_kw)+' kW cannot run together.',1);return}
@@ -2667,8 +2715,9 @@ function pPump(v,site){
           const bb=$('#puSave');bb.disabled=true;
           API.pump('save_flow',{data:JSON.stringify(Object.assign({date:D,time:t,station:st.name,remarks:$('#puR').value.trim()},rd))})
             .then(r=>{const c=(r&&r.carried)||[];
-              toast('Reading saved at '+t+' \u00b7 '+was.join(' + ')+' keep running'+(c.length?' \u00b7 '+c.map(k=>L[k]).join(', ')+' carried over':''));
-              if(live()){form();list()}})
+              toast((r&&r.inside?'Reading put in at '+t+' \u00b7 inside the '+r.started_at+'\u2013'+r.stop_time+' run \u00b7 '+was.join(' + ')
+                :'Reading saved at '+t+' \u00b7 '+was.join(' + ')+' keep running')+(c.length?' \u00b7 '+c.map(k=>L[k]).join(', ')+' carried over':''));
+              if(live()){form();list();gaps()}})
             .catch(e=>{bb.disabled=false;toast(mgErr(e)||'The reading was not saved.',1)});
           return}
         if(cur&&cur.entry_date===D&&t<=cur.entry_time){toast('The time must be after '+cur.entry_time+'.',1);return}
@@ -2676,7 +2725,7 @@ function pPump(v,site){
         if(NUMS.some(k=>has(x[k])&&N(x[k])<0)){toast('Readings cannot be negative.',1);return}
         if(has(x.pf)&&!(N(x.pf)>0&&N(x.pf)<=1)){toast('PF must be more than 0 and at most 1.',1);return}
         const b=$('#puSave');b.disabled=true;
-        API.pump('switch',{data:JSON.stringify(x)}).then(()=>{toast(run.length?me.t+' saved — '+run.join(' + ')+' from '+t:'All pumps stopped at '+t);if(live()){form();list()}}).catch(()=>{b.disabled=false})}};
+        API.pump('switch',{data:JSON.stringify(x)}).then(()=>{toast(run.length?me.t+' saved — '+run.join(' + ')+' from '+t:'All pumps stopped at '+t);if(live()){form();list();gaps()}}).catch(()=>{b.disabled=false})}};
     let puRows=[];  // the rows as the list last drew them, so Edit can open the one clicked
     const list=()=>{if(rfNoDates('puF')){puRows=[];$('#puList').innerHTML=table([],[],{empty:rfEmpty('puF')});return}let f=rfv('puF','from'),t=rfv('puF','to');if(f>t)[f,t]=[t,f];
       API.pump('list_entries',{station:st.name,from_date:f,to_date:t}).then(rows=>{if(!live())return;rows=rows||[];puRows=rows;  // newest first, as the server sends them; the Order box turns them round
@@ -2684,7 +2733,7 @@ function pPump(v,site){
           .concat(st.pumps.map(p=>({h:p.label+' ('+fmt(p.kw)+' kW)',f:e=>e.running.indexOf(p.label)>=0?badge('Running','ok'):'<span style="color:var(--muted)">—</span>'})))
           .concat([{h:L.running_kw,n:1,f:e=>fmt(e.running_kw)}].concat(NUMS.map(k=>({h:L[k],n:1,f:e=>e[k]==null?'—':fmt(e[k],k==='pf'?3:e[k]%1?2:0)}))).concat([{h:L.remarks,f:e=>esc(e.remarks||'')},{h:L.recorded_by,f:e=>esc(e.recorded_by||'')}]))
           .concat([{h:'',f:e=>'<span class="pu-act" style="display:inline-flex;gap:6px;align-items:center">'+(o.has_stop&&!e.stop_time&&(o.can_manage||e.entry_date>=addDays(TODAY,-1))?'<button class="btn sm" type="button" data-stop="'+esc(e.name)+'">Stop</button>':'')+(o.can_manage?'<button class="btn sm" type="button" data-edit="'+esc(e.name)+'">Edit</button>':'')+(CAN_DEL?'<button class="btn sm bad" type="button" data-del="'+esc(e.name)+'">Delete</button>':'')+'</span>'}]),rows,{page:10,ord:'puF',empty:rfEmpty('puF')||'No entry yet'})}).catch(()=>{})};
-    $$('#puF input[data-rf]',v).forEach(x=>x.value=D);rfBind('puF',list);
+    $$('#puF input[data-rf]',v).forEach(x=>x.value=D);rfBind('puF',list);gaps();
     $('#puList').addEventListener('click',e=>{
       const eb=e.target.closest('[data-edit]');if(eb){puEdit(eb.dataset.edit);return}
       const sb=e.target.closest('[data-stop]');if(sb){const box=sb.closest('.pu-act');box.innerHTML=timeBox('class="pu-stop"',new Date().toTimeString().slice(0,5),null,L.stop_time)+'<button class="btn pri sm" type="button" data-stopsave="'+esc(sb.dataset.stop)+'">Save</button>';box.querySelector('.tb-h').focus();return}
@@ -3184,7 +3233,7 @@ const API = {
 	},
 	pump(method, args) {
 		return new Promise((resolve, reject) =>
-			frappe.call({ method: "water_supply_om.pump_v13." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
+			frappe.call({ method: "water_supply_om.pump_v17." + method, args: args || {}, type: "POST", callback: (r) => resolve(r && r.message), error: reject })
 		);
 	},
 	readMeter(args) {
